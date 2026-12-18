@@ -356,6 +356,58 @@
     [dir="rtl"] .risk-level, [dir="rtl"] .brief small { font-size: .85rem; }
     [dir="rtl"] .day-tag { font-size: .78rem; }
     .verdict-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    /* Weather effects layer (sky.js) */
+    main, footer, .ad-sticky-footer { position: relative; z-index: 1; }
+    .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .sky > * { position: absolute; opacity: 0; transition: opacity 1.2s ease; }
+    .sky-canvas { inset: 0; }
+    .sky.is-on .sky-canvas { opacity: 1; }
+    .sky-glow { inset: 0; background: radial-gradient(55% 45% at 88% 0%, rgba(255, 200, 90, .30), transparent 70%); }
+    .sky-sun { top: -170px; right: -150px; width: 520px; height: 520px; border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, rgba(255, 196, 70, .16) 0deg 6deg, transparent 6deg 18deg);
+      -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%); mask: radial-gradient(circle, #000 18%, transparent 68%);
+      animation: sky-spin 120s linear infinite; }
+    .sky-sun::after { content: ""; position: absolute; inset: 37%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 110, .9), rgba(255, 186, 60, .55) 60%, transparent 72%); }
+    .sky-moon { top: 70px; right: 9vw; width: 64px; height: 64px; border-radius: 50%; box-shadow: -14px 6px 0 0 #f3ecd2; filter: drop-shadow(0 0 18px rgba(243, 236, 210, .45)); }
+    .sky-stars { top: 0; left: 0; width: 2px; height: 2px; border-radius: 50%; animation: sky-twinkle 5s ease-in-out infinite alternate; }
+    .sky-clouds { inset: 0; }
+    .sky-clouds i { position: absolute; left: 0; width: 46vw; max-width: 560px; min-width: 260px; height: 130px; border-radius: 50%; background: rgba(255, 255, 255, .75); filter: blur(26px); animation: sky-drift 90s linear infinite; }
+    .sky-clouds i:nth-child(1) { top: 6vh; animation-duration: 95s; animation-delay: -10s; }
+    .sky-clouds i:nth-child(2) { top: 24vh; height: 100px; animation-duration: 120s; animation-delay: -70s; }
+    .sky-clouds i:nth-child(3) { top: 48vh; height: 150px; animation-duration: 140s; animation-delay: -40s; }
+    .sky-clouds i:nth-child(4) { top: 70vh; height: 110px; animation-duration: 110s; animation-delay: -95s; }
+    [data-theme="dark"] .sky-clouds i { background: rgba(150, 170, 200, .16); }
+    .sky-haze { inset: 0; }
+    .sky-flash { inset: 0; background: rgba(255, 255, 255, .55); }
+    .sky-flash.on { animation: sky-flash .9s ease-out; }
+    [data-theme="dark"] .sky-flash { background: rgba(200, 220, 255, .22); }
+
+    /* What shows for each kind of weather */
+    .sky[data-kind="clear"][data-night="0"] .sky-sun, .sky[data-kind="partly"][data-night="0"] .sky-sun,
+    .sky[data-kind="clear"][data-night="0"] .sky-glow, .sky[data-kind="partly"][data-night="0"] .sky-glow { opacity: 1; }
+    [data-theme="dark"] .sky[data-night="0"] .sky-sun, [data-theme="dark"] .sky[data-night="0"] .sky-glow { opacity: .45 !important; }
+    .sky[data-night="1"][data-kind="clear"] .sky-moon, .sky[data-night="1"][data-kind="partly"] .sky-moon { opacity: .9; }
+    .sky[data-night="1"]:is([data-kind="clear"], [data-kind="partly"], [data-kind="dust"]) .sky-stars { opacity: 1; }
+    [data-theme="light"] .sky[data-night="1"] .sky-stars { opacity: 0 !important; }
+    [data-theme="light"] .sky[data-night="1"] .sky-moon { box-shadow: -14px 6px 0 0 #c9d6e6; filter: none; }
+    .sky[data-kind="partly"] .sky-clouds { opacity: .55; }
+    .sky[data-kind="partly"] .sky-clouds i:nth-child(n+3) { display: none; }
+    .sky:is([data-kind="cloudy"], [data-kind="fog"], [data-kind="rain"], [data-kind="storm"], [data-kind="snow"]) .sky-clouds { opacity: 1; }
+    .sky:is([data-kind="rain"], [data-kind="storm"]) .sky-clouds i { background: rgba(140, 160, 185, .45); }
+    [data-theme="dark"] .sky:is([data-kind="rain"], [data-kind="storm"]) .sky-clouds i { background: rgba(110, 130, 160, .2); }
+    .sky[data-kind="fog"] .sky-haze { opacity: 1; background: linear-gradient(180deg, transparent 10%, rgba(220, 228, 236, .55) 55%, rgba(220, 228, 236, .2)); }
+    [data-theme="dark"] .sky[data-kind="fog"] .sky-haze { background: linear-gradient(180deg, transparent 10%, rgba(120, 140, 160, .18) 55%, transparent); }
+    .sky[data-kind="dust"] .sky-haze { opacity: 1; background: radial-gradient(120% 70% at 30% 100%, rgba(196, 130, 60, .28), transparent 70%), linear-gradient(180deg, rgba(210, 160, 100, .14), rgba(196, 130, 60, .22)); }
+    [data-theme="dark"] .sky[data-kind="dust"] .sky-haze { background: radial-gradient(120% 70% at 30% 100%, rgba(196, 130, 60, .16), transparent 70%), linear-gradient(180deg, rgba(120, 80, 40, .1), rgba(150, 95, 45, .16)); }
+    .sky[data-kind="storm"] .sky-flash { opacity: 0; }
+    .sky[data-kind="storm"] .sky-flash.on { opacity: 1; }
+
+    @keyframes sky-spin { to { transform: rotate(360deg); } }
+    @keyframes sky-twinkle { from { filter: brightness(.7); } to { filter: brightness(1.25); } }
+    @keyframes sky-drift { from { transform: translateX(-60vw); } to { transform: translateX(110vw); } }
+    @keyframes sky-flash { 0% { opacity: 0; } 8% { opacity: 1; } 16% { opacity: .2; } 24% { opacity: .85; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .sky * { animation: none !important; } .sky-clouds i:nth-child(1) { transform: translateX(10vw); } .sky-clouds i:nth-child(2) { transform: translateX(55vw); } .sky-clouds i:nth-child(3) { transform: translateX(20vw); } .sky-clouds i:nth-child(4) { transform: translateX(65vw); } }
   </style>
 
   <script>
@@ -680,6 +732,7 @@
     </div>
   </div>
 
+  <script src="./sky.js"></script>
   <script src="./translations.js"></script>
   <script>
     const IP_API = `https://get.geojs.io/v1/ip/geo.json`;
@@ -879,7 +932,7 @@
       const sameDay = cached && cached.weather?.daily?.time?.[0] === locationToday(cached.weather.utc_offset_seconds);
       if (cached && sameDay && age < 30 * 60 * 1000) return cached;
       try {
-        const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=precipitation_probability,windspeed_10m,relativehumidity_2m,visibility,weathercode&daily=weathercode,precipitation_sum,windspeed_10m_max,precipitation_probability_max,temperature_2m_max&timezone=auto&forecast_days=7`);
+        const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=precipitation_probability,windspeed_10m,relativehumidity_2m,visibility,weathercode&daily=weathercode,precipitation_sum,windspeed_10m_max,precipitation_probability_max,temperature_2m_max,sunrise,sunset&timezone=auto&forecast_days=7`);
         const weather = await wRes.json();
         if (!wRes.ok || weather.error || !weather.daily || !weather.hourly) throw new Error(weather.reason || 'weather unavailable');
         let air = null;
@@ -949,6 +1002,28 @@
       return weatherState;
     }
 
+    // Weather effects (sky.js) that match today's conditions at the forecast location.
+    function applySky(wData, aData) {
+      if (!window.Sky || !wData) return;
+      const code = wData.daily.weathercode[0], dust = dustOr0(aData);
+      const rain = wData.daily.precipitation_probability_max[0] || 0;
+      let kind = 'clear';
+      if (code >= 95) kind = 'storm';
+      else if ((code >= 71 && code <= 77) || code === 85 || code === 86) kind = 'snow';
+      else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) kind = 'rain';
+      else if (dust > 100) kind = 'dust';
+      else if (code >= 45 && code <= 48) kind = 'fog';
+      else if (code === 3) kind = 'cloudy';
+      else if (code === 2) kind = 'partly';
+      const offset = (wData.utc_offset_seconds || 0) * 1000;
+      const nowLocal = new Date(Date.now() + offset).toISOString().slice(0, 16);
+      const rise = wData.daily.sunrise?.[0], set = wData.daily.sunset?.[0];
+      const hour = new Date(Date.now() + offset).getUTCHours();
+      const night = rise && set ? (nowLocal < rise || nowLocal >= set) : (hour < 6 || hour >= 18);
+      const intensity = kind === 'dust' ? Math.min(1, dust / 300) : kind === 'rain' || kind === 'storm' ? Math.max(.4, rain / 100) : 1;
+      window.Sky.set({ kind, night, wind: wData.daily.windspeed_10m_max[0] || 0, intensity });
+    }
+
     const ICONS = {
       sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>',
       partly: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 3.5v1.3M3.5 8.5h1.3M5 5l.9.9M12 5l-.9.9"/><path d="M10.9 8.2A3.6 3.6 0 0 0 5.2 11"/><path d="M7.5 19.5h9a3.5 3.5 0 0 0 .4-7 5 5 0 0 0-9.6 1.6A2.7 2.7 0 0 0 7.5 19.5z"/></svg>',
@@ -1013,6 +1088,7 @@
       const wCode = wData.daily.weathercode[0];
       
       const themeState = applyBackgroundTheme(rain, dust, wCode);
+      applySky(wData, aData);
       document.getElementById('weather-ill-container').innerHTML = getWeatherIcon(wCode);
 
       if (dust > 400) {
