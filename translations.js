@@ -112,7 +112,28 @@ const i18n = {
     search_placeholder: "ابحث عن مدينة...",
     search_none: "لم نجد أماكن بهذا الاسم. جرّب كتابة أخرى.",
     cached_note: "نعرض آخر توقعات تم تحميلها.",
-    notify_unsupported: "متصفحك لا يدعم الإشعارات."
+    notify_unsupported: "متصفحك لا يدعم الإشعارات.",
+    best_tag: "الأفضل",
+    week_title: "أسبوعك في لمحة",
+    conditions_title: "أحوال اليوم",
+    temp_label: "العظمى",
+    close_label: "إغلاق",
+    week_sub: "درجة الغسيل لكل يوم من 100",
+    why_title: "ليش هذي الدرجة",
+    why_good: "ما فيه شي يمنع الغسيل اليوم.",
+    f_rain_today: "احتمال مطر اليوم ({v}%)",
+    f_rain_tomorrow: "احتمال مطر بكرة ({v}%)",
+    f_wind: "رياح: الغبار يلتصق بالسيارة المبللة ({v} كم/س)",
+    f_humid: "رطوبة عالية: بقع الماء تجف ببطء ({v}%)",
+    f_dust: "غبار في الجو ({v} µg/m³)",
+    f_vis: "رؤية ضعيفة (غبار أو ضباب)",
+    f_dry: "أيام جافة قادمة تحافظ على نظافة السيارة",
+    best_hour_label: "أفضل وقت اليوم",
+    best_hour_none: "ما بقي ساعات هادية وجافة اليوم",
+    add_calendar: "أضف للتقويم",
+    cal_title: "غسيل السيارة",
+    recent_label: "الأخيرة",
+    units_toggle: "°C / °F"
   },
   en: {
     share_x_downloaded: "Image downloaded! Please attach it to your tweet. 📸",
@@ -227,7 +248,28 @@ const i18n = {
     search_placeholder: "Search city...",
     search_none: "No places found. Try another spelling.",
     cached_note: "Showing the last forecast we loaded.",
-    notify_unsupported: "Your browser doesn't support notifications."
+    notify_unsupported: "Your browser doesn't support notifications.",
+    best_tag: "Best",
+    week_title: "Your week at a glance",
+    conditions_title: "Today's conditions",
+    temp_label: "Max temp",
+    close_label: "Close",
+    week_sub: "Wash score per day, out of 100",
+    why_title: "Why this score",
+    why_good: "Nothing stands in the way today.",
+    f_rain_today: "Rain likely today ({v}%)",
+    f_rain_tomorrow: "Rain likely tomorrow ({v}%)",
+    f_wind: "Windy: dust and debris stick to a wet car ({v} km/h)",
+    f_humid: "Humid: water spots dry slowly ({v}%)",
+    f_dust: "Dust in the air ({v} µg/m³)",
+    f_vis: "Low visibility (haze or fog)",
+    f_dry: "Dry days ahead keep the car clean",
+    best_hour_label: "Best time today",
+    best_hour_none: "No calm, dry hours left today",
+    add_calendar: "Add to calendar",
+    cal_title: "Wash the car",
+    recent_label: "Recent",
+    units_toggle: "°C / °F"
   },
   fr: {
     share_x_downloaded: "Image téléchargée ! Joignez-la à votre tweet. 📸",
@@ -342,7 +384,28 @@ const i18n = {
     search_placeholder: "Rechercher une ville...",
     search_none: "Aucun lieu trouvé. Essayez une autre orthographe.",
     cached_note: "Dernières prévisions chargées.",
-    notify_unsupported: "Votre navigateur ne prend pas en charge les notifications."
+    notify_unsupported: "Votre navigateur ne prend pas en charge les notifications.",
+    best_tag: "Meilleur",
+    week_title: "Votre semaine en un coup d'œil",
+    conditions_title: "Conditions du jour",
+    temp_label: "Max",
+    close_label: "Fermer",
+    week_sub: "Score de lavage par jour, sur 100",
+    why_title: "Pourquoi ce score",
+    why_good: "Rien ne s'y oppose aujourd'hui.",
+    f_rain_today: "Pluie probable aujourd'hui ({v}%)",
+    f_rain_tomorrow: "Pluie probable demain ({v}%)",
+    f_wind: "Venteux : la poussière colle à une voiture mouillée ({v} km/h)",
+    f_humid: "Humide : les traces d'eau sèchent lentement ({v}%)",
+    f_dust: "Poussière dans l'air ({v} µg/m³)",
+    f_vis: "Faible visibilité (brume ou brouillard)",
+    f_dry: "Des jours secs à venir gardent la voiture propre",
+    best_hour_label: "Meilleur moment aujourd'hui",
+    best_hour_none: "Plus d'heures calmes et sèches aujourd'hui",
+    add_calendar: "Ajouter au calendrier",
+    cal_title: "Laver la voiture",
+    recent_label: "Récents",
+    units_toggle: "°C / °F"
   },
   es: {
     share_x_downloaded: "¡Imagen descargada! Adjúntala a tu tuit. 📸",
@@ -457,7 +520,28 @@ const i18n = {
     search_placeholder: "Buscar ciudad...",
     search_none: "No se encontraron lugares. Prueba otra forma de escribirlo.",
     cached_note: "Mostrando el último pronóstico cargado.",
-    notify_unsupported: "Tu navegador no admite notificaciones."
+    notify_unsupported: "Tu navegador no admite notificaciones.",
+    best_tag: "Mejor",
+    week_title: "Tu semana de un vistazo",
+    conditions_title: "Condiciones de hoy",
+    temp_label: "Máx",
+    close_label: "Cerrar",
+    week_sub: "Puntuación de lavado por día, sobre 100",
+    why_title: "Por qué esta puntuación",
+    why_good: "Hoy no hay nada en contra.",
+    f_rain_today: "Probable lluvia hoy ({v}%)",
+    f_rain_tomorrow: "Probable lluvia mañana ({v}%)",
+    f_wind: "Viento: el polvo se pega al coche mojado ({v} km/h)",
+    f_humid: "Húmedo: las manchas de agua secan despacio ({v}%)",
+    f_dust: "Polvo en el aire ({v} µg/m³)",
+    f_vis: "Poca visibilidad (bruma o niebla)",
+    f_dry: "Días secos por delante mantienen el coche limpio",
+    best_hour_label: "Mejor momento hoy",
+    best_hour_none: "No quedan horas tranquilas y secas hoy",
+    add_calendar: "Añadir al calendario",
+    cal_title: "Lavar el coche",
+    recent_label: "Recientes",
+    units_toggle: "°C / °F"
   },
   de: {
     share_x_downloaded: "Bild heruntergeladen! Bitte an deinen Tweet anhängen. 📸",
@@ -572,7 +656,28 @@ const i18n = {
     search_placeholder: "Stadt suchen...",
     search_none: "Keine Orte gefunden. Versuche eine andere Schreibweise.",
     cached_note: "Zuletzt geladene Prognose.",
-    notify_unsupported: "Dein Browser unterstützt keine Benachrichtigungen."
+    notify_unsupported: "Dein Browser unterstützt keine Benachrichtigungen.",
+    best_tag: "Bester",
+    week_title: "Deine Woche auf einen Blick",
+    conditions_title: "Heutige Bedingungen",
+    temp_label: "Max",
+    close_label: "Schließen",
+    week_sub: "Wasch-Score pro Tag, von 100",
+    why_title: "Warum dieser Score",
+    why_good: "Heute spricht nichts dagegen.",
+    f_rain_today: "Regen heute wahrscheinlich ({v}%)",
+    f_rain_tomorrow: "Regen morgen wahrscheinlich ({v}%)",
+    f_wind: "Windig: Staub haftet am nassen Auto ({v} km/h)",
+    f_humid: "Feucht: Wasserflecken trocknen langsam ({v}%)",
+    f_dust: "Staub in der Luft ({v} µg/m³)",
+    f_vis: "Schlechte Sicht (Dunst oder Nebel)",
+    f_dry: "Trockene Tage halten das Auto sauber",
+    best_hour_label: "Beste Zeit heute",
+    best_hour_none: "Heute keine ruhigen, trockenen Stunden mehr",
+    add_calendar: "Zum Kalender hinzufügen",
+    cal_title: "Auto waschen",
+    recent_label: "Zuletzt",
+    units_toggle: "°C / °F"
   },
   tr: {
     share_x_downloaded: "Görsel indirildi! Lütfen tweetine ekle. 📸",
@@ -687,7 +792,28 @@ const i18n = {
     search_placeholder: "Şehir ara...",
     search_none: "Yer bulunamadı. Başka bir yazım dene.",
     cached_note: "En son yüklenen tahmin gösteriliyor.",
-    notify_unsupported: "Tarayıcın bildirimleri desteklemiyor."
+    notify_unsupported: "Tarayıcın bildirimleri desteklemiyor.",
+    best_tag: "En iyi",
+    week_title: "Haftana bir bakış",
+    conditions_title: "Bugünkü koşullar",
+    temp_label: "En yüksek",
+    close_label: "Kapat",
+    week_sub: "Günlük yıkama puanı, 100 üzerinden",
+    why_title: "Bu puan neden",
+    why_good: "Bugün engel yok.",
+    f_rain_today: "Bugün yağmur olası (%{v})",
+    f_rain_tomorrow: "Yarın yağmur olası (%{v})",
+    f_wind: "Rüzgârlı: ıslak arabaya toz yapışır ({v} km/s)",
+    f_humid: "Nemli: su lekeleri yavaş kurur (%{v})",
+    f_dust: "Havada toz ({v} µg/m³)",
+    f_vis: "Görüş zayıf (pus veya sis)",
+    f_dry: "Önümüzdeki kuru günler arabayı temiz tutar",
+    best_hour_label: "Bugün en iyi zaman",
+    best_hour_none: "Bugün sakin ve kuru saat kalmadı",
+    add_calendar: "Takvime ekle",
+    cal_title: "Arabayı yıka",
+    recent_label: "Son aramalar",
+    units_toggle: "°C / °F"
   }
 };
 
@@ -745,6 +871,14 @@ function applyTranslations() {
   });
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+  });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => {
+    const v = t(el.getAttribute('data-i18n-title'));
+    if (v) { el.setAttribute('title', v); el.setAttribute('aria-label', v); }
+  });
+  document.querySelectorAll('a[data-city]').forEach(el => {
+    const txt = [...el.childNodes].find(n => n.nodeType === 3);
+    if (txt) txt.textContent = cityLabel(el.dataset.city);
   });
 
   // Keep the page's own SEO title in English; translate it for other languages.

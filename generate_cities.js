@@ -98,20 +98,15 @@ cities.forEach(city => {
     `<meta name="twitter:description" content="Free real-time car wash weather forecast for ${city.city}. Avoid wasting money washing before rain!" />`
   );
 
-  // Inject Intro Paragraph
-  const introHtml = `
-      <section style="max-width:800px; margin:var(--space-8) auto 0 auto; padding:0 var(--space-4);">
-        <div class="glass-card" style="padding:var(--space-6); border-radius:var(--radius-xl);">
-          <h1 style="font-size:var(--text-xl); margin-bottom:var(--space-4);" data-i18n="hero_title">Car Wash Forecast for ${city.city}</h1>
-          <p style="opacity:0.9; line-height: 1.8; font-size:var(--text-base);" data-i18n="hero_intro_${city.city.toLowerCase().replace(/ /g, '_')}">
-            ${city.intro}
-          </p>
-        </div>
-      </section>
-  `;
+  // City heading + intro at the top of the hero; the page question becomes a paragraph (one h1 per page)
+  const introHtml = `<div class="city-intro">
+        <h1 style="font-size:clamp(1.8rem,1.2rem + 2.4vw,2.8rem)" data-i18n="hero_title">Car Wash Forecast for ${city.city}</h1>
+        <p data-i18n="hero_intro_${city.city.toLowerCase().replace(/ /g, '_')}">${city.intro}</p>
+      </div>`;
+  cityHtml = cityHtml.replace('<!--CITY_INTRO-->', introHtml);
   cityHtml = cityHtml.replace(
-    /<main>/,
-    `<main>\n${introHtml}`
+    /<h1 class="verdict-q" data-i18n="tagline">(.*?)<\/h1>/,
+    '<p class="verdict-q" data-i18n="tagline">$1</p>'
   );
 
   // Replace the initialization logic to hardcode the location
