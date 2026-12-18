@@ -732,6 +732,33 @@
     </div>
   </div>
 
+  <script>/* DEMO ONLY, never merge: fixture weather for screenshots. ?demo=clear|partly|cloudy|fog|rain|storm|snow|dust  &night=1 */(function(){const q=location.search;const m=q.match(/[?&]demo=?([a-z]*)/);if(!m)return;const kind=m[1]||"clear";const night=/[?&]night=1/.test(q);try{localStorage.removeItem("cwf_last")}catch(e){}function weather() {
+  const days = 7, hourly = { time: [], precipitation_probability: [], windspeed_10m: [], relativehumidity_2m: [], visibility: [], weathercode: [] };
+  const start = new Date(Date.UTC(2026, 11, 19));
+  for (let h = 0; h < days * 24; h++) {
+    const t = new Date(start.getTime() + h * 3600e3);
+    hourly.time.push(t.toISOString().slice(0, 16));
+    hourly.precipitation_probability.push(h > 80 && h < 100 ? 60 : 5);
+    hourly.windspeed_10m.push(12);
+    hourly.relativehumidity_2m.push(40);
+    hourly.visibility.push(20000);
+    hourly.weathercode.push(0);
+  }
+  const daily = { time: [], weathercode: [0, 2, 3, 61, 0, 1, 0], precipitation_sum: [0, 0, 0, 4, 0, 0, 0], windspeed_10m_max: [14, 18, 22, 40, 12, 10, 9], precipitation_probability_max: [3, 5, 10, 70, 8, 4, 2], temperature_2m_max: [24, 25, 23, 19, 22, 24, 26] };
+  for (let d = 0; d < days; d++) daily.time.push(new Date(start.getTime() + d * 86400e3).toISOString().slice(0, 10));
+  return { latitude: 24.7, longitude: 46.7, timezone: 'Asia/Riyadh', utc_offset_seconds: 10800, hourly, daily };
+}
+function air() { const dust = [], pm10 = [], time = []; for (let h = 0; h < 72; h++) { dust.push(30); pm10.push(40); time.push(''); } return { hourly: { time, dust, pm10 } }; }
+
+
+const of=window.fetch.bind(window);window.fetch=async function(u){u=String(u);const j=o=>new Response(JSON.stringify(o),{status:200,headers:{"content-type":"application/json"}});
+if(u.includes("//api.open-meteo.com")){const d=weather();const off=10800e3;const t0=new Date(Date.now()+off).toISOString().slice(0,10);d.daily.time=d.daily.time.map((_,i)=>new Date(Date.parse(t0)+i*864e5).toISOString().slice(0,10));d.hourly.time=d.hourly.time.map((_,h)=>new Date(Date.parse(t0)+h*36e5).toISOString().slice(0,16));
+const nowL=new Date(Date.now()+off).toISOString().slice(0,16);const early=t0+"T00:00",late=t0+"T23:59";d.daily.sunrise=d.daily.time.map(()=>night?late:early);d.daily.sunset=d.daily.time.map(()=>night?late:late);if(night){d.daily.sunrise[0]=late;}
+const codes={clear:0,partly:2,cloudy:3,fog:45,rain:61,storm:95,snow:73,dust:0};d.daily.weathercode[0]=codes[kind]??0;
+if(kind==="rain"||kind==="storm"){d.daily.precipitation_probability_max[0]=80;d.daily.precipitation_probability_max[1]=40;d.daily.windspeed_10m_max[0]=24;for(let h=0;h<24;h++)d.hourly.precipitation_probability[h]=70;}
+if(kind==="snow"){d.daily.precipitation_probability_max[0]=60;d.daily.temperature_2m_max[0]=-2;}
+return j(d);}
+if(u.includes("air-quality")){const a=air();if(kind==="dust")a.hourly.dust=a.hourly.dust.map((x,i)=>i<24?320:60);return j(a);}if(u.includes("geojs"))return j({latitude:"24.7",longitude:"46.7",city:"Riyadh",country_code:"SA"});return of(u);};})();</script>
   <script src="./sky.js"></script>
   <script src="./translations.js"></script>
   <script>
