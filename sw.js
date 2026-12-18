@@ -1,4 +1,4 @@
-const CACHE_NAME = 'car-wash-cache-v2';
+const CACHE_NAME = 'car-wash-cache-v3';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   e.respondWith(
-    fetch(e.request).catch(() => caches.match(e.request).then(r => r || (e.request.mode === 'navigate' ? caches.match('./') : undefined)))
+    fetch(e.request).catch(() => caches.match(e.request).then(r => r || (e.request.mode === 'navigate' ? caches.match('./').then(x => x || Response.error()) : Response.error())))
   );
 });
 self.addEventListener('notificationclick', function(event) {

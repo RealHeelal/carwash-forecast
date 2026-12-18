@@ -112,8 +112,8 @@ cities.forEach(city => {
   // Replace the initialization logic to hardcode the location
   // We want to replace `detectLocation();` with `loadDataForLocation(lat, lon, "city", "cc");`
   cityHtml = cityHtml.replace(
-    /detectLocation\(\);/,
-    `loadDataForLocation(${city.lat}, ${city.lon}, "${city.city}", "${city.cc}");`
+    /const IS_CITY_PAGE = false;[\s\S]*?else detectLocation\(\);/,
+    `const IS_CITY_PAGE = true;\n    loadDataForLocation(${city.lat}, ${city.lon}, "${city.city}", "${city.cc}");`
   );
 
   // Know the page's city before the first translation pass (fills {city} in the heading)

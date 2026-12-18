@@ -119,21 +119,23 @@ const i18n = {
     temp_label: "العظمى",
     close_label: "إغلاق",
     week_sub: "درجة الغسيل لكل يوم من 100",
-    why_title: "ليش هذي الدرجة",
-    why_good: "ما فيه شي يمنع الغسيل اليوم.",
+    why_title: "لماذا هذه الدرجة",
+    why_good: "لا شيء يمنع الغسيل اليوم.",
     f_rain_today: "احتمال مطر اليوم ({v}%)",
-    f_rain_tomorrow: "احتمال مطر بكرة ({v}%)",
-    f_wind: "رياح: الغبار يلتصق بالسيارة المبللة ({v} كم/س)",
+    f_rain_tomorrow: "احتمال مطر غدًا ({v}%)",
+    f_wind: "رياح: الغبار يلتصق بالسيارة المبللة ({v})",
     f_humid: "رطوبة عالية: بقع الماء تجف ببطء ({v}%)",
     f_dust: "غبار في الجو ({v} µg/m³)",
     f_vis: "رؤية ضعيفة (غبار أو ضباب)",
     f_dry: "أيام جافة قادمة تحافظ على نظافة السيارة",
     best_hour_label: "أفضل وقت اليوم",
-    best_hour_none: "ما بقي ساعات هادية وجافة اليوم",
+    best_hour_none: "لم تعد هناك ساعات هادئة وجافة اليوم",
     add_calendar: "أضف للتقويم",
     cal_title: "غسيل السيارة",
     recent_label: "الأخيرة",
-    units_toggle: "°C / °F"
+    units_toggle: "°C / °F",
+    next_good_day: "أقرب يوم مناسب",
+    updated_label: "آخر تحديث"
   },
   en: {
     share_x_downloaded: "Image downloaded! Please attach it to your tweet. 📸",
@@ -269,7 +271,9 @@ const i18n = {
     add_calendar: "Add to calendar",
     cal_title: "Wash the car",
     recent_label: "Recent",
-    units_toggle: "°C / °F"
+    units_toggle: "°C / °F",
+    next_good_day: "Next good day",
+    updated_label: "Updated"
   },
   fr: {
     share_x_downloaded: "Image téléchargée ! Joignez-la à votre tweet. 📸",
@@ -395,7 +399,7 @@ const i18n = {
     why_good: "Rien ne s'y oppose aujourd'hui.",
     f_rain_today: "Pluie probable aujourd'hui ({v}%)",
     f_rain_tomorrow: "Pluie probable demain ({v}%)",
-    f_wind: "Venteux : la poussière colle à une voiture mouillée ({v} km/h)",
+    f_wind: "Venteux : la poussière colle à une voiture mouillée ({v})",
     f_humid: "Humide : les traces d'eau sèchent lentement ({v}%)",
     f_dust: "Poussière dans l'air ({v} µg/m³)",
     f_vis: "Faible visibilité (brume ou brouillard)",
@@ -405,7 +409,9 @@ const i18n = {
     add_calendar: "Ajouter au calendrier",
     cal_title: "Laver la voiture",
     recent_label: "Récents",
-    units_toggle: "°C / °F"
+    units_toggle: "°C / °F",
+    next_good_day: "Prochain bon jour",
+    updated_label: "Mis à jour"
   },
   es: {
     share_x_downloaded: "¡Imagen descargada! Adjúntala a tu tuit. 📸",
@@ -531,7 +537,7 @@ const i18n = {
     why_good: "Hoy no hay nada en contra.",
     f_rain_today: "Probable lluvia hoy ({v}%)",
     f_rain_tomorrow: "Probable lluvia mañana ({v}%)",
-    f_wind: "Viento: el polvo se pega al coche mojado ({v} km/h)",
+    f_wind: "Viento: el polvo se pega al coche mojado ({v})",
     f_humid: "Húmedo: las manchas de agua secan despacio ({v}%)",
     f_dust: "Polvo en el aire ({v} µg/m³)",
     f_vis: "Poca visibilidad (bruma o niebla)",
@@ -541,7 +547,9 @@ const i18n = {
     add_calendar: "Añadir al calendario",
     cal_title: "Lavar el coche",
     recent_label: "Recientes",
-    units_toggle: "°C / °F"
+    units_toggle: "°C / °F",
+    next_good_day: "Próximo buen día",
+    updated_label: "Actualizado"
   },
   de: {
     share_x_downloaded: "Bild heruntergeladen! Bitte an deinen Tweet anhängen. 📸",
@@ -667,7 +675,7 @@ const i18n = {
     why_good: "Heute spricht nichts dagegen.",
     f_rain_today: "Regen heute wahrscheinlich ({v}%)",
     f_rain_tomorrow: "Regen morgen wahrscheinlich ({v}%)",
-    f_wind: "Windig: Staub haftet am nassen Auto ({v} km/h)",
+    f_wind: "Windig: Staub haftet am nassen Auto ({v})",
     f_humid: "Feucht: Wasserflecken trocknen langsam ({v}%)",
     f_dust: "Staub in der Luft ({v} µg/m³)",
     f_vis: "Schlechte Sicht (Dunst oder Nebel)",
@@ -677,7 +685,9 @@ const i18n = {
     add_calendar: "Zum Kalender hinzufügen",
     cal_title: "Auto waschen",
     recent_label: "Zuletzt",
-    units_toggle: "°C / °F"
+    units_toggle: "°C / °F",
+    next_good_day: "Nächster guter Tag",
+    updated_label: "Aktualisiert"
   },
   tr: {
     share_x_downloaded: "Görsel indirildi! Lütfen tweetine ekle. 📸",
@@ -803,7 +813,7 @@ const i18n = {
     why_good: "Bugün engel yok.",
     f_rain_today: "Bugün yağmur olası (%{v})",
     f_rain_tomorrow: "Yarın yağmur olası (%{v})",
-    f_wind: "Rüzgârlı: ıslak arabaya toz yapışır ({v} km/s)",
+    f_wind: "Rüzgârlı: ıslak arabaya toz yapışır ({v})",
     f_humid: "Nemli: su lekeleri yavaş kurur (%{v})",
     f_dust: "Havada toz ({v} µg/m³)",
     f_vis: "Görüş zayıf (pus veya sis)",
@@ -813,7 +823,9 @@ const i18n = {
     add_calendar: "Takvime ekle",
     cal_title: "Arabayı yıka",
     recent_label: "Son aramalar",
-    units_toggle: "°C / °F"
+    units_toggle: "°C / °F",
+    next_good_day: "Sonraki uygun gün",
+    updated_label: "Güncellendi"
   }
 };
 
@@ -860,7 +872,7 @@ function applyTranslations() {
   document.documentElement.setAttribute('lang', currentLang);
   document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
 
-  const cName = typeof currentCity !== 'undefined' && currentCity ? cityLabel(currentCity) : '';
+  const cName = typeof currentCity !== 'undefined' && currentCity ? String(cityLabel(currentCity)).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) : '';
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (i18n[currentLang] && i18n[currentLang][key]) {
