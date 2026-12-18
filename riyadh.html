@@ -41,14 +41,14 @@
     "browserRequirements": "Any modern browser",
     "description": "Real-time weather-based car wash timing tool. Analyzes rain, dust, wind, and humidity to tell you the perfect time to wash your car.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "availableLanguage": ["Arabic","English","French","Spanish","German","Turkish","Portuguese","Indonesian","Russian","Chinese","Japanese","Hindi"],
+    "availableLanguage": ["Arabic","English","French","Spanish","German","Turkish"],
     "featureList": [
       "Real-time weather analysis",
       "7-day car wash forecast",
       "Sandstorm & dust detection",
       "Best day recommendation",
       "GPS-based location detection",
-      "12 language support"
+      "6 language support"
     ]
   }
   </script>
@@ -90,6 +90,8 @@
       --radius-2xl: 1.5rem; --radius-full: 9999px;
       --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
       --content-narrow: 640px;
+      --color-surface-offset: #d6e6fb;
+      --color-text: #1a2332;
     }
     
     @media (prefers-reduced-motion: reduce) {
@@ -321,11 +323,13 @@
 
       <div id="search-container" class="hidden" style="margin-bottom:var(--space-6);">
         <div style="display:flex; gap:var(--space-2);">
-          <input type="text" id="city-search-input" class="search-input" placeholder="Search city..." aria-label="Search city">
-          <button class="btn-primary" style="background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4);" onclick="searchCity()">Search</button>
+          <input type="search" id="city-search-input" class="search-input" placeholder="Search city..." data-i18n-placeholder="search_placeholder" aria-label="Search city" enterkeyhint="search">
+          <button class="btn-primary" style="background:rgba(255,255,255,0.2); border:1px solid rgba(255,255,255,0.4);" onclick="searchCity()" data-i18n="search_btn">Search</button>
         </div>
         <ul id="search-results" class="glass-card" style="list-style:none; margin-top:var(--space-2); display:none; overflow:hidden;"></ul>
       </div>
+
+      <div id="status-message" class="hidden glass-card" role="status" style="padding:var(--space-4); margin-bottom:var(--space-4); text-align:center; font-weight:600;"></div>
 
       <div id="dust-warning" class="hidden glass-card" style="background:rgba(255, 50, 50, 0.2); border-color:rgba(255, 50, 50, 0.4); padding:var(--space-4); margin-bottom:var(--space-4); text-align:center; font-weight:700;"></div>
 
@@ -583,7 +587,7 @@
     </main>
 
     <section id="cities" style="max-width:800px; margin:0 auto var(--space-12) auto; padding:0 var(--space-4); text-align:center;">
-      <h2 style="font-size:var(--text-lg); margin-bottom:var(--space-4);">Forecast by City</h2>
+      <h2 style="font-size:var(--text-lg); margin-bottom:var(--space-4);" data-i18n="forecast_by_city">Forecast by City</h2>
       <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:var(--space-4);">
         <a href="/riyadh" class="glass-card" style="padding:var(--space-2) var(--space-4); border-radius:var(--radius-full); text-decoration:none; color:inherit; font-weight:bold;">Riyadh</a>
         <a href="/dubai" class="glass-card" style="padding:var(--space-2) var(--space-4); border-radius:var(--radius-full); text-decoration:none; color:inherit; font-weight:bold;">Dubai</a>
@@ -649,8 +653,12 @@
     isRTL = currentLang === 'ar';
     let weatherData = null;
     let airData = null;
-    let currentCity = '';
+    let currentCity = 'Riyadh';
     let currentCountryCode = '';
+
+    let counterTimer = null;
+    let lastRequest = null;
+    let geoSettled = false;
 
     document.getElementById('year').innerText = new Date().getFullYear();
     document.getElementById('lang-switcher').value = currentLang;
@@ -678,13 +686,17 @@
 
     async function detectLocation() {
       showLoading();
+      geoSettled = false;
+      const settle = (fn) => { if (geoSettled) return; geoSettled = true; clearTimeout(guard); fn(); };
+      // The browser's own timeout only starts after the user answers the prompt, so guard it ourselves.
+      const guard = setTimeout(() => settle(() => fallbackLocation()), 8000);
       if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
-          async (pos) => await loadDataForLocation(pos.coords.latitude, pos.coords.longitude),
-          async () => await fallbackLocation(),
-          { timeout: 5000 }
+          (pos) => settle(() => loadDataForLocation(pos.coords.latitude, pos.coords.longitude)),
+          () => settle(() => fallbackLocation()),
+          { timeout: 7000, maximumAge: 600000 }
         );
-      } else await fallbackLocation();
+      } else settle(() => fallbackLocation());
     }
 
     async function fallbackLocation() {
@@ -692,9 +704,9 @@
         const res = await fetch(IP_API);
         const data = await res.json();
         if (data.latitude && data.longitude) await loadDataForLocation(data.latitude, data.longitude, data.city, data.country_code);
-        else { hideLoading(); document.getElementById('current-city-name').innerText = "Location access denied"; }
+        else throw new Error('no location');
       } catch (e) {
-        hideLoading(); document.getElementById('current-city-name').innerText = "Location detection failed";
+        hideLoading(); showStatus(t('error_location'), false); setCityName(''); toggleSearch(true);
       }
     }
 
@@ -718,19 +730,76 @@
           city = `${parseFloat(lat).toFixed(4)}, ${parseFloat(lon).toFixed(4)}`;
         }
         currentCity = city; currentCountryCode = country;
-        document.getElementById('current-city-name').innerText = city;
+        setCityName(city);
+        lastRequest = [lat, lon, knownCity, knownCountry];
 
-        const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=precipitation_probability,windspeed_10m,relativehumidity_2m,visibility,weathercode&daily=weathercode,precipitation_sum,windspeed_10m_max,precipitation_probability_max,temperature_2m_max&timezone=auto&forecast_days=7`);
-        weatherData = await wRes.json();
-
-        try {
-          const aRes = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=dust,pm10&forecast_days=3`);
-          airData = await aRes.json();
-        } catch(e) {} 
+        const data = await getForecast(lat, lon);
+        weatherData = data.weather; airData = data.air;
+        hideStatus();
+        if (data.stale) showStatus(t('cached_note'), false);
 
         renderAll(weatherData, airData);
         setTimeout(hideLoading, 500);
-      } catch(e) { hideLoading(); alert("Failed to fetch weather data. Please try again."); }
+      } catch(e) {
+        hideLoading();
+        showStatus(t('error_weather'), true);
+      }
+    }
+
+    function setCityName(city) {
+      const el = document.getElementById('current-city-name');
+      el.removeAttribute('data-i18n');
+      el.dataset.city = city || '';
+      el.innerText = city ? cityLabel(city) : t('location_change');
+    }
+    function refreshCityName() {
+      const el = document.getElementById('current-city-name');
+      if (el.dataset.city !== undefined) setCityName(el.dataset.city);
+    }
+
+    function showStatus(msg, withRetry) {
+      const box = document.getElementById('status-message');
+      box.innerHTML = '';
+      const p = document.createElement('div'); p.innerText = msg; box.appendChild(p);
+      if (withRetry && lastRequest) {
+        const b = document.createElement('button');
+        b.className = 'btn-primary'; b.style.marginTop = 'var(--space-3)'; b.innerText = t('retry');
+        b.onclick = () => { hideStatus(); showLoading(); loadDataForLocation(...lastRequest); };
+        box.appendChild(b);
+      }
+      box.classList.remove('hidden');
+    }
+    function hideStatus() { document.getElementById('status-message').classList.add('hidden'); }
+
+    // Today's date at the forecast location, as YYYY-MM-DD.
+    function locationToday(offsetSeconds) {
+      return new Date(Date.now() + (offsetSeconds || 0) * 1000).toISOString().slice(0, 10);
+    }
+
+    async function getForecast(lat, lon) {
+      const key = `cwf_fc_${(+lat).toFixed(2)}_${(+lon).toFixed(2)}`;
+      let cached = null;
+      try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch(e) {}
+      const age = cached ? Date.now() - cached.ts : Infinity;
+      const sameDay = cached && cached.weather?.daily?.time?.[0] === locationToday(cached.weather.utc_offset_seconds);
+      if (cached && sameDay && age < 30 * 60 * 1000) return cached;
+      try {
+        const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=precipitation_probability,windspeed_10m,relativehumidity_2m,visibility,weathercode&daily=weathercode,precipitation_sum,windspeed_10m_max,precipitation_probability_max,temperature_2m_max&timezone=auto&forecast_days=7`);
+        const weather = await wRes.json();
+        if (!wRes.ok || weather.error || !weather.daily || !weather.hourly) throw new Error(weather.reason || 'weather unavailable');
+        let air = null;
+        try {
+          const aRes = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=dust,pm10&timezone=auto&forecast_days=3`);
+          const a = await aRes.json();
+          if (aRes.ok && a.hourly) air = a;
+        } catch(e) {}
+        const fresh = { ts: Date.now(), weather, air };
+        try { localStorage.setItem(key, JSON.stringify(fresh)); } catch(e) {}
+        return fresh;
+      } catch (e) {
+        if (cached && sameDay && age < 6 * 3600 * 1000) return { ...cached, stale: true };
+        throw e;
+      }
     }
 
     function calculateWashScore(wData, aData) {
@@ -825,13 +894,14 @@
 
       if (dust > 400) {
         const w = document.getElementById('dust-warning');
-        w.classList.remove('hidden'); w.innerText = i18n[currentLang].dust_warning;
+        w.classList.remove('hidden'); w.innerText = t('dust_warning');
       } else document.getElementById('dust-warning').classList.add('hidden');
 
       let current = 0;
-      const interval = setInterval(() => {
+      clearInterval(counterTimer);
+      counterTimer = setInterval(() => {
         current += 2;
-        if(current >= score) { current = score; clearInterval(interval); }
+        if(current >= score) { current = score; clearInterval(counterTimer); }
         el.innerText = current;
       }, 15);
 
@@ -882,12 +952,18 @@
       return cleanHours;
     }
 
+    // Weekday of forecast day i, from the forecast's own local date (not the visitor's clock).
+    function forecastDay(wData, i) {
+      const iso = wData.daily.time && wData.daily.time[i];
+      if (iso) { const [y, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
+      const d = new Date(); d.setDate(d.getDate() + i); return d.getDay();
+    }
+
     function renderForecastStrip(scores, wData) {
       const strip = document.getElementById('forecast-strip');
-      strip.innerHTML = ''; const today = new Date();
+      strip.innerHTML = '';
       for (let i = 0; i < 7; i++) {
-        let d = new Date(today); d.setDate(d.getDate() + i);
-        let dayName = i18n[currentLang].days[d.getDay()];
+        let dayName = t('days')[forecastDay(wData, i)];
         let s = scores[i];
         let code = wData.daily.weathercode[i];
         let temp = Math.round(wData.daily.temperature_2m_max[i]);
@@ -905,7 +981,7 @@
     }
 
     function renderBestDayCard(bestDayInfo, cleanHours, wData) {
-      const d = new Date(); d.setDate(d.getDate() + bestDayInfo.bestDayIdx);
+      const bestWeekday = forecastDay(wData, bestDayInfo.bestDayIdx);
 
       let clearDays = 0;
       for(let i = bestDayInfo.bestDayIdx + 1; i < 7; i++) {
@@ -928,7 +1004,7 @@
          titleWrapper.innerHTML = i18n[currentLang].no_window;
          descEl.innerText = "";
       } else {
-         titleWrapper.innerHTML = `<span data-i18n="best_day_label">${i18n[currentLang].best_day_label}</span> <span id="best-day-name" style="font-weight:800;">${i18n[currentLang].days[d.getDay()]}</span>`;
+         titleWrapper.innerHTML = `<span data-i18n="best_day_label">${i18n[currentLang].best_day_label}</span> <span id="best-day-name" style="font-weight:800;">${t('days')[bestWeekday]}</span>`;
          let suffixTemplate = i18n[currentLang].best_day_suffix || "";
          descEl.innerText = suffixTemplate.replace('{n}', clearDays);
       }
@@ -976,16 +1052,37 @@
       }
     }
 
-    function toggleSearch() { document.getElementById('search-container').classList.toggle('hidden'); }
+    function toggleSearch(force) {
+      const box = document.getElementById('search-container');
+      box.classList.toggle('hidden', force === undefined ? undefined : !force);
+      if (!box.classList.contains('hidden')) document.getElementById('city-search-input').focus();
+    }
+
+    document.getElementById('city-search-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); searchCity(); }
+    });
 
     async function searchCity() {
-      const q = document.getElementById('city-search-input').value; if (!q) return;
-      const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=5&accept-language=${currentLang}`);
-      const data = await res.json();
+      const q = document.getElementById('city-search-input').value.trim(); if (!q) return;
       const list = document.getElementById('search-results'); list.innerHTML = ''; list.style.display = 'block';
+      const note = (msg) => { const li = document.createElement('li'); li.style.padding = 'var(--space-2) var(--space-4)'; li.innerText = msg; list.appendChild(li); };
+      let data = [];
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${encodeURIComponent(q)}&limit=5&accept-language=${currentLang}`);
+        data = await res.json();
+        if (!Array.isArray(data)) data = [];
+      } catch (e) { note(t('error_weather')); return; }
+      if (!data.length) { note(t('search_none')); return; }
       data.forEach(item => {
         const li = document.createElement('li'); li.style.padding = 'var(--space-2) var(--space-4)'; li.style.cursor = 'pointer'; li.style.borderBottom = '1px solid rgba(255,255,255,0.2)'; li.innerText = item.display_name;
-        li.onclick = () => { list.style.display = 'none'; toggleSearch(); showLoading(); loadDataForLocation(item.lat, item.lon, item.name, ''); };
+        li.tabIndex = 0; li.setAttribute('role', 'button');
+        const pick = () => {
+          list.style.display = 'none'; toggleSearch(false); showLoading();
+          const name = item.name || String(item.display_name || '').split(',')[0];
+          loadDataForLocation(item.lat, item.lon, name, (item.address?.country_code || '').toUpperCase());
+        };
+        li.onclick = pick;
+        li.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } };
         list.appendChild(li);
       });
     }
@@ -1077,7 +1174,7 @@
     }
 
     async function subscribePush() {
-      if (!('Notification' in window)) return;
+      if (!('Notification' in window)) { alert(t('notify_unsupported')); return; }
       const permission = await Notification.requestPermission();
       if (permission === 'granted') {
         localStorage.setItem('push_subscribed', 'true');
@@ -1088,6 +1185,7 @@
     }
 
     function checkPushNotification(score) {
+      if (!('Notification' in window)) return;
       if (localStorage.getItem('push_subscribed') === 'true' && Notification.permission === 'granted') {
         const btn = document.getElementById('subscribe-btn');
         if (btn) btn.style.display = 'none';
@@ -1136,9 +1234,12 @@
       
       // Background gradient matching glassmorphism style
       let bgGrad = ctx.createLinearGradient(0, 0, 1080, 1080);
-      if (score >= 70) {
+      if (score >= 80) {
         bgGrad.addColorStop(0, '#10b981'); // Emerald green
         bgGrad.addColorStop(1, '#064e3b');
+      } else if (score >= 60) {
+        bgGrad.addColorStop(0, '#eab308'); // Yellow
+        bgGrad.addColorStop(1, '#713f12');
       } else if (score >= 40) {
         bgGrad.addColorStop(0, '#f59e0b'); // Amber
         bgGrad.addColorStop(1, '#78350f');

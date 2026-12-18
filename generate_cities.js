@@ -121,6 +121,12 @@ cities.forEach(city => {
     `loadDataForLocation(${city.lat}, ${city.lon}, "${city.city}", "${city.cc}");`
   );
 
+  // Know the page's city before the first translation pass (fills {city} in the heading)
+  cityHtml = cityHtml.replace(
+    /let currentCity = '';/,
+    `let currentCity = '${city.city}';`
+  );
+
   // Default Arabic for specific cities
   if (['riyadh.html', 'dubai.html', 'jeddah.html', 'cairo.html'].includes(city.filename)) {
     cityHtml = cityHtml.replace(
