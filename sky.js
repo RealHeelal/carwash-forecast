@@ -35,7 +35,7 @@
   }
   function make(anywhere) {
     const p = { x: Math.random() * (W + 200) - 100, y: anywhere ? Math.random() * H : -20 };
-    if (kind === 'rain' || kind === 'storm') { p.len = 10 + Math.random() * 14; p.v = 9 + Math.random() * 6; p.a = .18 + Math.random() * .25; }
+    if (kind === 'rain' || kind === 'storm') { p.len = 10 + Math.random() * 14; p.v = 9 + Math.random() * 6; p.a = .26 + Math.random() * .3; }
     else if (kind === 'snow') { p.r = 1 + Math.random() * 2.4; p.v = .5 + Math.random() * .9; p.ph = Math.random() * 6.28; p.a = .5 + Math.random() * .4; }
     else if (kind === 'dust') { p.r = .6 + Math.random() * 1.8; p.v = 1.2 + Math.random() * 2.4; p.y = Math.random() * H; p.x = anywhere ? Math.random() * W : (wind >= 0 ? -10 : W + 10); p.ph = Math.random() * 6.28; p.a = .15 + Math.random() * .35; }
     return p;
@@ -46,7 +46,7 @@
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     const slant = Math.max(-3, Math.min(3, wind / 12));
     if (kind === 'rain' || kind === 'storm') {
-      ctx.lineCap = 'round'; ctx.lineWidth = 1.2;
+      ctx.lineCap = 'round'; ctx.lineWidth = 1.5;
       for (const p of parts) {
         ctx.strokeStyle = dark ? `rgba(160,200,255,${p.a})` : `rgba(40,90,160,${p.a})`;
         ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + slant * p.len / 6, p.y + p.len); ctx.stroke();
