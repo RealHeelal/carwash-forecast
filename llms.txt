@@ -1,0 +1,29 @@
+# Car Wash Forecast
+
+> Car Wash Forecast (carwashforecast.com) is a free tool that answers "Should I wash my car today?" for any city. It turns the hourly weather and air-quality forecast into a wash score out of 100, picks the best day to wash this week, and estimates how long the car will stay clean. Available in Arabic, English, French, Spanish, German and Turkish.
+
+How the wash score works:
+- Rain: chance of rain today and tomorrow (biggest factor; rain within 1–2 days lowers the score most).
+- Dust: peak airborne dust over the next 24 hours (important in Saudi Arabia, the UAE, Egypt and other desert regions; heavy dust caps the score).
+- Wind: strong wind blows dust onto a wet car.
+- Humidity and visibility: humid or hazy days leave water spots.
+- Data source: Open-Meteo weather and air-quality forecasts, updated through the day.
+
+## City forecasts
+- [Riyadh car wash forecast](https://www.carwashforecast.com/riyadh): daily wash score for Riyadh, with dust and Shamal wind warnings.
+- [Dubai car wash forecast](https://www.carwashforecast.com/dubai)
+- [Jeddah car wash forecast](https://www.carwashforecast.com/jeddah)
+- [Cairo car wash forecast](https://www.carwashforecast.com/cairo)
+- [Istanbul car wash forecast](https://www.carwashforecast.com/istanbul)
+- [Paris car wash forecast](https://www.carwashforecast.com/paris)
+- [Berlin car wash forecast](https://www.carwashforecast.com/berlin)
+- [London car wash forecast](https://www.carwashforecast.com/london)
+- [Madrid car wash forecast](https://www.carwashforecast.com/madrid)
+- [New York car wash forecast](https://www.carwashforecast.com/new-york)
+
+## About
+- [Home: should I wash my car today?](https://www.carwashforecast.com/): uses your location or any searched city.
+- [About and how the score works](https://www.carwashforecast.com/about)
+- [Contact](https://www.carwashforecast.com/contact)
+- [Privacy policy](https://www.carwashforecast.com/privacy)
+- [Terms of use](https://www.carwashforecast.com/terms)

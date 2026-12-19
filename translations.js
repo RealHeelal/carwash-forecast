@@ -71,7 +71,7 @@ const i18n = {
     partner_cta: "إرسال استفسار",
     featured_partners_title: "شركاء مميزون",
     privacy_title: "سياسة الخصوصية",
-    privacy_body: "نحن نحترم خصوصيتك. نستخدم موقع جهازك فقط لتوفير توقعات طقس دقيقة. لا نقوم بتخزين أو مشاركة موقعك الدقيق مع أي طرف ثالث. باستخدامك الخدمة، توافق على استخدام بيانات الموقع للأداء وشبكات الإعلانات.",
+    privacy_body: "نستخدم موقعك فقط لعرض التوقعات: تُرسل الإحداثيات إلى Open-Meteo للطقس وإلى OpenStreetMap لمعرفة اسم المدينة، وإذا لم تشارك موقعك نقدّر مدينتك من عنوان IP. الإعدادات وسجل الغسيل تبقى في متصفحك. الإعلانات تُعرض عبر Google AdSense التي تستخدم ملفات تعريف الارتباط.",
     footer_about: "عن الموقع",
     footer_privacy: "الخصوصية",
     clean_hours: "ساعة نظيفة",
@@ -135,7 +135,10 @@ const i18n = {
     recent_label: "الأخيرة",
     units_toggle: "°C / °F",
     next_good_day: "أقرب يوم مناسب",
-    updated_label: "آخر تحديث"
+    updated_label: "آخر تحديث",
+    privacy_more: "اقرأ سياسة الخصوصية كاملة",
+    footer_contact: "تواصل معنا",
+    footer_terms: "الشروط",
   },
   en: {
     share_x_downloaded: "Image downloaded! Please attach it to your tweet. 📸",
@@ -209,7 +212,7 @@ const i18n = {
     partner_cta: "Send Inquiry",
     featured_partners_title: "Featured Partners",
     privacy_title: "Privacy Policy",
-    privacy_body: "We respect your privacy. carwashforecast.com uses your device's location solely to provide accurate weather forecasts for your area. We do not store, track, or share your exact location data with any third parties. By using this service, you consent to our use of location data for functionality and our partner networks for personalized advertisements.",
+    privacy_body: "Your location is used only to show the forecast: the coordinates go to Open-Meteo for the weather and to OpenStreetMap for the city name, and if you don't share your location we estimate your city from your IP address. Settings and your wash log stay in your browser. Ads are served by Google AdSense, which uses cookies.",
     footer_about: "About",
     footer_privacy: "Privacy",
     clean_hours: "clean",
@@ -261,7 +264,7 @@ const i18n = {
     why_good: "Nothing stands in the way today.",
     f_rain_today: "Rain likely today ({v}%)",
     f_rain_tomorrow: "Rain likely tomorrow ({v}%)",
-    f_wind: "Windy: dust and debris stick to a wet car ({v})",
+    f_wind: "Windy: dust and debris stick to a wet car ({v} km/h)",
     f_humid: "Humid: water spots dry slowly ({v}%)",
     f_dust: "Dust in the air ({v} µg/m³)",
     f_vis: "Low visibility (haze or fog)",
@@ -273,7 +276,10 @@ const i18n = {
     recent_label: "Recent",
     units_toggle: "°C / °F",
     next_good_day: "Next good day",
-    updated_label: "Updated"
+    updated_label: "Updated",
+    privacy_more: "Read the full privacy policy",
+    footer_contact: "Contact",
+    footer_terms: "Terms",
   },
   fr: {
     share_x_downloaded: "Image téléchargée ! Joignez-la à votre tweet. 📸",
@@ -347,7 +353,7 @@ const i18n = {
     partner_cta: "Demander",
     featured_partners_title: "Partenaires en vedette",
     privacy_title: "Politique de confidentialité",
-    privacy_body: "Nous respectons votre vie privée. Nous n'utilisons votre localisation que pour la météo. Aucune donnée n'est partagée.",
+    privacy_body: "Votre position sert uniquement à afficher la prévision : les coordonnées sont envoyées à Open-Meteo pour la météo et à OpenStreetMap pour le nom de la ville ; sans partage de position, nous estimons votre ville à partir de votre adresse IP. Vos réglages et votre historique restent dans votre navigateur. Les annonces sont diffusées par Google AdSense, qui utilise des cookies.",
     footer_about: "À propos",
     footer_privacy: "Confidentialité",
     clean_hours: "propre",
@@ -411,7 +417,10 @@ const i18n = {
     recent_label: "Récents",
     units_toggle: "°C / °F",
     next_good_day: "Prochain bon jour",
-    updated_label: "Mis à jour"
+    updated_label: "Mis à jour",
+    privacy_more: "Lire la politique de confidentialité",
+    footer_contact: "Contact",
+    footer_terms: "Conditions",
   },
   es: {
     share_x_downloaded: "¡Imagen descargada! Adjúntala a tu tuit. 📸",
@@ -485,7 +494,7 @@ const i18n = {
     partner_cta: "Consultar",
     featured_partners_title: "Socios destacados",
     privacy_title: "Política de Privacidad",
-    privacy_body: "Respetamos su privacidad. Utilizamos su ubicación únicamente para pronósticos. No compartimos sus datos con terceros.",
+    privacy_body: "Tu ubicación solo se usa para mostrar el pronóstico: las coordenadas se envían a Open-Meteo para el tiempo y a OpenStreetMap para el nombre de la ciudad; si no compartes tu ubicación, estimamos tu ciudad por tu dirección IP. Los ajustes y tu historial se quedan en tu navegador. Los anuncios los sirve Google AdSense, que usa cookies.",
     footer_about: "Acerca de",
     footer_privacy: "Privacidad",
     clean_hours: "limpio",
@@ -549,7 +558,10 @@ const i18n = {
     recent_label: "Recientes",
     units_toggle: "°C / °F",
     next_good_day: "Próximo buen día",
-    updated_label: "Actualizado"
+    updated_label: "Actualizado",
+    privacy_more: "Leer la política de privacidad",
+    footer_contact: "Contacto",
+    footer_terms: "Términos",
   },
   de: {
     share_x_downloaded: "Bild heruntergeladen! Bitte an deinen Tweet anhängen. 📸",
@@ -623,7 +635,7 @@ const i18n = {
     partner_cta: "Anfragen",
     featured_partners_title: "Ausgewählte Partner",
     privacy_title: "Datenschutzerklärung",
-    privacy_body: "Wir respektieren Ihre Privatsphäre. Wir nutzen Ihren Standort ausschließlich für Wetterdaten. Daten werden nicht geteilt.",
+    privacy_body: "Dein Standort wird nur für die Vorhersage genutzt: Die Koordinaten gehen an Open-Meteo für das Wetter und an OpenStreetMap für den Ortsnamen; ohne Standortfreigabe schätzen wir deine Stadt anhand der IP-Adresse. Einstellungen und dein Waschverlauf bleiben in deinem Browser. Anzeigen liefert Google AdSense, das Cookies verwendet.",
     footer_about: "Über uns",
     footer_privacy: "Datenschutz",
     clean_hours: "sauber",
@@ -687,7 +699,10 @@ const i18n = {
     recent_label: "Zuletzt",
     units_toggle: "°C / °F",
     next_good_day: "Nächster guter Tag",
-    updated_label: "Aktualisiert"
+    updated_label: "Aktualisiert",
+    privacy_more: "Vollständige Datenschutzerklärung lesen",
+    footer_contact: "Kontakt",
+    footer_terms: "Nutzungsbedingungen",
   },
   tr: {
     share_x_downloaded: "Görsel indirildi! Lütfen tweetine ekle. 📸",
@@ -761,7 +776,7 @@ const i18n = {
     partner_cta: "İletişime Geç",
     featured_partners_title: "Öne Çıkan Ortaklar",
     privacy_title: "Gizlilik Politikası",
-    privacy_body: "Gizliliğinize saygı duyuyoruz. Konumunuzu yalnızca hava durumu için kullanırız. Verilerinizi kimseyle paylaşmayız.",
+    privacy_body: "Konumun yalnızca tahmini göstermek için kullanılır: koordinatlar hava durumu için Open-Meteo'ya, şehir adı için OpenStreetMap'e gider; konumunu paylaşmazsan şehrini IP adresinden tahmin ederiz. Ayarların ve yıkama geçmişin tarayıcında kalır. Reklamları çerez kullanan Google AdSense sunar.",
     footer_about: "Hakkında",
     footer_privacy: "Gizlilik",
     clean_hours: "temiz",
@@ -825,8 +840,11 @@ const i18n = {
     recent_label: "Son aramalar",
     units_toggle: "°C / °F",
     next_good_day: "Sonraki uygun gün",
-    updated_label: "Güncellendi"
-  }
+    updated_label: "Güncellendi",
+    privacy_more: "Gizlilik politikasının tamamını oku",
+    footer_contact: "İletişim",
+    footer_terms: "Koşullar",
+  },
 };
 
 let manualLangSelection = null;
