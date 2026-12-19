@@ -313,6 +313,8 @@
     footer a:hover { color: var(--ink); text-decoration: underline; }
 
     /* Loader + modal */
+    .loading-escape { margin-top: 6px; }
+    .loading-escape[hidden] { display: none; }
     .loading-overlay { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: var(--bg); transition: opacity .45s; }
     .loader-drop { width: 56px; height: 56px; color: var(--accent); animation: drip 1.4s ease-in-out infinite; }
     .loader-drop svg { width: 100%; height: 100%; }
@@ -428,7 +430,10 @@
   <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
     <div class="loader-drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8s6.5 6.6 6.5 11.4a6.5 6.5 0 0 1-13 0C5.5 9.4 12 2.8 12 2.8z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg></div>
     <div id="loading-text" data-i18n="location_detecting">Detecting your location...</div>
+    <button type="button" id="loading-escape" class="btn loading-escape" hidden>Change location</button>
   </div>
+  <script>/* Last-resort safety net: even if a script fails to load, never keep the page behind the loader. */
+  setTimeout(function(){var o=document.getElementById('loading-overlay');if(o&&!o.classList.contains('hidden')){o.classList.add('hidden');}},20000);</script>
 
   <header class="site-header">
     <div class="wrap">
@@ -736,6 +741,15 @@
   <script src="./translations.js"></script>
   <script>
     const IP_API = `https://get.geojs.io/v1/ip/geo.json`;
+    // Every network call gets a deadline, so a slow or stuck service can never freeze the page.
+    function fetchT(url, ms = 8000) {
+      const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = setTimeout(() => ctl && ctl.abort(), ms);
+      return Promise.race([
+        fetch(url, ctl ? { signal: ctl.signal } : undefined),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms + 500))
+      ]).finally(() => clearTimeout(timer));
+    }
     
     const svgs = {
       clear: `<svg class="weather-svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="#FFD700"/><g class="sun-rays" stroke="#FFD700" stroke-width="4" stroke-linecap="round"><line x1="50" y1="10" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="90"/><line x1="10" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="90" y2="50"/><line x1="22" y1="22" x2="29" y2="29"/><line x1="71" y1="71" x2="78" y2="78"/><line x1="22" y1="78" x2="29" y2="71"/><line x1="71" y1="29" x2="78" y2="22"/></g></svg>`,
@@ -773,6 +787,7 @@
     let counterTimer = null;
     let currentScore = 0;
     let reqSeq = 0;
+    let loadWatch = null, escapeTimer = null;
     let forecastTs = 0;
     let nextGoodIndex = -1;
     // °F/mph only for US places, unless the visitor picked units themselves.
@@ -831,19 +846,19 @@
       geoSettled = false;
       const settle = (fn) => { if (geoSettled) return; geoSettled = true; clearTimeout(guard); fn(); };
       // The browser's own timeout only starts after the user answers the prompt, so guard it ourselves.
-      const guard = setTimeout(() => settle(() => fallbackLocation()), 8000);
+      const guard = setTimeout(() => settle(() => fallbackLocation()), 6000);
       if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
           (pos) => settle(() => loadDataForLocation(pos.coords.latitude, pos.coords.longitude)),
           () => settle(() => fallbackLocation()),
-          { timeout: 7000, maximumAge: 600000 }
+          { timeout: 6000, maximumAge: 600000 }
         );
       } else settle(() => fallbackLocation());
     }
 
     async function fallbackLocation() {
       try {
-        const res = await fetch(IP_API);
+        const res = await fetchT(IP_API, 5000);
         const data = await res.json();
         if (data.latitude && data.longitude) await loadDataForLocation(data.latitude, data.longitude, data.city, data.country_code);
         else throw new Error('no location');
@@ -854,7 +869,7 @@
 
     async function getCityName(lat, lon) {
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=${currentLang}`);
+        const res = await fetchT(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=${currentLang}`, 5000);
         const data = await res.json();
         return { city: data.address.city || data.address.town || data.address.village || data.address.county || "Unknown", country_code: data.address.country_code?.toUpperCase() || "" };
       } catch(e) { return { city: "Unknown", country_code: "" }; }
@@ -933,12 +948,12 @@
       const sameDay = cached && cached.weather?.daily?.time?.[0] === locationToday(cached.weather.utc_offset_seconds);
       if (cached && sameDay && age < 30 * 60 * 1000) return cached;
       try {
-        const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=precipitation_probability,windspeed_10m,relativehumidity_2m,visibility,weathercode&daily=weathercode,precipitation_sum,windspeed_10m_max,precipitation_probability_max,temperature_2m_max,sunrise,sunset&timezone=auto&forecast_days=7`);
+        const wRes = await fetchT(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=precipitation_probability,windspeed_10m,relativehumidity_2m,visibility,weathercode&daily=weathercode,precipitation_sum,windspeed_10m_max,precipitation_probability_max,temperature_2m_max,sunrise,sunset&timezone=auto&forecast_days=7`);
         const weather = await wRes.json();
         if (!wRes.ok || weather.error || !weather.daily || !weather.hourly) throw new Error(weather.reason || 'weather unavailable');
         let air = null;
         try {
-          const aRes = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=dust,pm10&timezone=auto&forecast_days=3`);
+          const aRes = await fetchT(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=dust,pm10&timezone=auto&forecast_days=3`);
           const a = await aRes.json();
           if (aRes.ok && a.hourly) air = a;
         } catch(e) {}
@@ -1403,7 +1418,7 @@
       const note = (msg) => { const li = document.createElement('li'); li.className = 'note'; li.innerText = msg; list.appendChild(li); };
       let data = [];
       try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${encodeURIComponent(q)}&limit=5&accept-language=${currentLang}`);
+        const res = await fetchT(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${encodeURIComponent(q)}&limit=5&accept-language=${currentLang}`);
         data = await res.json();
         if (!Array.isArray(data)) data = [];
       } catch (e) { note(t('error_weather')); return; }
@@ -1545,8 +1560,26 @@
       }
     }
 
-    function showLoading() { const el = document.getElementById('loading-overlay'); el.classList.remove('hidden'); el.style.opacity = '1'; }
-    function hideLoading() { const el = document.getElementById('loading-overlay'); el.style.opacity = '0'; setTimeout(() => el.classList.add('hidden'), 500); }
+
+    function showLoading() {
+      const el = document.getElementById('loading-overlay'); el.classList.remove('hidden'); el.style.opacity = '1';
+      const esc = document.getElementById('loading-escape'); if (esc) { esc.hidden = true; esc.textContent = t('location_change'); }
+      clearTimeout(loadWatch); clearTimeout(escapeTimer);
+      // After a few seconds, let the visitor pick a city instead of waiting.
+      escapeTimer = setTimeout(() => { if (esc) esc.hidden = false; }, 4000);
+      // Never leave the page behind the loader: give up after 15 seconds and open the city search.
+      loadWatch = setTimeout(() => {
+        reqSeq++; geoSettled = true;
+        hideLoading(); showStatus(t('error_location'), !!lastRequest); toggleSearch(true);
+      }, 15000);
+    }
+    function hideLoading() {
+      clearTimeout(loadWatch); clearTimeout(escapeTimer);
+      const el = document.getElementById('loading-overlay'); el.style.opacity = '0'; setTimeout(() => el.classList.add('hidden'), 500);
+    }
+    document.getElementById('loading-escape')?.addEventListener('click', () => {
+      reqSeq++; geoSettled = true; hideLoading(); toggleSearch(true);
+    });
 
     function openShareModal() {
       const modal = document.getElementById('share-modal');
