@@ -154,6 +154,7 @@ const i18n = {
     stat_days: "{n} يوم",
     stat_every: "تغسل كل",
     stat_one_day: "يوم واحد",
+    partner_note: "راسلنا باسم مغسلتك ومدينتك، ونرد عليك بخيارات الإعلان المتاحة.",
   },
   en: {
     share_x_downloaded: "Image downloaded! Please attach it to your tweet. 📸",
@@ -310,6 +311,7 @@ const i18n = {
     stat_days: "{n} days",
     stat_every: "You wash every",
     stat_one_day: "1 day",
+    partner_note: "Email us with your car wash name and city, and we'll reply with the advertising options available.",
   },
   fr: {
     share_x_downloaded: "Image téléchargée ! Joignez-la à votre tweet. 📸",
@@ -466,6 +468,7 @@ const i18n = {
     stat_days: "{n} jours",
     stat_every: "Vous lavez tous les",
     stat_one_day: "1 jour",
+    partner_note: "Écrivez-nous avec le nom de votre station de lavage et votre ville, et nous vous répondrons avec les options publicitaires disponibles.",
   },
   es: {
     share_x_downloaded: "¡Imagen descargada! Adjúntala a tu tuit. 📸",
@@ -622,6 +625,7 @@ const i18n = {
     stat_days: "{n} días",
     stat_every: "Lavas cada",
     stat_one_day: "1 día",
+    partner_note: "Escríbenos con el nombre de tu lavadero y tu ciudad, y te responderemos con las opciones de publicidad disponibles.",
   },
   de: {
     share_x_downloaded: "Bild heruntergeladen! Bitte an deinen Tweet anhängen. 📸",
@@ -778,6 +782,7 @@ const i18n = {
     stat_days: "{n} Tage",
     stat_every: "Du wäschst alle",
     stat_one_day: "1 Tag",
+    partner_note: "Schreib uns den Namen deiner Waschanlage und deine Stadt, und wir antworten mit den verfügbaren Werbemöglichkeiten.",
   },
   tr: {
     share_x_downloaded: "Görsel indirildi! Lütfen tweetine ekle. 📸",
@@ -934,6 +939,7 @@ const i18n = {
     stat_days: "{n} gün",
     stat_every: "Yıkama sıklığın",
     stat_one_day: "1 gün",
+    partner_note: "Oto yıkamanızın adını ve şehrinizi bize yazın, mevcut reklam seçenekleriyle size dönelim.",
   },
 };
 

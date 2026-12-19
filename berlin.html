@@ -292,6 +292,7 @@
     .partner-head { max-width: 620px; margin-bottom: 28px; }
     .partner-head h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); }
     .partner-head p { color: var(--muted); margin-top: 10px; }
+    .partner-note { color: var(--muted); margin: -6px 0 20px; }
     .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 26px; }
     .plan { padding: 22px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; position: relative; }
     .plan.is-popular { border: 2px solid var(--accent); }
@@ -685,24 +686,7 @@
           <h2 data-i18n="partner_title">Advertise Your Car Wash</h2>
           <p data-i18n="partner_subtitle">Partner with us and get your business in front of local drivers exactly when they are looking to wash their cars.</p>
         </div>
-        <div class="plans">
-          <div class="plan">
-            <h3 data-i18n="pkg_basic_title">Basic</h3>
-            <div class="plan-price num"><span data-i18n="pkg_basic_price">$29</span><small data-i18n="pkg_per_month">/mo</small></div>
-            <ul><li data-i18n="pkg_feature_1">Local Directory Listing</li><li data-i18n="pkg_feature_2">Standard Placement</li></ul>
-          </div>
-          <div class="plan is-popular">
-            <span class="plan-badge" data-i18n="pkg_pro_badge">MOST POPULAR</span>
-            <h3 data-i18n="pkg_pro_title">Pro</h3>
-            <div class="plan-price num"><span data-i18n="pkg_pro_price">$79</span><small data-i18n="pkg_per_month">/mo</small></div>
-            <ul><li data-i18n="pkg_feature_1">Local Directory Listing</li><li data-i18n="pkg_feature_3">Priority Placement</li><li data-i18n="pkg_feature_4">Link to your website</li></ul>
-          </div>
-          <div class="plan">
-            <h3 data-i18n="pkg_featured_title">Featured</h3>
-            <div class="plan-price num"><span data-i18n="pkg_featured_price">$199</span><small data-i18n="pkg_per_month">/mo</small></div>
-            <ul><li data-i18n="pkg_feature_5">Homepage Banner</li><li data-i18n="pkg_feature_6">Exclusive City Sponsor</li><li data-i18n="pkg_feature_7">Analytics Dashboard</li></ul>
-          </div>
-        </div>
+        <p class="partner-note" data-i18n="partner_note">Email us with your car wash name and city, and we'll reply with the advertising options available.</p>
         <a href="mailto:patriot.sa4@gmail.com" class="btn btn-solid">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
           <span data-i18n="partner_cta">Contact Us</span>
