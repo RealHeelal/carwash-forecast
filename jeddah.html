@@ -492,7 +492,7 @@
           <p id="verdict-sr" class="sr-only" role="status"></p>
           <div class="best-hour" id="best-hour-row" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <span><span id="best-hour-label" data-i18n="best_hour_label">Best time today</span>: <strong id="best-hour" class="num">--</strong></span><button type="button" id="best-hour-cal" onclick="addToCalendar()" hidden data-i18n="add_calendar">Add to calendar</button>
+            <span><span id="best-hour-label" data-i18n="best_hour_label">Best time today</span>: <strong id="best-hour" class="num">--</strong></span><button type="button" id="best-hour-cal" onclick="addToCalendar(true)" hidden data-i18n="add_calendar">Add to calendar</button>
           </div>
           <div class="brief">
             <span><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg><small data-i18n="temp_label">Max temp</small> <span id="brief-temp" class="num">--</span></span>
@@ -774,6 +774,7 @@
     let currentScore = 0;
     let reqSeq = 0;
     let forecastTs = 0;
+    let nextGoodIndex = -1;
     // °F/mph only for US places, unless the visitor picked units themselves.
     let chosenUnits = store.get('cwf_units');
     const U = () => chosenUnits || (currentCountryCode === 'US' ? 'F' : 'C');
@@ -1089,7 +1090,7 @@
       
       const themeState = applyBackgroundTheme(rain, dust, wCode);
       applySky(wData, aData);
-      document.getElementById('weather-ill-container').innerHTML = getWeatherIcon(wCode);
+      document.getElementById('weather-ill-container').innerHTML = dust > 100 && !(wCode >= 51) ? ICONS.dust : getWeatherIcon(wCode);
 
       if (dust > 400) {
         const w = document.getElementById('dust-warning');
@@ -1251,12 +1252,17 @@
       const label = document.getElementById('best-hour-label'), calBtn = document.getElementById('best-hour-cal');
       row.hidden = false;
       // On a poor day, point to the next good day instead of a time today.
-      if (currentScore < 60 && bestDayIndex > 0) {
+      if (currentScore < 60) {
+        // Today is poor: point to the best of the coming days (today itself is excluded).
+        const sc = findBestDay(wData).scores;
+        let k = 1; for (let i = 2; i < sc.length; i++) if (sc[i] > sc[k]) k = i;
+        nextGoodIndex = k;
         label.innerText = t('next_good_day');
-        out.innerText = `${t('days')[forecastDay(wData, bestDayIndex)]} (${findBestDay(wData).bestScore})`;
+        out.innerText = `${t('days')[forecastDay(wData, k)]} (${sc[k]})`;
         calBtn.hidden = false;
         return;
       }
+      nextGoodIndex = -1;
       label.innerText = t('best_hour_label'); calBtn.hidden = true;
       const nowLocal = new Date(Date.now() + (wData.utc_offset_seconds || 0) * 1000);
       const hourNow = nowLocal.getUTCHours();
@@ -1277,10 +1283,11 @@
       out.innerText = best < 0 ? t('best_hour_none') : `${pad(best)}–${pad(best + 2)}`;
     }
 
-    function addToCalendar() {
-      if (!weatherData || bestDayIndex < 0) return;
-      const day = weatherData.daily.time[bestDayIndex].replace(/-/g, '');
-      const [y, m, d] = weatherData.daily.time[bestDayIndex].split('-').map(Number);
+    function addToCalendar(useNext) {
+      const idx = useNext && nextGoodIndex > 0 ? nextGoodIndex : bestDayIndex;
+      if (!weatherData || idx < 0) return;
+      const day = weatherData.daily.time[idx].replace(/-/g, '');
+      const [y, m, d] = weatherData.daily.time[idx].split('-').map(Number);
       const next = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10).replace(/-/g, '');
       const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
       const where = currentCity ? cityLabel(currentCity) : '';
