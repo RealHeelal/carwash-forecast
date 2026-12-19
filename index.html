@@ -1049,6 +1049,7 @@ if(u.includes("air-quality")){const a=air();if(kind==="dust")a.hourly.dust=a.hou
       const night = rise && set ? (nowLocal < rise || nowLocal >= set) : (hour < 6 || hour >= 18);
       const intensity = kind === 'dust' ? Math.min(1, dust / 300) : kind === 'rain' || kind === 'storm' ? Math.max(.4, rain / 100) : 1;
       window.Sky.set({ kind, night, wind: wData.daily.windspeed_10m_max[0] || 0, intensity });
+      if (night && (kind === 'clear' || kind === 'partly')) document.getElementById('weather-ill-container').innerHTML = ICONS.moon;
     }
 
     const ICONS = {
@@ -1059,7 +1060,8 @@ if(u.includes("air-quality")){const a=air();if(kind==="dust")a.hourly.dust=a.hou
       rain: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15h10a4 4 0 0 0 .5-8A5.5 5.5 0 0 0 6.9 8.8 3.1 3.1 0 0 0 7 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/></svg>',
       snow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14h10a4 4 0 0 0 .5-8A5.5 5.5 0 0 0 6.9 7.8 3.1 3.1 0 0 0 7 14z"/><path d="M8 18h.01M12 20h.01M16 18h.01M10 22h.01M14 22h.01"/></svg>',
       storm: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14h10a4 4 0 0 0 .5-8A5.5 5.5 0 0 0 6.9 7.8 3.1 3.1 0 0 0 7 14z"/><path d="M12.5 14l-2.5 4h3l-2 4"/></svg>',
-      dust: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h16a2.5 2.5 0 1 1-2.5 2.5M3 16h8"/></svg>'
+      dust: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h16a2.5 2.5 0 1 1-2.5 2.5M3 16h8"/></svg>',
+      moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'
     };
     function getWeatherIcon(code) {
       if (code === 0 || code === 1) return ICONS.sun;
