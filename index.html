@@ -729,7 +729,7 @@
     </div>
   </div>
 
-  <script>/* DEMO ONLY, never merge: fixture weather for screenshots. ?demo=clear|partly|cloudy|fog|rain|storm|snow|dust  &night=1 */(function(){const q=location.search;const m=q.match(/[?&]demo=?([a-z]*)/);if(!m)return;const kind=m[1]||"clear";const night=/[?&]night=1/.test(q);try{localStorage.removeItem("cwf_last")}catch(e){}function weather() {
+  <script>/* DEMO ONLY, never merge: fixture weather for screenshots. ?demo=clear|partly|cloudy|fog|rain|storm|snow|dust  &night=1 */(function(){const q=location.search;const m=q.match(/[?&]demo=?([a-z]*)/);if(!m)return;const kind=m[1]||"clear";const night=/[?&]night=1/.test(q);try{localStorage.removeItem("cwf_last");Object.keys(localStorage).filter(k=>k.startsWith("cwf_fc_")).forEach(k=>localStorage.removeItem(k))}catch(e){}function weather() {
   const days = 7, hourly = { time: [], precipitation_probability: [], windspeed_10m: [], relativehumidity_2m: [], visibility: [], weathercode: [] };
   const start = new Date(Date.UTC(2026, 11, 19));
   for (let h = 0; h < days * 24; h++) {
