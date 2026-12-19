@@ -1067,7 +1067,7 @@
     function renderAll(wData, aData) {
       const score = calculateWashScore(wData, aData);
       renderVerdict(score, wData, aData);
-      const bestDayInfo = findBestDay(wData);
+      const bestDayInfo = findBestDay(wData, aData, score);
       bestDayIndex = bestDayInfo.bestDayIdx;
       renderForecastStrip(bestDayInfo.scores, wData);
       const cleanHours = calcSurvivalHours(bestDayInfo.bestDayIdx, wData);
@@ -1126,7 +1126,14 @@
       document.getElementById('brief-hum').innerText = `${Math.round(wData.hourly.relativehumidity_2m[12])}%`;
     }
 
-    function findBestDay(wData) {
+    let lastBestDay = null;
+    // Day i's peak dust (the air-quality feed covers about 3 days; null beyond that).
+    function dayDust(aData, i) {
+      const d = aData?.hourly?.dust; if (!Array.isArray(d)) return null;
+      const v = d.slice(i * 24, i * 24 + 24).filter(x => typeof x === 'number');
+      return v.length ? Math.max(...v) : null;
+    }
+    function findBestDay(wData, aData, todayScore) {
       let bestDayIdx = 0; let bestScore = -1; let scores = [];
       for (let i = 0; i < 7; i++) {
         let rain = wData.daily.precipitation_probability_max[i] || 0;
@@ -1139,11 +1146,23 @@
         else if (rain > 50) s = Math.min(s, 40);
         else if (rain > 30) s = Math.min(s, 64);
         
+        // Same dust limits as today's score, for the days the dust feed covers.
+        const dust = dayDust(aData, i);
+        if (dust !== null) {
+          if (dust > 600) s = Math.min(s, 5);
+          else if (dust > 400) s = Math.min(s, 10);
+          else if (dust > 200) s = Math.min(s, 25);
+          else if (dust > 100) s = Math.min(s - 25, 64);
+          else if (dust > 50) s -= 15;
+        }
+        // Today's bar never reads better than today's main score.
+        if (i === 0 && typeof todayScore === 'number') s = Math.min(s, todayScore);
         s = Math.round(s);
         scores.push(Math.max(0, s));
         if (s > bestScore) { bestScore = s; bestDayIdx = i; }
       }
-      return { bestDayIdx, bestScore, scores };
+      lastBestDay = { bestDayIdx, bestScore, scores };
+      return lastBestDay;
     }
 
     function calcSurvivalHours(startDayIdx, wData) {
@@ -1255,8 +1274,9 @@
       // On a poor day, point to the next good day instead of a time today.
       if (currentScore < 60) {
         // Today is poor: point to the best of the coming days (today itself is excluded).
-        const sc = findBestDay(wData).scores;
-        let k = 1; for (let i = 2; i < sc.length; i++) if (sc[i] > sc[k]) k = i;
+        const sc = (lastBestDay || findBestDay(wData)).scores;
+        let k = sc.findIndex((v, i) => i > 0 && v >= 80);
+        if (k < 1) { k = 1; for (let i = 2; i < sc.length; i++) if (sc[i] > sc[k]) k = i; }
         nextGoodIndex = k;
         label.innerText = t('next_good_day');
         out.innerText = `${t('days')[forecastDay(wData, k)]} (${sc[k]})`;
