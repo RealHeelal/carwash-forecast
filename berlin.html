@@ -315,6 +315,10 @@
     .blog-link:hover { border-color: var(--accent); }
     .blog-link span { color: var(--muted); font-size: .92rem; line-height: 1.5; }
     .blog-more { margin-top: 14px; font-weight: 600; }
+    .history-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .history-stats > div { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+    .history-stats strong { font-size: 1.15rem; }
+    .history-stats small { color: var(--muted); font-size: .82rem; }
     .aff-note { color: var(--muted); font-size: .88rem; margin: -8px 0 16px; }
     .blog-ar { display: none; }
     html[lang="ar"] .blog-ar { display: revert; }
@@ -516,6 +520,7 @@
           <div class="brief">
             <span><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg><small data-i18n="temp_label">Max temp</small> <span id="brief-temp" class="num">--</span></span>
             <span><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M12 2.7l5.7 5.7a8 8 0 1 1-11.3 0z"/></svg><small data-i18n="humidity_label">Humidity</small> <span id="brief-hum" class="num">--</span></span>
+            <span><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15h10a4 4 0 0 0 .5-8A5.5 5.5 0 0 0 6.9 8.8 3.1 3.1 0 0 0 7 15z"/><path d="M9 18.5l-.8 2M13 18.5l-.8 2"/></svg><small data-i18n="next_rain_label">Next rain</small> <span id="brief-rain">--</span></span>
           </div>
           <div class="actions">
             <button id="share-score-btn" class="btn btn-solid" onclick="openShareModal()">
@@ -530,6 +535,10 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>
               <span data-i18n="subscribe_btn">Get Daily Wash Score</span>
             </button>
+            <a id="nearby-btn" class="btn" href="https://www.google.com/maps/search/car+wash/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <span data-i18n="nearby_btn">Car washes nearby</span>
+            </a>
           </div>
         </div>
 
@@ -826,6 +835,19 @@
       return v.length ? Math.max(...v) : null;
     }
     const dustOr0 = (aData) => dustLevel(aData) ?? 0;
+    // Peak pollen (grains/m³) for day i, from Open-Meteo's European pollen feed (null elsewhere).
+    const POLLEN_KEYS = ['grass_pollen', 'birch_pollen', 'olive_pollen', 'ragweed_pollen'];
+    function dayPollen(aData, i = 0) {
+      const h = aData?.hourly; if (!h) return null;
+      let max = null;
+      for (const k of POLLEN_KEYS) {
+        const arr = h[k]; if (!Array.isArray(arr)) continue;
+        for (const x of arr.slice(i * 24, i * 24 + 24)) if (typeof x === 'number' && (max === null || x > max)) max = x;
+      }
+      return max;
+    }
+    // Pollen settles on a fresh wash like fine dust: a small penalty, never a cap.
+    const pollenPenalty = (p) => p === null ? 0 : p >= 80 ? 10 : p >= 30 ? 5 : 0;
     const escapeHtml = (x) => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     let lastRequest = null;
     let geoSettled = false;
@@ -969,7 +991,7 @@
         if (!wRes.ok || weather.error || !weather.daily || !weather.hourly) throw new Error(weather.reason || 'weather unavailable');
         let air = null;
         try {
-          const aRes = await fetchT(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=dust,pm10&timezone=auto&forecast_days=3`);
+          const aRes = await fetchT(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=dust,pm10,grass_pollen,birch_pollen,olive_pollen,ragweed_pollen&timezone=auto&forecast_days=3`);
           const a = await aRes.json();
           if (aRes.ok && a.hourly) air = a;
         } catch(e) {}
@@ -1017,6 +1039,8 @@
       else if (rain24h > 50) score = Math.min(score, 25);
       else if (rain24h > 30) score -= 30; 
       else if (rain24h > 15) score -= 15;
+
+      score = Math.min(score, 100) - pollenPenalty(dayPollen(aData, 0));
 
       if (humidity > 65) score = Math.min(score, 70);
       if (rain24h > 30 || windSpeed > 35 || dustLevel > 100) score = Math.min(score, 64);
@@ -1108,6 +1132,8 @@
       renderRegionalTips(currentCountryCode);
       renderWhy(wData, aData, score);
       renderBestHour(wData);
+      renderNextRain(wData);
+      updateNearbyLink();
       renderHistory();
       setTimeout(() => checkPushNotification(score), 1000);
     }
@@ -1187,6 +1213,7 @@
           else if (dust > 100) s = Math.min(s - 25, 64);
           else if (dust > 50) s -= 15;
         }
+        s -= pollenPenalty(dayPollen(aData, i));
         // Today's bar never reads better than today's main score.
         if (i === 0 && typeof todayScore === 'number') s = Math.min(s, todayScore);
         s = Math.round(s);
@@ -1195,6 +1222,24 @@
       }
       lastBestDay = { bestDayIdx, bestScore, scores };
       return lastBestDay;
+    }
+
+    // First forecast day with a real chance of rain, so people can plan around it.
+    function renderNextRain(wData) {
+      const el = document.getElementById('brief-rain'); if (!el) return;
+      const p = wData.daily.precipitation_probability_max || [];
+      const i = p.findIndex(v => (v || 0) >= 40);
+      if (i === -1) { el.innerText = t('next_rain_none'); return; }
+      const day = i === 0 ? t('today_label') : i === 1 ? t('tomorrow_label') : t('days')[forecastDay(wData, i)];
+      el.innerText = `${day} (${Math.round(p[i])}%)`;
+    }
+
+    // Google Maps search for car washes around the forecast location, in the visitor's language.
+    function updateNearbyLink() {
+      const a = document.getElementById('nearby-btn'); if (!a) return;
+      const q = encodeURIComponent(t('nearby_query'));
+      const ll = lastRequest && isFinite(+lastRequest[0]) && isFinite(+lastRequest[1]) ? `/@${(+lastRequest[0]).toFixed(4)},${(+lastRequest[1]).toFixed(4)},13z` : '';
+      a.href = `https://www.google.com/maps/search/${q}${ll}`;
     }
 
     function calcSurvivalHours(startDayIdx, wData) {
@@ -1288,6 +1333,8 @@
       if (wind > 20) items.push(t('f_wind').replace('{v}', fmtWind(wind)));
       if (hum > 70) add('f_humid', hum);
       if (vis < 5000) add('f_vis', 0);
+      const pollen = dayPollen(aData, 0);
+      if (pollenPenalty(pollen)) add('f_pollen', pollen);
       if (!items.length || score >= 80) {
         let dry = 0; for (let i = 1; i <= 3; i++) if (wData.daily.precipitation_probability_max[i] < 15) dry++;
         const good = dry >= 2 ? t('f_dry') : t('why_good');
@@ -1504,7 +1551,7 @@
       const score = currentScore;
       const history = store.json('wash_history', []);
       history.unshift({ date: new Date().toISOString(), score: score, location: currentCity || 'Unknown' });
-      if (history.length > 10) history.length = 10;
+      if (history.length > 50) history.length = 50;
       store.set('wash_history', JSON.stringify(history));
       renderHistory();
       alert(i18n[currentLang].log_wash_btn + " ✅");
@@ -1522,7 +1569,18 @@
       }
 
       listEl.innerHTML = '';
-      history.forEach(item => {
+      const nDays = (n) => n === 1 ? t('stat_one_day') : t('stat_days').replace('{n}', n);
+      const stats = document.createElement('div'); stats.className = 'history-stats';
+      const avgScore = Math.round(history.reduce((a, h) => a + (+h.score || 0), 0) / history.length);
+      const since = Math.floor((Date.now() - new Date(history[0].date)) / 86400000);
+      const cells = [[t('stat_washes'), history.length], [t('stat_avg_score'), `${avgScore}/100`], [t('stat_since'), since === 0 ? t('today_label') : nDays(since)]];
+      if (history.length > 1) {
+        const span = (new Date(history[0].date) - new Date(history[history.length - 1].date)) / 86400000;
+        cells.push([t('stat_every'), nDays(Math.max(1, Math.round(span / (history.length - 1))))]);
+      }
+      cells.forEach(([k, v]) => { const c = document.createElement('div'); const b = document.createElement('strong'); b.className = 'num'; b.innerText = v; const l = document.createElement('small'); l.innerText = k; c.append(b, l); stats.appendChild(c); });
+      listEl.appendChild(stats);
+      history.slice(0, 10).forEach(item => {
         const d = new Date(item.date);
         const row = document.createElement('div'); row.className = 'history-row';
         const a = document.createElement('span'); a.innerText = `${d.toLocaleDateString(currentLang)} · ${item.location}`;
