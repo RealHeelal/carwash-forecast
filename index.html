@@ -310,6 +310,16 @@
     .city-link svg { width: 16px; height: 16px; color: var(--muted); }
     [dir="rtl"] .city-link svg { transform: scaleX(-1); }
 
+    .blog-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .blog-link { display: flex; flex-direction: column; gap: 6px; padding: 18px; text-decoration: none; color: var(--ink); }
+    .blog-link:hover { border-color: var(--accent); }
+    .blog-link span { color: var(--muted); font-size: .92rem; line-height: 1.5; }
+    .blog-more { margin-top: 14px; font-weight: 600; }
+    .aff-note { color: var(--muted); font-size: .88rem; margin: -8px 0 16px; }
+    .blog-ar { display: none; }
+    html[lang="ar"] .blog-ar { display: revert; }
+    html[lang="ar"] .blog-list.blog-ar { display: grid; }
+    html[lang="ar"] .blog-en { display: none; }
     footer { margin-top: 80px; border-top: 1px solid var(--line); padding: 32px 0 28px; color: var(--muted); font-size: .92rem; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; justify-content: space-between; align-items: center; }
     footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
@@ -617,6 +627,15 @@
       <div id="history-list" class="history-list card"><div class="empty" data-i18n="history_empty">No washes logged yet.</div></div>
     </section>
 
+    <!--blog:start-->
+    <section id="blog" class="section">
+      <div class="section-head"><h2><span class="blog-en">From the car care blog</span><span class="blog-ar" lang="ar">من مدونة العناية بالسيارة</span></h2></div>
+      <div class="blog-list blog-en"><a class="blog-link card" href="/blog/waterless-and-rinseless-car-wash"><strong>Waterless vs Rinseless Car Wash: When and How to Use Each</strong><span>The difference between waterless and rinseless car washing, when each is safe, how to avoid scratches, and how to wash in an apartment or parking garage.</span></a><a class="blog-link card" href="/blog/water-spots-causes-and-removal"><strong>Water Spots on Car Paint: Causes, Removal and Prevention</strong><span>Why water spots form in heat and hard water, how to tell mineral spots from etching, and how to remove them step by step, from rewash to polish.</span></a><a class="blog-link card" href="/blog/washing-your-car-after-a-dust-storm"><strong>Washing Your Car After a Dust Storm: Safe Step-by-Step</strong><span>Why you should never wipe dry dust, when to wash after a sandstorm, how to pre-rinse safely, and which filters, wipers and interior spots to check.</span></a><a class="blog-link card" href="/blog/two-bucket-hand-wash-guide"><strong>Two-Bucket Hand Wash: A Step-by-Step Guide Without Swirls</strong><span>How to hand wash a car with the two-bucket method: the kit, pre-rinse, grit guards, washing order, drying, and the mistakes that cause swirl marks.</span></a><a class="blog-link card" href="/blog/sunshades-and-car-covers-guide"><strong>Sunshades and Car Covers: A Practical Guide</strong><span>How to choose and use windshield sunshades, side window shades and indoor or outdoor car covers, and how to stop a cover from scratching a dusty car.</span></a><a class="blog-link card" href="/blog/reading-the-forecast-before-a-car-wash"><strong>Reading the Forecast Before a Car Wash</strong><span>How to read rain probability, wind, dust in µg/m³, humidity and visibility before washing, and how the wash score combines them to find a clean window.</span></a></div>
+      <div class="blog-list blog-ar" lang="ar" dir="rtl"><a class="blog-link card" href="/ar/blog/waterless-and-rinseless-car-wash"><strong>غسيل السيارة بدون ماء أو بدون شطف: الفرق والطريقة</strong><span>الفرق بين غسيل السيارة بدون ماء وبدون شطف، ومتى تكون كل طريقة آمنة، وكيف تتجنب الخدوش، وكيف تغسل سيارتك في الشقة أو الموقف السفلي.</span></a><a class="blog-link card" href="/ar/blog/water-spots-causes-and-removal"><strong>إزالة بقع الماء من طلاء السيارة: الأسباب والحل</strong><span>لماذا تتكوّن بقع الماء مع الحرارة والماء العسر، وكيف تفرّق بين الترسبات المعدنية والحفر، وطرق إزالتها خطوة بخطوة من إعادة الغسيل حتى التلميع.</span></a><a class="blog-link card" href="/ar/blog/washing-your-car-after-a-dust-storm"><strong>غسيل السيارة بعد العاصفة الترابية: خطوات آمنة</strong><span>لماذا لا تمسح الغبار جافًا أبدًا، ومتى تغسل سيارتك بعد العاصفة الترابية، وكيف تشطف بأمان، وما الفلاتر والمساحات وزوايا المقصورة التي تستحق الفحص.</span></a><a class="blog-link card" href="/ar/blog/two-bucket-hand-wash-guide"><strong>غسيل السيارة يدويًا بطريقة السطلين بدون خدوش</strong><span>كيف تغسل سيارتك يدويًا بطريقة السطلين: الأدوات، والشطف التمهيدي، وشبكات الحماية، وترتيب الغسيل، والتجفيف، والأخطاء التي تسبب خدوش الدوامات.</span></a><a class="blog-link card" href="/ar/blog/sunshades-and-car-covers-guide"><strong>دليل عملي لواقيات الشمس وأغطية السيارات</strong><span>كيف تختار واقيات الشمس للزجاج الأمامي والنوافذ الجانبية وأغطية السيارة الداخلية والخارجية وتستخدمها، وكيف تمنع الغطاء من خدش سيارة مغبرة في الرياح.</span></a><a class="blog-link card" href="/ar/blog/reading-the-forecast-before-a-car-wash"><strong>كيف تقرأ توقعات الطقس قبل غسيل السيارة</strong><span>تعلّم قراءة احتمال المطر وسرعة الرياح والغبار بوحدة µg/m³ والرطوبة ومدى الرؤية قبل الغسيل، وكيف يجمعها مؤشر الغسيل لتحديد فترة النظافة الأطول خلال أسبوعك.</span></a></div>
+      <p class="blog-more"><a class="blog-en" href="/blog">All articles →</a><a class="blog-ar" href="/ar/blog" lang="ar">كل المقالات ←</a></p>
+    </section>
+    <!--blog:end-->
+
     <section id="articles" class="section">
       <div class="section-head"><h2 data-i18n="blog_title">Car Care Insights</h2></div>
       <div class="articles">
@@ -637,6 +656,7 @@
 
     <section id="products" class="section">
       <div class="section-head"><h2 data-i18n="products_title">Recommended Car Care Products</h2></div>
+      <p class="aff-note" data-i18n="affiliate_note">As an Amazon Associate we earn from qualifying purchases. Prices and availability are set by Amazon.</p>
       <div class="products">
         <div class="product card"><span class="product-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h6l1 4H7l1-4zM7 7h8v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7z"/><circle cx="18.5" cy="6" r="1.5"/><circle cx="19" cy="11" r="1"/></svg></span><h3 data-i18n="prod_shampoo">Car Wash Shampoo</h3><p data-i18n="prod_shampoo_desc">Premium suds for a scratch-free wash.</p><a href="https://www.amazon.com/s?k=car+wash+shampoo&tag=iabufaisl-21" onclick="openAmazon('/s?k=car+wash+shampoo&tag=iabufaisl-21'); return false;" target="_blank" class="btn" rel="sponsored nofollow" data-i18n="buy_on_amazon">Buy on Amazon</a></div>
         <div class="product card"><span class="product-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16M8 6v12"/></svg></span><h3 data-i18n="prod_towels">Microfiber Towels</h3><p data-i18n="prod_towels_desc">Ultra-soft towels for streak-free drying.</p><a href="https://www.amazon.com/s?k=microfiber+towels+car&tag=iabufaisl-21" onclick="openAmazon('/s?k=microfiber+towels+car&tag=iabufaisl-21'); return false;" target="_blank" class="btn" rel="sponsored nofollow" data-i18n="buy_on_amazon">Buy on Amazon</a></div>
@@ -707,6 +727,7 @@
         <a href="#how-it-works" data-i18n="how_title">How does it work?</a>
         <a href="#articles" data-i18n="blog_title">Car Care Insights</a>
         <a href="#partner" data-i18n="partner_title">Advertise Your Car Wash</a>
+        <a href="/blog" data-i18n="footer_blog">Blog</a>
         <a href="/about" data-i18n="footer_about">About</a>
         <a href="/contact" data-i18n="footer_contact">Contact</a>
         <a href="/privacy" data-i18n="footer_privacy">Privacy</a>

@@ -139,6 +139,8 @@ const i18n = {
     privacy_more: "اقرأ سياسة الخصوصية كاملة",
     footer_contact: "تواصل معنا",
     footer_terms: "الشروط",
+    affiliate_note: "بصفتنا مشتركين في برنامج Amazon Associates نحصل على عمولة من المشتريات المؤهلة. الأسعار والتوفر تحددها أمازون.",
+    footer_blog: "المدونة",
   },
   en: {
     share_x_downloaded: "Image downloaded! Please attach it to your tweet. 📸",
@@ -280,6 +282,8 @@ const i18n = {
     privacy_more: "Read the full privacy policy",
     footer_contact: "Contact",
     footer_terms: "Terms",
+    affiliate_note: "As an Amazon Associate we earn from qualifying purchases. Prices and availability are set by Amazon.",
+    footer_blog: "Blog",
   },
   fr: {
     share_x_downloaded: "Image téléchargée ! Joignez-la à votre tweet. 📸",
@@ -421,6 +425,8 @@ const i18n = {
     privacy_more: "Lire la politique de confidentialité",
     footer_contact: "Contact",
     footer_terms: "Conditions",
+    affiliate_note: "En tant que Partenaire Amazon, nous percevons une commission sur les achats éligibles. Les prix et la disponibilité sont fixés par Amazon.",
+    footer_blog: "Blog",
   },
   es: {
     share_x_downloaded: "¡Imagen descargada! Adjúntala a tu tuit. 📸",
@@ -562,6 +568,8 @@ const i18n = {
     privacy_more: "Leer la política de privacidad",
     footer_contact: "Contacto",
     footer_terms: "Términos",
+    affiliate_note: "Como Afiliado de Amazon, ganamos con las compras que cumplen los requisitos. Amazon fija los precios y la disponibilidad.",
+    footer_blog: "Blog",
   },
   de: {
     share_x_downloaded: "Bild heruntergeladen! Bitte an deinen Tweet anhängen. 📸",
@@ -703,6 +711,8 @@ const i18n = {
     privacy_more: "Vollständige Datenschutzerklärung lesen",
     footer_contact: "Kontakt",
     footer_terms: "Nutzungsbedingungen",
+    affiliate_note: "Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Preise und Verfügbarkeit legt Amazon fest.",
+    footer_blog: "Blog",
   },
   tr: {
     share_x_downloaded: "Görsel indirildi! Lütfen tweetine ekle. 📸",
@@ -844,6 +854,8 @@ const i18n = {
     privacy_more: "Gizlilik politikasının tamamını oku",
     footer_contact: "İletişim",
     footer_terms: "Koşullar",
+    affiliate_note: "Amazon Ortağı olarak uygun satın alımlardan komisyon kazanıyoruz. Fiyat ve stok durumunu Amazon belirler.",
+    footer_blog: "Blog",
   },
 };
 
@@ -879,6 +891,10 @@ const ORIGINAL_TITLE = document.title;
 
 function detectInitialLanguage(defaultCityLang) {
   if (manualLangSelection) return manualLangSelection;
+  try {
+    const urlLang = new URLSearchParams(location.search).get('lang');
+    if (urlLang && SUPPORTED_LANGS.includes(urlLang)) return urlLang;
+  } catch (e) {}
   if (defaultCityLang) return defaultCityLang;
   let browserLang = (navigator.language || 'en').split('-')[0];
   if (SUPPORTED_LANGS.includes(browserLang)) return browserLang;
