@@ -50,7 +50,7 @@ const urlOf = (lang, slug) => (lang === 'ar' ? '/ar/blog/' : '/blog/') + (slug |
 const indexUrl = (lang) => (lang === 'ar' ? '/ar/blog' : '/blog');
 
 // Rewrite links between articles to this language's article URLs; keep tool and city links.
-const CITIES = ['riyadh', 'dubai', 'jeddah', 'cairo', 'istanbul', 'paris', 'berlin', 'london', 'madrid', 'new-york'];
+const CITIES = ['riyadh', 'dubai', 'jeddah', 'cairo', 'istanbul', 'paris', 'berlin', 'london', 'madrid', 'new-york', 'chicago', 'toronto', 'boston', 'denver', 'minneapolis', 'detroit'];
 const toolUrl = (lang, city) => (city ? '/' + city : '/') + (lang === 'ar' ? '?lang=ar' : '');
 function fixLinks(html, lang) {
   return html

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'car-wash-cache-v13';
+const CACHE_NAME = 'car-wash-cache-v14';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(

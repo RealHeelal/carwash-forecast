@@ -1006,7 +1006,13 @@ const CITY_NAMES = {
   'Berlin': { ar: 'برلين', fr: 'Berlin', de: 'Berlin', es: 'Berlín', tr: 'Berlin', en: 'Berlin' },
   'London': { ar: 'لندن', fr: 'Londres', de: 'London', es: 'Londres', tr: 'Londra', en: 'London' },
   'Madrid': { ar: 'مدريد', fr: 'Madrid', de: 'Madrid', es: 'Madrid', tr: 'Madrid', en: 'Madrid' },
-  'New York': { ar: 'نيويورك', fr: 'New York', de: 'New York', es: 'Nueva York', tr: 'New York', en: 'New York' }
+  'New York': { ar: 'نيويورك', fr: 'New York', de: 'New York', es: 'Nueva York', tr: 'New York', en: 'New York' },
+  'Chicago': { ar: 'شيكاغو', fr: 'Chicago', de: 'Chicago', es: 'Chicago', tr: 'Şikago', en: 'Chicago' },
+  'Toronto': { ar: 'تورنتو', fr: 'Toronto', de: 'Toronto', es: 'Toronto', tr: 'Toronto', en: 'Toronto' },
+  'Boston': { ar: 'بوسطن', fr: 'Boston', de: 'Boston', es: 'Boston', tr: 'Boston', en: 'Boston' },
+  'Denver': { ar: 'دنفر', fr: 'Denver', de: 'Denver', es: 'Denver', tr: 'Denver', en: 'Denver' },
+  'Minneapolis': { ar: 'مينيابوليس', fr: 'Minneapolis', de: 'Minneapolis', es: 'Minneapolis', tr: 'Minneapolis', en: 'Minneapolis' },
+  'Detroit': { ar: 'ديترويت', fr: 'Détroit', de: 'Detroit', es: 'Detroit', tr: 'Detroit', en: 'Detroit' }
 };
 
 function cityLabel(name) {

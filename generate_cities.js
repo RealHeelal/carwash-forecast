@@ -39,8 +39,32 @@ const cities = [
     intro: "Welcome to the Madrid car wash forecast! As a city with a Mediterranean climate transitioning into semi-arid, Madrid enjoys hot, dry summers and cool winters. While rain is less frequent than in northern Europe, Saharan dust (calima) occasionally sweeps in, covering everything in a fine layer of mud if it rains. Washing your car just before a calima event is a disaster. Our Madrid forecast tracks not only rain but also dust and wind levels to provide you with a reliable wash score. Check our daily recommendation below to make sure you wash your car on a perfectly clear, dust-free day in the Spanish capital."
   },
   {
-    filename: 'new-york.html', city: 'New York', cc: 'US', lat: 40.7128, lon: -74.0060,
+    filename: 'new-york.html', city: 'New York', winter: true, cc: 'US', lat: 40.7128, lon: -74.0060,
     intro: "Planning a car wash in New York City? The NYC metropolitan area has a humid subtropical climate, bringing everything from sudden summer thunderstorms to winter snow and road salt. The volatile weather means timing your car wash is crucial to maintaining your vehicle's paint and avoiding wasted money. Our New York car wash forecast analyzes real-time rain probability, snow risks, and wind data to generate a highly accurate wash score. Whether you're commuting through Manhattan or parked in the outer boroughs, check our 7-day forecast to find the perfect weather window and keep your car looking flawless."
+  },
+  {
+    filename: 'chicago.html', city: 'Chicago', winter: true, cc: 'US', lat: 41.8781, lon: -87.6298,
+    intro: "Planning a car wash in Chicago this winter? Cold air off Lake Michigan, frequent snow and heavy use of road salt and brine mean a Chicago car gets coated in corrosive grime for months at a time. Washing still matters in winter, because salt left on the underbody, brake lines and wheel wells speeds up rust, but the timing has to be right. Below about 32\u00b0F (0\u00b0C), water freezes in door seals and locks, and a wash just before the next snowfall or salting is wasted. Our Chicago forecast checks the high and the overnight low, the chance of rain or snow, and the wind for each day this week, then picks the mildest dry window. Aim for a sunny afternoon above freezing after the plows and salt trucks have finished, choose a wash with an underbody rinse, and dry the door jambs before you drive off."
+  },
+  {
+    filename: 'toronto.html', city: 'Toronto', winter: true, cc: 'CA', lat: 43.6532, lon: -79.3832,
+    intro: "Should you wash your car in Toronto today? Toronto winters bring snow, slush and many freeze-thaw days, and the city and the 400-series highways rely heavily on road salt. That salty slush clings to rocker panels, wheel arches and the underside, where it does the most damage. The best time to wash is a dry day with temperatures above freezing, ideally after a storm has passed and the roads have started to dry, so the car stays clean for more than a few hours. Our Toronto car wash forecast shows the wash score for today and the next 7 days, including rain or snow chances, wind, and whether temperatures will drop below 0\u00b0C (32\u00b0F) overnight. On cold days, a heated touchless wash with an underbody spray is usually the safer choice, and drying the door seals afterwards stops them freezing shut."
+  },
+  {
+    filename: 'boston.html', city: 'Boston', winter: true, cc: 'US', lat: 42.3601, lon: -71.0589,
+    intro: "Planning a car wash in Boston? New England winters mix snow, sleet, coastal storms known as nor'easters and long stretches of salted roads, and Boston's sea air adds extra salt near the harbor. A wash timed just before the next storm or the next round of salting rarely lasts a day. Our Boston car wash forecast looks at the chance of rain or snow, wind off the ocean, the daytime high and the overnight low, and gives each day a wash score so you can find the gap between storms. On the days that stay above freezing, it pays to rinse the salt off the underbody and wheels, then dry the door jambs, seals and mirrors so nothing freezes overnight. In spring and fall, pollen and sudden showers are the main things to watch."
+  },
+  {
+    filename: 'denver.html', city: 'Denver', winter: true, cc: 'US', lat: 39.7392, lon: -104.9903,
+    intro: "Wondering if it's a good day to wash your car in Denver? Denver winters are known for quick changes: a snowstorm can be followed by a sunny, mild afternoon within a day or two, and the dry, high-altitude air helps a car dry fast. That makes Denver one of the easier cold-weather cities to find a wash window, but the roads are often treated with liquid de-icer and salt after storms, and strong winds can blow dust and grit onto a clean car. Our Denver car wash forecast tracks the daily high and overnight low, snow and rain chances, and wind for the week ahead, so you can wash on a bright day above freezing and avoid washing right before the next front arrives. The strong sun at altitude also makes washing in the shade or early in the day a good idea in summer."
+  },
+  {
+    filename: 'minneapolis.html', city: 'Minneapolis', winter: true, cc: 'US', lat: 44.9778, lon: -93.265,
+    intro: "Should you wash your car in Minneapolis today? Minneapolis has long, very cold winters, with many days that never climb above freezing and nights that drop well below zero \u00b0F. Washing a car outdoors in that cold is rarely a good idea, because water freezes in locks, seals and on the glass within minutes, yet road salt keeps building up on the underside all season. The answer is timing: wait for a day that reaches above 32\u00b0F (0\u00b0C), use a heated or touchless wash with an underbody rinse, and dry the door seals before parking outside overnight. Our Minneapolis car wash forecast shows the wash score for each day of the week, the high and the overnight low, and the chance of snow, so you can catch the warmer breaks between cold snaps. In summer, thunderstorms and humidity become the main things to plan around."
+  },
+  {
+    filename: 'detroit.html', city: 'Detroit', winter: true, cc: 'US', lat: 42.3314, lon: -83.0458,
+    intro: "Planning a car wash in Detroit? In the Motor City, winter means snow, slush and plenty of road salt on the freeways and side streets, and salt is one of the main causes of rust on cars in Michigan. Washing regularly through the winter, including the underbody, helps protect the frame, brake lines and wheel wells, but a wash only lasts if the weather cooperates. Our Detroit car wash forecast checks the chance of rain or snow, wind, and the daytime high and overnight low for each day this week, and gives each day a wash score. Look for a day above freezing after the roads have been cleared and have started to dry, avoid washing right before a storm, and dry the door jambs and seals afterwards so they don't freeze shut."
   }
 ];
 
@@ -53,13 +77,13 @@ cities.forEach(city => {
   // Replace Title
   cityHtml = cityHtml.replace(
     /<title>.*?<\/title>/,
-    `<title>Car Wash Forecast ${city.city} — Best Time to Wash Your Car</title>`
+    city.winter ? `<title>Should I Wash My Car Today in ${city.city}? Wash Score & Freeze Check</title>` : `<title>Car Wash Forecast ${city.city} — Best Time to Wash Your Car</title>`
   );
 
   // Replace meta descriptions
   cityHtml = cityHtml.replace(
     /<meta name="description" content=".*?" \/>/,
-    `<meta name="description" content="Check the real-time car wash forecast for ${city.city}. Find out the exact probability of rain, dust, and wind to know the best day to wash your car in ${city.city}." />`
+    city.winter ? `<meta name="description" content="Is today a good day to wash your car in ${city.city}? See the wash score from rain, snow, freezing temps and wind, plus the best day this week. Free." />` : `<meta name="description" content="Check the real-time car wash forecast for ${city.city}. Find out the exact probability of rain, dust, and wind to know the best day to wash your car in ${city.city}." />`
   );
 
   // Replace meta keywords
