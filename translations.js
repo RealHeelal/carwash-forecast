@@ -280,7 +280,7 @@ const i18n = {
     why_good: "Nothing stands in the way today.",
     f_rain_today: "Rain likely today ({v}%)",
     f_rain_tomorrow: "Rain likely tomorrow ({v}%)",
-    f_wind: "Windy: dust and debris stick to a wet car ({v} km/h)",
+    f_wind: "Windy: dust and debris stick to a wet car ({v})",
     f_humid: "Humid: water spots dry slowly ({v}%)",
     f_dust: "Dust in the air ({v} µg/m³)",
     f_vis: "Low visibility (haze or fog)",
