@@ -29,6 +29,7 @@ How the wash score works:
 
 <!-- articles:start -->
 ## Car care articles
+- [How to Remove Bird Droppings, Tree Sap and Bugs Without Damaging Your Paint](https://www.carwashforecast.com/blog/remove-bird-droppings-tree-sap-and-bugs): Bird droppings, bugs and tree sap can etch or stick to car paint, especially in the heat. Learn how fast to act and how to remove each one safely.
 - [Washing Your Car in Winter: How to Beat Road Salt and Rust](https://www.carwashforecast.com/blog/washing-your-car-in-winter-road-salt): How often to wash your car in winter, why road salt and brine cause rust, rinsing the underside, when to wash after snow, and how to protect paint first.
 - [Is It Too Cold to Wash Your Car? A Temperature Guide](https://www.carwashforecast.com/blog/is-it-too-cold-to-wash-your-car): Is it too cold to wash your car today? Temperature bands in °F and °C, when water freezes in seals and locks, touchless vs hand washing, and what to dry after.
 - [Waterless vs Rinseless Car Wash: When and How to Use Each](https://www.carwashforecast.com/blog/waterless-and-rinseless-car-wash): The difference between waterless and rinseless car washing, when each is safe, how to avoid scratches, and how to wash in an apartment or parking garage.
@@ -45,6 +46,7 @@ How the wash score works:
 - [Best Time of Day to Wash a Car in Hot Weather](https://www.carwashforecast.com/blog/best-time-of-day-to-wash-a-car-in-hot-weather): Why midday sun ruins a wash, when morning or evening is better, how to judge shade and panel temperature, and how humidity affects water spots in the heat.
 
 ## مقالات بالعربية
+- [كيف تزيل فضلات الطيور وصمغ الأشجار والحشرات دون أن تضر طلاء سيارتك](https://www.carwashforecast.com/ar/blog/remove-bird-droppings-tree-sap-and-bugs): فضلات الطيور والحشرات وصمغ الأشجار قد تحفر في طلاء السيارة أو تلتصق به، خصوصًا مع الحرارة. تعرّف متى تتصرف وكيف تزيل كل واحد منها بأمان.
 - [غسيل السيارة في الشتاء: كيف تحميها من ملح الطرق والصدأ](https://www.carwashforecast.com/ar/blog/washing-your-car-in-winter-road-salt): كم مرة تغسل سيارتك في الشتاء، ولماذا يسبب ملح الطرق الصدأ، وكيف تشطف أسفل السيارة، ومتى تغسلها بعد الثلج، ووكيف تحمي الطلاء قبل أن يبدأ موسم البرد.
 - [هل الجو بارد جدًا لغسيل السيارة؟ دليل حسب درجة الحرارة](https://www.carwashforecast.com/ar/blog/is-it-too-cold-to-wash-your-car): متى يكون الجو باردًا جدًا لغسيل السيارة؟ حدود الحرارة بالمئوية والفهرنهايت، وتجمد الماء في المطاط والأقفال، والمغسلة الآلية أم اليدوي، وما تجففه بعد الغسيل.
 - [غسيل السيارة بدون ماء أو بدون شطف: الفرق والطريقة](https://www.carwashforecast.com/ar/blog/waterless-and-rinseless-car-wash): الفرق بين غسيل السيارة بدون ماء وبدون شطف، ومتى تكون كل طريقة آمنة، وكيف تتجنب الخدوش، وكيف تغسل سيارتك في الشقة أو الموقف السفلي.
