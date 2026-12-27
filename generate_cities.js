@@ -65,8 +65,60 @@ const cities = [
   {
     filename: 'detroit.html', city: 'Detroit', winter: true, cc: 'US', lat: 42.3314, lon: -83.0458,
     intro: "Planning a car wash in Detroit? In the Motor City, winter means snow, slush and plenty of road salt on the freeways and side streets, and salt is one of the main causes of rust on cars in Michigan. Washing regularly through the winter, including the underbody, helps protect the frame, brake lines and wheel wells, but a wash only lasts if the weather cooperates. Our Detroit car wash forecast checks the chance of rain or snow, wind, and the daytime high and overnight low for each day this week, and gives each day a wash score. Look for a day above freezing after the roads have been cleared and have started to dry, avoid washing right before a storm, and dry the door jambs and seals afterwards so they don't freeze shut."
+  },
+  {
+    filename: 'montreal.html', city: 'Montreal', winter: true, cc: 'CA', lat: 45.5019, lon: -73.5674,
+    intro: "Should you wash your car in Montreal today? Montreal winters are long and snowy, and the city's streets are cleared and salted again and again, so slush and salt build up on cars from late fall to spring. Frequent swings around the freezing point make it worse: snow melts, refreezes, and leaves a gritty, salty film on the lower body. A wash only pays off on the right day. Our Montreal car wash forecast checks the chance of rain or snow, wind, and the daytime high and overnight low for each day this week, and gives each day a wash score. Pick a day above freezing with no new snow coming, include an underbody rinse, and dry the door seals so they don't freeze overnight."
+  },
+  {
+    filename: 'ottawa.html', city: 'Ottawa', winter: true, cc: 'CA', lat: 45.4215, lon: -75.6972,
+    intro: "Planning a car wash in Ottawa? Ottawa has cold, snowy winters with long spells below freezing, and road salt is part of daily driving for months. Washing outdoors on a frozen day can leave locks, door seals and wipers iced up, but leaving salt on the car all winter is hard on the underbody. The answer is timing. Our Ottawa car wash forecast shows a wash score for each day this week from the chance of rain or snow, wind, and the high and overnight low, so you can catch the milder breaks between cold snaps. On those days, a heated or touchless wash with an underbody rinse, followed by drying the jambs and seals, keeps the salt in check."
+  },
+  {
+    filename: 'calgary.html', city: 'Calgary', winter: true, cc: 'CA', lat: 51.0447, lon: -114.0719,
+    intro: "Is today a good day to wash your car in Calgary? Calgary winters are cold, but warm chinook winds can arrive from the mountains and bring quick thaws, sometimes swinging the temperature a long way within a day. Those warm breaks are often the best moments to wash off road salt and gravel grit, as long as the car can dry before the next cold snap. Our Calgary car wash forecast checks the chance of snow or rain, wind, and the daytime high and overnight low for each day this week and gives each day a wash score. Watch the wind on chinook days, because strong gusts can blow dust and grit onto a freshly washed car."
+  },
+  {
+    filename: 'milwaukee.html', city: 'Milwaukee', winter: true, cc: 'US', lat: 43.0389, lon: -87.9065,
+    intro: "Should you wash your car in Milwaukee today? On the shore of Lake Michigan, Milwaukee gets cold, snowy winters, and the lake can add extra snow and raw, windy days. Salted streets and highways coat cars in a white film that holds moisture against the metal, which is why a regular winter wash with an underbody rinse matters here. Our Milwaukee car wash forecast checks the chance of snow or rain, wind, and the daytime high and overnight low for each day this week, and gives each day a wash score in \u00b0F. Aim for a day above 32\u00b0F after the roads have dried, and dry the door seals and locks before parking outside overnight."
+  },
+  {
+    filename: 'cleveland.html', city: 'Cleveland', winter: true, cc: 'US', lat: 41.4993, lon: -81.6944,
+    intro: "Planning a car wash in Cleveland? Cleveland sits on Lake Erie, and lake-effect snow can bring sudden bursts of heavy snow, especially in the eastern suburbs of the snowbelt. Between storms, salted roads and slush leave a corrosive film on the wheel arches, sills and underbody. Our Cleveland car wash forecast looks at the chance of snow or rain, wind, and the daytime high and overnight low for each day this week and gives each day a wash score, so you can avoid washing right before the next band of snow. Choose a day above freezing, include an underbody rinse, and dry the door jambs so they don't freeze shut."
+  },
+  {
+    filename: 'buffalo.html', city: 'Buffalo', winter: true, cc: 'US', lat: 42.8864, lon: -78.8784,
+    intro: "Is it worth washing your car in Buffalo today? Buffalo is known for heavy lake-effect snow off Lake Erie, and winter storms can drop a lot of snow in a short time. That means plenty of plowing and road salt, and a car that is coated in salty slush for much of the season. Washing right before a snow band is wasted money, so timing is everything. Our Buffalo car wash forecast checks the chance of snow or rain, wind, and the daytime high and overnight low for each day this week, and gives each day a wash score in \u00b0F. Look for a dry day above 32\u00b0F, use a wash with an underbody rinse, and dry the seals and locks afterwards."
   }
 ];
+
+
+// City-specific car care guides (replaces the home page's latest-articles block)
+const ART_DIR = path.join(__dirname, 'content', 'articles');
+const ARTS = Object.fromEntries(fs.readdirSync(ART_DIR).filter((f) => f.endsWith('.json')).map((f) => { const a = JSON.parse(fs.readFileSync(path.join(ART_DIR, f), 'utf8')); return [a.slug, a]; }));
+const GUIDE_SETS = {
+  winter: ['is-it-too-cold-to-wash-your-car', 'washing-your-car-in-winter-road-salt', 'how-to-clear-snow-and-ice-off-your-car', 'stop-car-windows-fogging-and-damp-interior', 'washing-your-car-after-rain', 'cleaning-wheels-and-tires-in-hot-weather'],
+  hot: ['washing-your-car-after-a-dust-storm', 'best-time-of-day-to-wash-a-car-in-hot-weather', 'water-spots-causes-and-removal', 'cleaning-your-car-after-a-desert-trip', 'protecting-car-paint-from-sun-and-heat', 'how-often-to-wash-your-car-in-the-gulf'],
+  wet: ['washing-your-car-after-rain', 'stop-car-windows-fogging-and-damp-interior', 'reading-the-forecast-before-a-car-wash', 'water-spots-causes-and-removal', 'two-bucket-hand-wash-guide', 'is-it-too-cold-to-wash-your-car'],
+  mixed: ['best-time-of-day-to-wash-a-car-in-hot-weather', 'washing-your-car-after-rain', 'water-spots-causes-and-removal', 'remove-bird-droppings-tree-sap-and-bugs', 'two-bucket-hand-wash-guide', 'waterless-and-rinseless-car-wash'],
+};
+const CLIMATE = { 'riyadh.html': 'hot', 'dubai.html': 'hot', 'jeddah.html': 'hot', 'cairo.html': 'hot', 'london.html': 'wet', 'paris.html': 'wet', 'berlin.html': 'wet', 'madrid.html': 'mixed', 'istanbul.html': 'mixed' };
+const escH = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const AR_NAMES = Object.fromEntries([...fs.readFileSync(path.join(__dirname, 'translations.js'), 'utf8').matchAll(/'([A-Za-z ]+)': \{ ar: '([^']+)'/g)].map((m) => [m[1], m[2]]));
+function guidesBlock(city) {
+  city.ar = AR_NAMES[city.city];
+  const set = GUIDE_SETS[city.winter ? 'winter' : (CLIMATE[city.filename] || 'mixed')].filter((s) => ARTS[s]);
+  const en = set.map((s) => `<a class="blog-link card" href="/blog/${s}"><strong>${escH(ARTS[s].en.title)}</strong><span>${escH(ARTS[s].en.description)}</span></a>`).join('');
+  const ar = set.map((s) => `<a class="blog-link card" href="/ar/blog/${s}"><strong>${escH(ARTS[s].ar.title)}</strong><span>${escH(ARTS[s].ar.description)}</span></a>`).join('');
+  return `<!--blog:start-->
+    <section id="blog" class="section">
+      <div class="section-head"><h2><span class="blog-en">Car care guides for ${city.city} weather</span><span class="blog-ar" lang="ar">أدلة العناية بالسيارة حسب طقس ${city.ar || city.city}</span></h2></div>
+      <div class="blog-list blog-en">${en}</div>
+      <div class="blog-list blog-ar" lang="ar" dir="rtl">${ar}</div>
+      <p class="blog-more"><a class="blog-en" href="/blog">All articles →</a><a class="blog-ar" href="/ar/blog" lang="ar">كل المقالات ←</a></p>
+    </section>
+    <!--blog:end-->`;
+}
 
 const templatePath = path.join(__dirname, 'index.html');
 let indexHtml = fs.readFileSync(templatePath, 'utf-8');
@@ -128,6 +180,7 @@ cities.forEach(city => {
         <p data-i18n="hero_intro_${city.city.toLowerCase().replace(/ /g, '_')}">${city.intro}</p>
       </div>`;
   cityHtml = cityHtml.replace('<!--CITY_INTRO-->', introHtml);
+  cityHtml = cityHtml.replace(/<!--blog:start-->[\s\S]*?<!--blog:end-->/, guidesBlock(city));
   cityHtml = cityHtml.replace(
     /<h1 class="verdict-q" data-i18n="tagline">(.*?)<\/h1>/,
     '<p class="verdict-q" data-i18n="tagline">$1</p>'

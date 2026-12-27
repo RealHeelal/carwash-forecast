@@ -27,6 +27,12 @@ How the wash score works:
 - [Denver car wash forecast](https://www.carwashforecast.com/denver): wash score with a freezing and road-salt check.
 - [Minneapolis car wash forecast](https://www.carwashforecast.com/minneapolis): wash score with a freezing and road-salt check.
 - [Detroit car wash forecast](https://www.carwashforecast.com/detroit): wash score with a freezing and road-salt check.
+- [Montreal car wash forecast](https://www.carwashforecast.com/montreal): wash score with a freezing and road-salt check.
+- [Ottawa car wash forecast](https://www.carwashforecast.com/ottawa): wash score with a freezing and road-salt check.
+- [Calgary car wash forecast](https://www.carwashforecast.com/calgary): wash score with a freezing and road-salt check.
+- [Milwaukee car wash forecast](https://www.carwashforecast.com/milwaukee): wash score with a freezing and road-salt check.
+- [Cleveland car wash forecast](https://www.carwashforecast.com/cleveland): wash score with a freezing and road-salt check.
+- [Buffalo car wash forecast](https://www.carwashforecast.com/buffalo): wash score with a freezing and road-salt check.
 
 <!-- articles:start -->
 ## Car care articles

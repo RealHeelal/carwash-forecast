@@ -100,6 +100,14 @@ There is no single temperature at which car washes close. Each business decides 
 
 ## Frequently asked questions
 
+### Can I get a car wash in 20°F weather?
+
+Hand washing outdoors at 20°F (about −7°C) is not a good idea, because water freezes in seals, locks and on the glass. A heated automatic or touchless wash can work if you dry the door jambs, seals and glass straight after and drive for a while. Below 20°F, use an indoor heated wash or wait for a warmer day.
+
+### Is 40°F too cold to wash a car?
+
+No. From around 40°F (4°C) and up, washing is generally fine, especially in the sun in the late morning or early afternoon. Check the overnight low, and dry the door seals and locks if it will drop below freezing after you wash.
+
 ### Can cold water damage my car's paint?
 
 Cold water on its own does not damage healthy paint. The real risks are water freezing in chips, seals and locks, and the sudden temperature change if you pour hot water on cold glass.

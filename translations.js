@@ -1012,7 +1012,13 @@ const CITY_NAMES = {
   'Boston': { ar: 'بوسطن', fr: 'Boston', de: 'Boston', es: 'Boston', tr: 'Boston', en: 'Boston' },
   'Denver': { ar: 'دنفر', fr: 'Denver', de: 'Denver', es: 'Denver', tr: 'Denver', en: 'Denver' },
   'Minneapolis': { ar: 'مينيابوليس', fr: 'Minneapolis', de: 'Minneapolis', es: 'Minneapolis', tr: 'Minneapolis', en: 'Minneapolis' },
-  'Detroit': { ar: 'ديترويت', fr: 'Détroit', de: 'Detroit', es: 'Detroit', tr: 'Detroit', en: 'Detroit' }
+  'Detroit': { ar: 'ديترويت', fr: 'Détroit', de: 'Detroit', es: 'Detroit', tr: 'Detroit', en: 'Detroit' },
+  'Montreal': { ar: 'مونتريال', fr: 'Montréal', de: 'Montreal', es: 'Montreal', tr: 'Montreal', en: 'Montreal' },
+  'Ottawa': { ar: 'أوتاوا', fr: 'Ottawa', de: 'Ottawa', es: 'Ottawa', tr: 'Ottawa', en: 'Ottawa' },
+  'Calgary': { ar: 'كالغاري', fr: 'Calgary', de: 'Calgary', es: 'Calgary', tr: 'Calgary', en: 'Calgary' },
+  'Milwaukee': { ar: 'ميلووكي', fr: 'Milwaukee', de: 'Milwaukee', es: 'Milwaukee', tr: 'Milwaukee', en: 'Milwaukee' },
+  'Cleveland': { ar: 'كليفلاند', fr: 'Cleveland', de: 'Cleveland', es: 'Cleveland', tr: 'Cleveland', en: 'Cleveland' },
+  'Buffalo': { ar: 'بافالو', fr: 'Buffalo', de: 'Buffalo', es: 'Buffalo', tr: 'Buffalo', en: 'Buffalo' }
 };
 
 function cityLabel(name) {
