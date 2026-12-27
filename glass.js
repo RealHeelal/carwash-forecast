@@ -134,7 +134,7 @@ const Glass = (() => {
       }
       const tw = tag.offsetWidth / 2, th = tag.offsetHeight / 2, at = (r, n) => [g.px + g.way * (Math.cos(a) * r - Math.sin(a) * n), g.py - Math.sin(a) * r - Math.cos(a) * n];
       const free = ([x, y]) => x - tw > 12 && x + tw < g.W - 12 && y - th > 64 && y + th < g.H - 32 && (x + tw < b.l - 8 || x - tw > b.r + 8 || y - th > b.b + 4 || y + th < b.t);
-      const spots = now.score < 60 ? [at(g.R + th + 10, 0), ...[.95, .8, .65, .5, .4, .34, .28].map((k) => at(g.R * k, tw + 18)), at(g.R * .5, th + 30)] : [];
+      const spots = now.score < 60 ? [at(g.R + 12 + Math.abs(Math.cos(a)) * tw + Math.sin(a) * th, 0), ...[.95, .8, .65, .5, .4, .34, .28].map((k) => at(g.R * k, tw + 18)), at(g.R * .5, th + 30)] : [];
       if (now.score >= 60 && g.W < 640) spots.push([g.px, b.b + th + 20]);
       const [x, y] = spots.find(free) || [g.px - g.way * (g.W / 2 - tw - Math.max(16, g.W * .04)), g.H - th - 44];
       tag.style.left = `${x}px`; tag.style.top = `${y}px`;
