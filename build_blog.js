@@ -104,7 +104,7 @@ footer nav{display:flex;gap:6px 18px;flex-wrap:wrap}footer a{color:var(--muted);
 const ICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%9A%97%3C/text%3E%3C/svg%3E">`;
 const DROP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8s6.5 6.6 6.5 11.4a6.5 6.5 0 0 1-13 0C5.5 9.4 12 2.8 12 2.8z"/><path d="M9 13.8l2.2 2.2 4-4.4"/></svg>`;
 
-function page({ lang, title, description, canonical, alt, jsonld, body, current }) {
+function page({ lang, title, description, canonical, alt, jsonld, body, current, md, published, modified }) {
   const t = T[lang];
   const dir = lang === 'ar' ? 'rtl' : 'ltr';
   const other = lang === 'ar' ? 'en' : 'ar';
@@ -128,6 +128,12 @@ function page({ lang, title, description, canonical, alt, jsonld, body, current 
   <meta property="og:image" content="${SITE}/og-image.jpg" />
   <meta property="og:locale" content="${lang === 'ar' ? 'ar_SA' : 'en_US'}" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${SITE}/og-image.jpg" />${published ? `
+  <meta property="article:published_time" content="${published}" />
+  <meta property="article:modified_time" content="${modified || published}" />` : ''}${md ? `
+  <link rel="alternate" type="text/markdown" href="${SITE}${md}" />` : ''}
   <meta name="google-adsense-account" content="${PUB}" />
   <meta name="theme-color" content="#0670aa" />
   ${ICON}
@@ -212,7 +218,26 @@ ${faq.length ? `      <section class="faq"><h2>${t.faq}</h2>
 ${faq.map((f) => `        <details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n')}
       </section>` : ''}
       <section><h2>${t.related}</h2><div class="cards">${related(a).map((b) => card(b, lang)).join('')}</div></section>`;
-  return page({ lang, title: fullTitle(L.title, lang), description: L.description, canonical, alt, jsonld, body, current: 'blog' });
+  return page({ lang, title: fullTitle(L.title, lang), description: L.description, canonical, alt, jsonld, body, current: 'blog', md: canonical + '.md', published: a.date, modified: updated });
+}
+
+
+// Markdown copy of each article for AI agents (served at <article url>.md)
+function decode(s) { return s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'"); }
+function htmlToMd(html) {
+  let s = html;
+  s = s.replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, (m, h, t) => `[${t}](${h.startsWith('/') ? SITE + h : h})`);
+  s = s.replace(/<strong>([\s\S]*?)<\/strong>/g, '**$1**').replace(/<em>([\s\S]*?)<\/em>/g, '*$1*');
+  s = s.replace(/<h2[^>]*>([\s\S]*?)<\/h2>/g, '\n## $1\n').replace(/<h3[^>]*>([\s\S]*?)<\/h3>/g, '\n### $1\n');
+  s = s.replace(/<ol>([\s\S]*?)<\/ol>/g, (m, inner) => { let n = 0; return '\n' + inner.replace(/<li>([\s\S]*?)<\/li>/g, (x, t) => `${++n}. ${t.trim()}\n`) + '\n'; });
+  s = s.replace(/<ul>([\s\S]*?)<\/ul>/g, (m, inner) => '\n' + inner.replace(/<li>([\s\S]*?)<\/li>/g, (x, t) => `- ${t.trim()}\n`) + '\n');
+  s = s.replace(/<p>([\s\S]*?)<\/p>/g, '\n$1\n').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '');
+  return decode(s).replace(/\n{3,}/g, '\n\n').trim();
+}
+function articleMd(a, lang) {
+  const L = a[lang], canonical = urlOf(lang, a.slug), updated = a.updated || a.date;
+  const faq = (a.faq || []).map((f) => ({ q: lang === 'ar' ? f.q_ar : f.q_en, a: lang === 'ar' ? f.a_ar : f.a_en })).filter((f) => f.q && f.a);
+  return `# ${L.title}\n\n> ${L.description}\n\n${lang === 'ar' ? 'نُشر' : 'Published'}: ${a.date} · ${lang === 'ar' ? 'آخر تحديث' : 'Updated'}: ${updated} · ${lang === 'ar' ? 'المصدر' : 'Source'}: ${SITE}${canonical}\n\n${htmlToMd(fixLinks(L.body_html, lang))}\n${faq.length ? `\n## ${T[lang].faq}\n\n${faq.map((f) => `### ${f.q}\n\n${f.a}\n`).join('\n')}` : ''}`;
 }
 
 function indexPage(lang) {
@@ -235,6 +260,8 @@ for (const d of [path.join(ROOT, 'blog'), path.join(ROOT, 'ar', 'blog')]) for (c
 for (const a of articles) {
   fs.writeFileSync(path.join(ROOT, 'blog', a.slug + '.html'), articlePage(a, 'en'));
   fs.writeFileSync(path.join(ROOT, 'ar', 'blog', a.slug + '.html'), articlePage(a, 'ar'));
+  fs.writeFileSync(path.join(ROOT, 'blog', a.slug + '.md'), articleMd(a, 'en'));
+  fs.writeFileSync(path.join(ROOT, 'ar', 'blog', a.slug + '.md'), articleMd(a, 'ar'));
 }
 fs.writeFileSync(path.join(ROOT, 'blog', 'index.html'), indexPage('en'));
 fs.writeFileSync(path.join(ROOT, 'ar', 'blog', 'index.html'), indexPage('ar'));

@@ -105,21 +105,21 @@ cities.forEach(city => {
   );
   cityHtml = cityHtml.replace(
     /<meta property="og:title" content=".*?" \/>/,
-    `<meta property="og:title" content="Car Wash Forecast ${city.city} — Should I Wash My Car Today?" />`
+    `<meta property="og:title" content="${city.winter ? `Should I Wash My Car Today in ${city.city}? Wash Score & Freeze Check` : `Car Wash Forecast ${city.city} — Best Time to Wash Your Car`}" />`
   );
   cityHtml = cityHtml.replace(
     /<meta property="og:description" content=".*?" \/>/,
-    `<meta property="og:description" content="Check if today is the right time to wash your car in ${city.city}. Real-time rain and dust analysis tailored for your city." />`
+    `<meta property="og:description" content="${city.winter ? `Is today a good day to wash your car in ${city.city}? See the wash score from rain, snow, freezing temps and wind, plus the best day this week. Free.` : `Is today a good day to wash your car in ${city.city}? See the wash score from rain, dust and wind, plus the best day this week. Free.`}" />`
   );
 
   // Replace Twitter tags
   cityHtml = cityHtml.replace(
     /<meta name="twitter:title" content=".*?" \/>/,
-    `<meta name="twitter:title" content="Car Wash Forecast ${city.city} — Should I Wash My Car Today?" />`
+    `<meta name="twitter:title" content="${city.winter ? `Should I Wash My Car Today in ${city.city}? Wash Score & Freeze Check` : `Car Wash Forecast ${city.city} — Best Time to Wash Your Car`}" />`
   );
   cityHtml = cityHtml.replace(
     /<meta name="twitter:description" content=".*?" \/>/,
-    `<meta name="twitter:description" content="Free real-time car wash weather forecast for ${city.city}. Avoid wasting money washing before rain!" />`
+    `<meta name="twitter:description" content="${city.winter ? `Is today a good day to wash your car in ${city.city}? See the wash score from rain, snow, freezing temps and wind, plus the best day this week. Free.` : `Is today a good day to wash your car in ${city.city}? See the wash score from rain, dust and wind, plus the best day this week. Free.`}" />`
   );
 
   // City heading + intro at the top of the hero; the page question becomes a paragraph (one h1 per page)
