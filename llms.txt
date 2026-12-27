@@ -34,6 +34,10 @@ How the wash score works:
 - [Cleveland car wash forecast](https://www.carwashforecast.com/cleveland): wash score with a freezing and road-salt check.
 - [Buffalo car wash forecast](https://www.carwashforecast.com/buffalo): wash score with a freezing and road-salt check.
 
+## For car washes
+- [Free car wash score widget](https://www.carwashforecast.com/widget): car washes can show today's wash score for their city, and the next good day, on their own website. Free, no account.
+- [ويدجت مؤشر الغسيل المجانية للمغاسل](https://www.carwashforecast.com/ar/widget)
+
 <!-- articles:start -->
 ## Car care articles
 - [Should You Wash Your Car After Rain? Why Rain Leaves It Dirtier](https://www.carwashforecast.com/blog/washing-your-car-after-rain): In dusty places, rain often leaves brown spots and mud instead of a clean car. Learn why, whether to wash after rain, and how to time the wash so it lasts.
