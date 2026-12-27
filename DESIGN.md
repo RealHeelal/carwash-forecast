@@ -57,6 +57,7 @@ The same half circle, small, is a day in the week, the logo and the widget. Do n
 - **Secondary** `#ff8a3d` marks one thing per screen: the main action. In the week it marks the day to wash. Never body text on white (2.3:1), never a background for a section.
 - **Greys** are three: text, text-2 for supporting copy, text-3 for metadata at 16px or more.
 - **Verdict colours** are for state words only (Low, High, a logged score). They never fill the hero, a button or a section. A state is always also a word or a number.
+- **Share picture** (`scoreCanvas` in `app.js`): 1080 by 1350, the same windshield and dashboard as the first screen, with today's readings and the week. Shown in the share dialog before it is sent.
 - **Score scale** (`#scale`, under “Why this score”): one half circle in three parts, wait, care, wash, with today's wiper on it.
 - **Failure**: the sentence takes the verdict's place with one way on (try again, or city search), and city links fill the place kept for the best time. Loading, answer and failure keep the same heights.
 - **Film colours** belong to the glass, the week, the widget and article headers. They mean weather.

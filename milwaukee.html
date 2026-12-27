@@ -63,7 +63,7 @@
   // The language is known before the first paint, so sizes and direction do not change later.
   var PAGE_LANG=null;(function(l){l=l.slice(0,2);if(['ar','fr','es','de','tr'].indexOf(l)>-1){document.documentElement.lang=l;if(l==='ar')document.documentElement.dir='rtl'}})(new URLSearchParams(location.search).get('lang')||PAGE_LANG||navigator.language||'')</script>
   <link rel="preload" href="/fonts/readex-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/site.css?v=65643e4e" />
+  <link rel="stylesheet" href="/site.css?v=a5fe9d79" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4938853674969460" crossorigin="anonymous"></script>
 </head>
 <body class="home">
@@ -276,6 +276,7 @@
       <h2 id="share-title" data-i18n="share_title">Share Your Wash Score</h2>
       <form method="dialog"><button class="icon-btn" aria-label="Close" data-i18n-title="close_label"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
     </div>
+    <img id="share-preview" class="share-preview" width="1080" height="1350" alt="" />
     <div class="modal-actions">
       <button type="button" class="btn btn-solid" onclick="downloadCanvas()" data-i18n="share_download">Download Image</button>
       <button type="button" id="native-share-btn" class="btn" onclick="nativeShareCanvas()" data-i18n="share_native" hidden>Share</button>
@@ -288,7 +289,7 @@
   <script>window.CWF_PAGE = {"city":"Milwaukee","cc":"US","lat":43.0389,"lon":-87.9065,"lang":null};</script>
   <script src="/score.js?v=5f5242b0"></script>
   <script src="/glass.js?v=ea36864a"></script>
-  <script src="/translations.js?v=8d41aa30"></script>
-  <script src="/app.js?v=249d4b27"></script>
+  <script src="/translations.js?v=acc0420e"></script>
+  <script src="/app.js?v=7839b803"></script>
 </body>
 </html>

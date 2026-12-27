@@ -307,7 +307,8 @@ h2 + .qa { margin-top: 16px; }
 .modal::backdrop { background: rgba(12, 16, 15, .7); }
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
 .modal-head h2 { font-size: 1.25rem; }
-.modal-actions { display: grid; gap: 8px; justify-items: start; }
+.share-preview { display: block; width: auto; height: auto; max-width: 100%; max-height: min(52svh, 440px); aspect-ratio: 4 / 5; margin: 0 auto 16px; border-radius: 6px; background: var(--dash); }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .modal-actions .btn-solid { width: 100%; }
 .toast { position: fixed; inset-inline: 16px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 50; width: fit-content; max-width: calc(100vw - 32px); margin-inline: auto; padding: 12px 24px; border-radius: 6px; background: var(--btn); color: var(--btn-ink); font-weight: 500; }
 

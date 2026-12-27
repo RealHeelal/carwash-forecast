@@ -280,7 +280,9 @@ function todayShort() { return currentLang === 'fr' ? 'Auj.' : t('today_label');
 function weekDay(name, film, score, temp, extra = '') {
   return `<li class="day${extra ? ' is-best' : ''}"><span class="day-name">${name}</span>${gauge(score, film)}<span class="day-score num">${temp ? score : ''}</span><span class="day-temp num">${temp}</span>${extra}</li>`;
 }
+let weekScores = [];
 function renderWeek(scores, wData) {
+  weekScores = scores;
   $('week').innerHTML = scores.map((s, i) => weekDay(i === 0 ? todayShort() : t('days')[forecastDay(wData, i)], dayFilm(wData, airData, i), s, fmtTemp(wData.daily.temperature_2m_max[i], false),
     i === bestDayIndex ? `<span class="sr-only">${t('best_tag')}</span>` : '')).join('');
 }
@@ -435,11 +437,24 @@ function dailyNotification(score) {
 }
 
 // --- sharing
-const shareText = () => t('share_text_template').replace('[SCORE]', currentScore);
-function openShare() {
+const SHARE_URL = `https://www.carwashforecast.com${PAGE ? location.pathname : '/'}`;
+// The answer in words: place and verdict, the reason, when to wash, and the link. No coordinates.
+function shareText() {
+  const when = $('when-value').innerText, good = currentScore >= 60;
+  const lines = [`${cityLabel(currentCity)}: ${$('verdict-title').innerText} (${currentScore}/100)`, $('reason').innerText,
+    good && !bestHour(weatherData) ? '' : `${$('when-label').innerText}: ${when}`, bestDayIndex > 0 && dayName(bestDayIndex) !== when ? $('best-day').innerText : ''];
+  return [...lines.filter(Boolean), SHARE_URL].join('\n').replace(currentLang === 'ar' ? /$^/ : /[\u2066\u2069]/g, '');
+}
+let card = null; // the picture is ready before a button is pressed: phones only allow sharing straight after a tap
+async function openShare() {
   if (!weatherData) return;
   $('native-share-btn').hidden = !navigator.share;
   $('share-modal').showModal();
+  const img = $('share-preview');
+  card = null; img.removeAttribute('src');
+  const blob = await canvasBlob();
+  if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+  card = blob; img.src = img.dataset.url = URL.createObjectURL(blob); img.alt = shareText();
 }
 $('share-modal').addEventListener('click', (e) => { if (e.target.id === 'share-modal') e.target.close(); });
 function shareOnWhatsApp() { window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText())}`, '_blank'); }
@@ -449,25 +464,62 @@ async function shareOnX() {
   toast(t('share_x_downloaded'));
 }
 const canvasBlob = async () => { const c = await scoreCanvas(); return new Promise(r => c.toBlob(r, 'image/png')); };
-async function downloadCanvas() { save(await canvasBlob(), `WashScore-${currentCity || 'city'}.png`); }
+async function downloadCanvas() { save(card || await canvasBlob(), `WashScore-${currentCity || 'city'}.png`); }
 async function nativeShareCanvas() {
-  try { await navigator.share({ title: t('score_label'), text: shareText(), files: [new File([await canvasBlob()], 'WashScore.png', { type: 'image/png' })] }); } catch (e) {}
+  try { await navigator.share({ title: t('score_label'), text: shareText(), files: [new File([card || await canvasBlob()], 'WashScore.png', { type: 'image/png' })] }); } catch (e) {}
 }
 
-// The windshield as a 1080 square: place, verdict and score above the arc.
+// The share picture, 1080 x 1350: the windshield with the answer, and the dashboard with when to wash, today's readings and the week.
 async function scoreCanvas() {
   await document.fonts.ready;
-  const c = document.createElement('canvas'); c.width = c.height = 1080;
-  const x = c.getContext('2d'), font = (w, px) => { x.font = `${w} ${px}px 'Readex Pro', Arial, sans-serif`; };
-  const line = (txt, w, px, y) => { do font(w, px--); while (x.measureText(txt).width > 960 && px > 24); x.fillText(txt, 540, y); };
-  glass.paint(x, 1080, 970, 470);
-  x.fillStyle = '#222927'; x.fillRect(0, 960, 1080, 120);
-  x.textAlign = 'center'; x.direction = currentLang === 'ar' ? 'rtl' : 'ltr';
-  x.fillStyle = getComputedStyle(hero).getPropertyValue('--on-glass').trim();
-  line(cityLabel(currentCity) + (currentLang === 'ar' ? '، ' : ', ') + new Date().toLocaleDateString(currentLang, { weekday: 'long', month: 'long', day: 'numeric' }), 500, 40, 110);
-  line(t(`verdict_${band(currentScore)}`), 700, 130, 270);
-  x.direction = 'ltr'; line(`${currentScore}/100`, 600, 84, 410);
-  x.fillStyle = '#f2f4f1'; line('carwashforecast.com', 500, 38, 1034);
+  const W = 1080, H = 1350, G = 730, M = 60, ar = currentLang === 'ar', d = weatherData.daily;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), start = ar ? W - M : M, end = W - start, way = ar ? -1 : 1;
+  // One line of text, made smaller until it fits the room it has. Readings and numbers always run left to right.
+  const put = (txt, w, px, at, y, room, align = 'center', colour = x.fillStyle, dir = ar ? 'rtl' : 'ltr') => {
+    x.direction = dir; x.textAlign = align; x.fillStyle = colour;
+    do x.font = `${w} ${px}px 'Readex Pro', Arial, sans-serif`; while (x.measureText(txt).width > room && --px > 20);
+    x.fillText(txt, at, y);
+  };
+  const near = ar ? 'right' : 'left', far = ar ? 'left' : 'right', WHITE = '#f2f4f1', SOFT = '#b5c0bb', ACT = '#ff8a3d';
+  const rule = (y) => { x.fillStyle = '#46514d'; x.fillRect(M, y, W - 2 * M, 2); };
+
+  glass.paint(x, W, G + 20, 290);
+  const ink = getComputedStyle(hero).getPropertyValue('--on-glass').trim();
+  const day = new Date(`${d.time[0]}T12:00Z`).toLocaleDateString(currentLang, { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  put(cityLabel(currentCity) + (ar ? '، ' : ', ') + day, 500, 38, W / 2, 84, 960, 'center', ink);
+  put($('verdict-title').innerText, 700, 124, W / 2, ar ? 212 : 222, 960);
+  put($('reason').innerText, 500, 36, W / 2, ar ? 322 : 304, 960);
+  put(`${currentScore}/100`, 600, 72, W / 2, ar ? 408 : 398, 600, 'center', ink, 'ltr');
+
+  x.fillStyle = '#222927'; x.fillRect(0, G, W, H - G);
+  // When: today's best hours or the next good day on one side, the best day of the week on the other.
+  put($('when-label').innerText, 400, 28, start, G + 62, 540, near, SOFT);
+  put($('when-value').innerText, 600, 40, start, G + 114, 560, near, WHITE);
+  if (bestDayIndex >= 0) {
+    put(t('share_best_day'), 400, 28, end, G + 62, 360, far, SOFT);
+    put(dayName(bestDayIndex), 600, 40, end, G + 114, 360, far, ACT);
+  }
+  rule(G + 146);
+  // Today's readings, the same values as the table on the page.
+  const cells = [...document.querySelectorAll('#readings tr')].slice(0, 5).map(r => [r.cells[0].innerText, r.cells[1].innerText]);
+  const cw = (W - 2 * M) / cells.length;
+  cells.forEach(([k, v], i) => { const at = start + way * cw * (i + .5); put(k, 400, 26, at, G + 192, cw - 16, 'center', SOFT); put(v, 600, 34, at, G + 238, cw - 16, 'center', WHITE, 'ltr'); });
+  rule(G + 268);
+  // The week: how far the wiper gets each day.
+  const FILM = { dust: '#c2985c', water: '#84969e', frost: '#6f838d' }, dw = (W - 2 * M) / 7, R = 52, base = G + 398;
+  weekScores.forEach((s, i) => {
+    const at = start + way * dw * (i + .5), best = i === bestDayIndex, a = wipeAngle(s), half = (from, to, fill) => { x.fillStyle = fill; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, -from, -to, true); x.closePath(); x.fill(); };
+    put(i === 0 ? todayShort() : t('days')[forecastDay(weatherData, i)], best ? 600 : 400, 28, at, G + 322, dw - 8, 'center', best ? ACT : SOFT);
+    x.save(); x.translate(at, base); x.scale(ar ? 1 : -1, 1);
+    half(0, Math.PI, FILM[dayFilm(weatherData, airData, i)]); half(0, a, '#dfeceb');
+    x.strokeStyle = best ? ACT : '#222927'; x.lineWidth = best ? 6 : 4; x.lineCap = 'round'; x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(a) * R, -Math.sin(a) * R); x.stroke(); x.restore();
+    put(String(s), 600, 36, at, base + 46, dw - 8, 'center', best ? ACT : WHITE, 'ltr');
+    put(fmtTemp(d.temperature_2m_max[i], false), 400, 26, at, base + 82, dw - 8, 'center', SOFT, 'ltr');
+  });
+  rule(H - 92);
+  put('carwashforecast.com', 600, 32, start, H - 36, 560, near, WHITE, 'ltr');
+  put('Open-Meteo', 400, 26, end, H - 36, 300, far, SOFT, 'ltr');
   return c;
 }
 
