@@ -124,7 +124,11 @@
     async function draw() {
       let data;
       try { data = await getForecast(place.lat, place.lon); }
-      catch (e) { if ($('score').hidden) $('title').textContent = T.error; return; }
+      catch (e) {
+        // Nothing to show yet: try again in a minute or two instead of waiting for the next refresh.
+        if ($('score').hidden) { $('title').textContent = T.error; setTimeout(draw, 60000 + Math.random() * 60000); }
+        return;
+      }
       const { weather: w, air } = data;
       const score = calculateWashScore(w, air), { scores } = findBestDay(w, air, score);
       root.dataset.band = band(score);
