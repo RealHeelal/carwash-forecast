@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car wash score</title>
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://www.carwashforecast.com/widget" />
+  <style>
+    @font-face { font-family: 'Readex Pro'; font-weight: 400 700; font-display: swap; src: url(/fonts/readex-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: 'Readex Pro'; font-weight: 400 700; font-display: swap; src: url(/fonts/readex-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+    @font-face { font-family: 'Readex Pro'; font-weight: 400 700; font-display: swap; src: url(/fonts/readex-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+    /* color: the film of today's weather. light and dark: plain, for sites that want it quiet. */
+    :root { --bg: #dfeceb; --ink: #1b2220; --soft: #3f4a46; --dash: #222927; --on-dash: #f2f4f1; --film: #c2985c; --clear: #dfeceb; --blade: #1b2220; --edge: transparent; }
+    html[data-film="dust"] { --bg: #dcbf92; } html[data-film="water"] { --bg: #b4c2c7; --film: #788b94; } html[data-film="frost"] { --bg: #e6eef1; --film: #8fa3ad; --clear: #fff; } html[data-film="mist"] { --bg: #d3dddd; --film: #97a9aa; } html[data-film="clear"] { --bg: #c6dfe1; --clear: #fff; }
+    html[data-theme][data-theme="light"] { --bg: #fff; --dash: #e9efed; --on-dash: #1b2220; --edge: #7d8884; --clear: #d5e6e6; }
+    html[data-theme][data-theme="dark"] { --bg: #222927; --ink: #f2f4f1; --soft: #b5c0bb; --dash: #141918; --blade: #ff8a3d; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: transparent; overflow: hidden; }
+    body { font: 400 15px/1.5 'Readex Pro', 'Segoe UI', Tahoma, system-ui, sans-serif; }
+    a.widget { height: 100%; display: flex; flex-direction: column; border-radius: 8px; overflow: hidden; background: var(--bg); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px var(--edge); }
+    a.widget:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+    .field { flex: 1; min-height: 0; padding: 16px 16px 0; display: flex; flex-direction: column; }
+    .label, .sub { font-size: 13px; line-height: 1.5; color: var(--soft); }
+    h1 { font-size: 20px; font-weight: 600; line-height: 1.35; margin-top: 4px; text-wrap: balance; }
+    bdi { direction: ltr; unicode-bidi: isolate; }
+    .dial { position: relative; order: 1; flex: 1; min-height: 0; margin-top: 8px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .gauge { display: block; flex: 0 1 230px; min-width: 0; max-height: 100%; }
+    [dir="ltr"] .gauge { transform: scaleX(-1); }
+    .g-film { fill: var(--film); } .g-clear { fill: var(--clear); } .g-blade { stroke: var(--blade); stroke-width: 3; stroke-linecap: round; }
+    .score { flex-shrink: 0; padding-bottom: 8px; font-weight: 700; font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; direction: ltr; }
+    .score small { font-size: 13px; font-weight: 500; }
+    .foot { background: var(--dash); color: var(--on-dash); padding: 10px 16px; font-size: 13px; line-height: 1.5; display: flex; justify-content: space-between; gap: 8px; position: relative; }
+    .foot b { font-weight: 600; text-decoration: underline #ff8a3d 2px; text-underline-offset: 4px; }
+    .week { display: none; list-style: none; background: var(--dash); color: var(--on-dash); padding: 12px 12px 0; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .week li { text-align: center; font-size: 11px; line-height: 1.5; white-space: nowrap; }
+    .week .gauge { width: 100%; height: auto; margin-block: 4px 2px; }
+    .week .g-film { fill: #c2985c; } .week [data-film="water"] .g-film { fill: #788b94; } .week [data-film="frost"] .g-film { fill: #6f838d; }
+    .week .g-clear { fill: #dfeceb; } .week .g-blade { stroke: #1b2220; stroke-width: 5; }
+    [data-theme="light"] .week .g-clear { fill: #fff; }
+    .week b { font-size: 14px; font-weight: 600; }
+
+    [hidden] { display: none !important; }
+    [data-size="week"] .week { display: grid; }
+    [data-size="bar"] a.widget { flex-direction: row; align-items: stretch; }
+    [data-size="bar"] .field { padding: 8px 16px; display: grid; grid-template: "d l" auto "d t" auto "d s" auto / auto 1fr; column-gap: 16px; align-content: center; text-align: start; }
+    [data-size="bar"] .label { grid-area: l; font-size: 12px; } [data-size="bar"] h1 { grid-area: t; font-size: 16px; margin: 0; } [data-size="bar"] .sub { grid-area: s; font-size: 12px; }
+    [data-size="bar"] .dial { grid-area: d; margin: 0; align-items: center; gap: 12px; }
+    [data-size="bar"] .dial .gauge { flex: none; width: 84px; }
+    [data-size="bar"] .score { padding: 0; font-size: 30px; } [data-size="bar"] .score small { display: none; }
+    [data-size="bar"] .foot { align-items: center; padding: 0 16px; }
+    [data-size="bar"] .foot span { display: none; }
+    @media (max-width: 520px) {
+      [data-size="bar"] .foot { display: none; }
+      [data-size="bar"] .field { padding-inline: 12px; column-gap: 12px; } [data-size="bar"] h1 { font-size: 14px; } [data-size="bar"] .dial .gauge { width: 56px; } [data-size="bar"] .dial { gap: 8px; } [data-size="bar"] .score { font-size: 24px; }
+    }
+    @media (max-width: 345px) { .week { padding-inline: 8px; gap: 4px; } .week li { font-size: 9.5px; } [data-size="bar"] .label { display: none; } }
+    @media (max-width: 300px) { h1 { font-size: 17px; } .score { font-size: 28px; } }
+  </style>
+</head>
+<body>
+  <a class="widget" id="widget" href="https://www.carwashforecast.com/" target="_blank" rel="noopener">
+    <div class="field">
+      <p class="label" id="label"></p>
+      <h1 id="title"></h1><p class="sub" id="sub"></p>
+      <div class="dial" id="dial" hidden><span class="score"><span id="score"></span><small>/100</small></span></div>
+    </div>
+    <ul class="week" id="week"></ul>
+    <div class="foot"><b id="more"></b><span>Open-Meteo</span></div>
+  </a>
+  <script src="/cities.js?v=eb0d1820"></script>
+  <script src="/score.js?v=5f5242b0"></script>
+  <script src="/glass.js?v=ea36864a"></script>
+  <script>
+    // /embed?city=riyadh&lang=ar&size=card|bar|week&theme=color|light|dark
+    // or, for any other place: /embed?lat=18.22&lon=42.51&name=Abha&cc=SA&lang=ar
+    const TEXT = {
+      ar: { label: 'مؤشر غسيل السيارة', yes: 'اليوم مناسب للغسيل', caution: 'مناسب للغسيل مع بعض الحذر', best: 'أفضل يوم للغسيل: {d}', wait: 'الأفضل الانتظار هذا الأسبوع', time: 'أفضل وقت: {t}', poor: 'اليوم غير مناسب للغسيل', tomorrow: 'غدًا', today: 'اليوم', more: 'التوقعات كاملة', error: 'تعذّر تحميل التوقعات الآن' },
+      en: { label: 'Car wash score', yes: 'Good day for a wash', caution: 'Fine to wash, with some care', best: 'Best day to wash: {d}', wait: 'Better to wait this week', time: 'Best time: {t}', poor: 'Not a good day to wash today', tomorrow: 'tomorrow', today: 'Today', more: 'Full forecast', error: 'Forecast unavailable right now' },
+      fr: { label: 'Score de lavage auto', yes: 'Bonne journée pour laver', caution: 'Lavage possible, avec prudence', best: 'Meilleur jour : {d}', wait: 'Mieux vaut attendre cette semaine', time: 'Meilleur moment : {t}', poor: 'Pas idéal pour laver aujourd’hui', tomorrow: 'demain', today: 'Auj.', more: 'Prévisions complètes', error: 'Prévisions indisponibles' },
+      es: { label: 'Puntuación de lavado', yes: 'Buen día para lavar el coche', caution: 'Se puede lavar, con cuidado', best: 'Mejor día para lavar: {d}', wait: 'Mejor esperar esta semana', time: 'Mejor hora: {t}', poor: 'Hoy no es buen día para lavar', tomorrow: 'mañana', today: 'Hoy', more: 'Pronóstico completo', error: 'Pronóstico no disponible' },
+      de: { label: 'Waschbewertung', yes: 'Guter Tag zum Autowaschen', caution: 'Waschen möglich, mit Vorsicht', best: 'Bester Waschtag: {d}', wait: 'Diese Woche besser warten', time: 'Beste Zeit: {t}', poor: 'Heute kein guter Waschtag', tomorrow: 'morgen', today: 'Heute', more: 'Ganze Vorhersage', error: 'Vorhersage nicht verfügbar' },
+      tr: { label: 'Araç yıkama puanı', yes: 'Yıkama için iyi bir gün', caution: 'Yıkanabilir, biraz dikkatle', best: 'En iyi yıkama günü: {d}', wait: 'Bu hafta beklemek daha iyi', time: 'En iyi saat: {t}', poor: 'Bugün yıkamak için uygun değil', tomorrow: 'yarın', today: 'Bugün', more: 'Tüm tahmin', error: 'Tahmin şu an yüklenemiyor' },
+    };
+    const q = new URLSearchParams(location.search), $ = (id) => document.getElementById(id), root = document.documentElement;
+    const pick = (k, list) => list.includes(q.get(k)) ? q.get(k) : list[0];
+    const lang = TEXT[q.get('lang')] ? q.get('lang') : 'en', T = TEXT[lang];
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    root.dataset.size = pick('size', ['card', 'bar', 'week']);
+    root.dataset.theme = pick('theme', ['color', 'light', 'dark']);
+
+    const lat = parseFloat(q.get('lat')), lon = parseFloat(q.get('lon'));
+    const custom = Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
+    const known = Object.hasOwn(CWF_CITIES, q.get('city')) ? q.get('city') : 'riyadh';
+    const name = (q.get('name') || '').slice(0, 60);
+    const place = custom ? { lat, lon, label: name } : { ...CWF_CITIES[known], label: CWF_CITIES[known].names[lang] };
+    if (custom) { const c = Object.values(CWF_CITIES).find(x => x.names.en === name); if (c) place.label = c.names[lang]; }
+
+    const to = new URLSearchParams(custom ? { lat, lon, name, cc: (q.get('cc') || '').slice(0, 2) } : {});
+    to.set('lang', lang); to.set('utm_source', 'widget'); to.set('utm_medium', 'embed');
+    $('widget').href = `${location.origin}/${custom ? '' : known}?${to}`;
+    $('label').textContent = place.label ? `${T.label} · ${place.label}` : T.label;
+    $('more').textContent = T.more;
+
+    const day = (w, i) => i === 1 ? T.tomorrow : new Date(w.daily.time[i] + 'T12:00Z').toLocaleDateString(lang, { weekday: 'long', timeZone: 'UTC' });
+    async function draw() {
+      let data;
+      try { data = await getForecast(place.lat, place.lon); }
+      catch (e) {
+        // Nothing to show yet: try again in a minute or two instead of waiting for the next refresh.
+        if ($('dial').hidden) { $('title').textContent = T.error; setTimeout(draw, 60000 + Math.random() * 60000); }
+        return;
+      }
+      const { weather: w, air } = data;
+      const score = calculateWashScore(w, air), { scores } = findBestDay(w, air, score);
+      const film = filmOf(w, air, score).kind;
+      root.dataset.film = score >= 80 ? 'clear' : film;
+      $('score').textContent = score; $('dial').hidden = false;
+      $('dial').querySelector('svg')?.remove(); $('dial').insertAdjacentHTML('beforeend', gauge(score, film));
+      const sub = $('sub'); sub.textContent = '';
+      if (score >= 60) {
+        $('title').textContent = score >= 80 ? T.yes : T.caution;
+        const hour = bestHour(w);
+        if (hour) { const [a, b] = T.time.split('{t}'), t = document.createElement('bdi'); t.textContent = hour; sub.append(a, t, b); }
+      } else {
+        // On a poor day the headline is the next day worth coming, not "don't".
+        const next = nextGoodDay(scores);
+        $('title').textContent = scores[next] >= 60 ? T.best.replace('{d}', day(w, next)) : T.wait;
+        sub.textContent = T.poor;
+      }
+      $('week').innerHTML = scores.map((s, i) => {
+        const name = i === 0 ? T.today : new Date(w.daily.time[i] + 'T12:00Z').toLocaleDateString(lang, { weekday: lang === 'ar' ? 'long' : 'short', timeZone: 'UTC' }).replace(/^ال/, '');
+        return `<li>${name}${gauge(s, dayFilm(w, air, i))}<b>${s}</b></li>`;
+      }).join('');
+    }
+    draw();
+    // Screens left open all day (a tablet at the counter) stay current.
+    setInterval(() => { if (!document.hidden) draw(); }, 31 * 60 * 1000);
+  </script>
+</body>
+</html>

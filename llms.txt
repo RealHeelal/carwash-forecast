@@ -82,6 +82,10 @@ How the wash score works:
 Editorial policy: https://www.carwashforecast.com/about#editorial
 <!-- articles:end -->
 
+## For car wash websites
+- [Free car wash score widget](https://www.carwashforecast.com/widget): an embeddable widget showing the live wash score for any city, in six languages. Free, no sign-up.
+- [ويدجت مؤشر الغسيل المجانية](https://www.carwashforecast.com/ar/widget): تعرض مؤشر الغسيل لأي مدينة داخل موقع المغسلة.
+
 ## About
 - [Home: should I wash my car today?](https://www.carwashforecast.com/): uses your location or any searched city.
 - [About and how the score works](https://www.carwashforecast.com/about)
