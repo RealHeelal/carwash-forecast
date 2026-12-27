@@ -7,87 +7,70 @@
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="https://www.carwashforecast.com/widget" />
   <style>
-    @font-face { font-family: Alexandria; font-weight: 500 800; font-display: swap; src: url(/fonts/alexandria-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
-    @font-face { font-family: Alexandria; font-weight: 500 800; font-display: swap; src: url(/fonts/alexandria-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F; }
-    @font-face { font-family: Alexandria; font-weight: 500 800; font-display: swap; src: url(/fonts/alexandria-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
-    :root { --ink: #0b1b2b; --v: #9ad3f2; --bg: var(--v); --road: #0b1b2b; --on-road: #fff; --edge: transparent; }
-    [data-theme="light"] { --bg: #fff; --road: #e4ebef; --on-road: #0b1b2b; --edge: #c9d5dc; }
-    [data-theme="dark"] { --bg: #22384c; --ink: #e9f0f4; --road: #0f1f2e; --edge: transparent; }
-    [data-band="yes"] { --v: #35cf8d; } [data-band="caution"] { --v: #ffc83a; } [data-band="wait"] { --v: #ff9248; } [data-band="no"] { --v: #f4655c; }
+    @font-face { font-family: 'Readex Pro'; font-weight: 400 700; font-display: swap; src: url(/fonts/readex-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC; }
+    @font-face { font-family: 'Readex Pro'; font-weight: 400 700; font-display: swap; src: url(/fonts/readex-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+1E00-1E9F; }
+    @font-face { font-family: 'Readex Pro'; font-weight: 400 700; font-display: swap; src: url(/fonts/readex-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122; }
+    /* color: the film of today's weather. light and dark: plain, for sites that want it quiet. */
+    :root { --bg: #dfeceb; --ink: #1b2220; --soft: #3f4a46; --dash: #222927; --on-dash: #f2f4f1; --film: #c2985c; --clear: #dfeceb; --blade: #1b2220; --edge: transparent; }
+    html[data-film="dust"] { --bg: #dcbf92; } html[data-film="water"] { --bg: #b4c2c7; --film: #788b94; } html[data-film="frost"] { --bg: #e6eef1; --film: #8fa3ad; --clear: #fff; } html[data-film="mist"] { --bg: #d3dddd; --film: #97a9aa; } html[data-film="clear"] { --bg: #c6dfe1; --clear: #fff; }
+    html[data-theme][data-theme="light"] { --bg: #fff; --dash: #e9efed; --on-dash: #1b2220; --edge: #7d8884; --clear: #d5e6e6; }
+    html[data-theme][data-theme="dark"] { --bg: #222927; --ink: #f2f4f1; --soft: #b5c0bb; --dash: #141918; --blade: #ff8a3d; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; background: transparent; overflow: hidden; }
-    body { font: 500 15px/1.5 Alexandria, 'Segoe UI', Tahoma, system-ui, sans-serif; }
-    a.widget { height: 100%; display: flex; flex-direction: column; border-radius: 14px; overflow: hidden; background: var(--bg); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px var(--edge); }
-    a.widget:focus-visible { outline: 3px solid #0b57c2; outline-offset: -3px; }
-    .field { flex: 1; min-height: 0; padding: 16px 18px 0; display: flex; flex-direction: column; }
-    .label { font-size: 13px; line-height: 1.4; }
-    .row { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
-    .score { font-weight: 800; font-size: 58px; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; direction: ltr; }
-    [data-theme="light"] .score, [data-theme="dark"] .score { background: var(--v); color: #0b1b2b; border-radius: 10px; padding: 8px 12px; font-size: 42px; }
-    h1 { font-size: 18px; font-weight: 700; line-height: 1.35; }
-    .sub { font-size: 13px; line-height: 1.45; margin-top: 3px; }
+    body { font: 400 15px/1.5 'Readex Pro', 'Segoe UI', Tahoma, system-ui, sans-serif; }
+    a.widget { height: 100%; display: flex; flex-direction: column; border-radius: 8px; overflow: hidden; background: var(--bg); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px var(--edge); }
+    a.widget:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; }
+    .field { flex: 1; min-height: 0; padding: 16px 16px 0; display: flex; flex-direction: column; }
+    .label, .sub { font-size: 13px; line-height: 1.5; color: var(--soft); }
+    h1 { font-size: 20px; font-weight: 600; line-height: 1.35; margin-top: 4px; text-wrap: balance; }
     bdi { direction: ltr; unicode-bidi: isolate; }
-    .car { display: block; width: 78%; max-width: 270px; margin: auto auto -6px; overflow: visible; flex: 0 1 auto; min-height: 0; }
-    [dir="rtl"] .car { transform: scaleX(-1); }
-    .car :is(.car-dust, .car-mud, .car-snow, .car-foam, .car-spark, .car-shine) { display: none; }
-    [data-car="clean"] :is(.car-foam, .car-spark, .car-shine), [data-car="dust"] .car-dust, [data-car="mud"] .car-mud, [data-car="snow"] .car-snow { display: inline; }
-    .foot { background: var(--road); color: var(--on-road); padding: 10px 18px; font-size: 13px; line-height: 1.5; display: flex; justify-content: space-between; gap: 10px; }
-    .foot b { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-    .week { display: none; list-style: none; background: var(--road); color: var(--on-road); padding: 12px 14px 0; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
-    .week li { display: grid; grid-template-rows: auto 66px; gap: 5px; text-align: center; font-size: 11px; line-height: 1.4; white-space: nowrap; }
-    .week span { align-self: end; background: var(--v); color: #0b1b2b; border-radius: 5px 5px 0 0; height: max(22px, calc(var(--h) * .66px)); font-size: 13px; font-weight: 700; }
+    .dial { position: relative; order: 1; flex: 1; min-height: 0; margin-top: 8px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .gauge { display: block; flex: 0 1 230px; min-width: 0; max-height: 100%; }
+    [dir="ltr"] .gauge { transform: scaleX(-1); }
+    .g-film { fill: var(--film); } .g-clear { fill: var(--clear); } .g-blade { stroke: var(--blade); stroke-width: 3; stroke-linecap: round; }
+    .score { flex-shrink: 0; padding-bottom: 8px; font-weight: 700; font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; direction: ltr; }
+    .score small { font-size: 13px; font-weight: 500; }
+    .foot { background: var(--dash); color: var(--on-dash); padding: 10px 16px; font-size: 13px; line-height: 1.5; display: flex; justify-content: space-between; gap: 8px; position: relative; }
+    .foot b { font-weight: 600; text-decoration: underline #ff8a3d 2px; text-underline-offset: 4px; }
+    .week { display: none; list-style: none; background: var(--dash); color: var(--on-dash); padding: 12px 12px 0; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .week li { text-align: center; font-size: 11px; line-height: 1.5; white-space: nowrap; }
+    .week .gauge { width: 100%; height: auto; margin-block: 4px 2px; }
+    .week .g-film { fill: #c2985c; } .week [data-film="water"] .g-film { fill: #788b94; } .week [data-film="frost"] .g-film { fill: #6f838d; }
+    .week .g-clear { fill: #dfeceb; } .week .g-blade { stroke: #1b2220; stroke-width: 5; }
+    [data-theme="light"] .week .g-clear { fill: #fff; }
+    .week b { font-size: 14px; font-weight: 600; }
 
+    [hidden] { display: none !important; }
     [data-size="week"] .week { display: grid; }
-    [data-size="week"] .foot { border-top: 3px solid var(--on-road); }
     [data-size="bar"] a.widget { flex-direction: row; align-items: stretch; }
-    [data-size="bar"] .car { display: none; }
-    [data-size="bar"] .field { padding: 10px 16px; flex-direction: row; align-items: center; gap: 14px; }
-    [data-size="bar"] .label { font-size: 12px; }
-    [data-size="bar"] .row { margin: 0; }
-    [data-size="bar"] .score { font-size: 42px; }
-    [data-size="bar"] h1 { font-size: 16px; }
+    [data-size="bar"] .field { padding: 8px 16px; display: grid; grid-template: "d l" auto "d t" auto "d s" auto / auto 1fr; column-gap: 16px; align-content: center; text-align: start; }
+    [data-size="bar"] .label { grid-area: l; font-size: 12px; } [data-size="bar"] h1 { grid-area: t; font-size: 16px; margin: 0; } [data-size="bar"] .sub { grid-area: s; font-size: 12px; }
+    [data-size="bar"] .dial { grid-area: d; margin: 0; align-items: center; gap: 12px; }
+    [data-size="bar"] .dial .gauge { flex: none; width: 84px; }
+    [data-size="bar"] .score { padding: 0; font-size: 30px; } [data-size="bar"] .score small { display: none; }
     [data-size="bar"] .foot { align-items: center; padding: 0 16px; }
     [data-size="bar"] .foot span { display: none; }
-    .row > div:last-child { min-width: 0; hyphens: auto; }
-    @media (max-width: 345px) { .week { padding-inline: 10px; gap: 3px; } .week li { font-size: 9.5px; } }
-    @media (max-width: 345px) { [data-size="bar"] .label { display: none; } [data-size="bar"] .score { font-size: 36px; } }
-    @media (max-width: 300px) { .field { padding-inline: 14px; } .score { font-size: 48px; } .row { gap: 10px; } h1 { font-size: 16px; } }
-    @media (max-width: 440px) { [data-size="bar"] .foot { display: none; } [data-size="bar"] .field { padding-inline: 12px; } [data-size="bar"] h1 { font-size: 14px; } [data-size="bar"] .sub { font-size: 12px; } }
+    @media (max-width: 520px) {
+      [data-size="bar"] .foot { display: none; }
+      [data-size="bar"] .field { padding-inline: 12px; column-gap: 12px; } [data-size="bar"] h1 { font-size: 14px; } [data-size="bar"] .dial .gauge { width: 56px; } [data-size="bar"] .dial { gap: 8px; } [data-size="bar"] .score { font-size: 24px; }
+    }
+    @media (max-width: 345px) { .week { padding-inline: 8px; gap: 4px; } .week li { font-size: 9.5px; } [data-size="bar"] .label { display: none; } }
+    @media (max-width: 300px) { h1 { font-size: 17px; } .score { font-size: 28px; } }
   </style>
 </head>
 <body>
   <a class="widget" id="widget" href="https://www.carwashforecast.com/" target="_blank" rel="noopener">
     <div class="field">
       <p class="label" id="label"></p>
-      <div class="row"><div class="score" id="score" hidden></div><div><h1 id="title"></h1><p class="sub" id="sub"></p></div></div>
-      <svg class="car" viewBox="0 0 720 250" aria-hidden="true">
-<defs><clipPath id="car-clip"><path d="M44 180Q34 178 35 164L36 132Q37 114 56 110L122 98Q184 50 240 40Q306 30 376 36Q432 42 502 96L612 108Q672 116 682 148L686 168Q686 182 674 182L601 182A56 56 0 0 0 489 182L221 182A56 56 0 0 0 109 182Z"/></clipPath></defs>
-<ellipse cx="360" cy="230" rx="322" ry="9" fill="#0B1B2B" opacity=".22"/>
-<path d="M44 180Q34 178 35 164L36 132Q37 114 56 110L122 98Q184 50 240 40Q306 30 376 36Q432 42 502 96L612 108Q672 116 682 148L686 168Q686 182 674 182L601 182A56 56 0 0 0 489 182L221 182A56 56 0 0 0 109 182Z" fill="#fff"/>
-<g clip-path="url(#car-clip)">
-<path d="M30 150H690V190H30z" fill="#DCE7EE"/>
-<g class="car-dust"><path d="M30 28H690V190H30z" fill="#D9A866" opacity=".55"/><path d="M30 190V140Q90 118 150 138T290 134T430 140T560 130T690 142V190z" fill="#B9803F" opacity=".7"/><g fill="#8A5B26" opacity=".6"><circle cx="84" cy="128" r="3"/><circle cx="260" cy="118" r="2.5"/><circle cx="340" cy="126" r="3"/><circle cx="420" cy="116" r="2"/><circle cx="560" cy="122" r="3"/><circle cx="628" cy="128" r="2.5"/><circle cx="200" cy="124" r="2"/></g></g>
-<g class="car-mud"><path d="M30 190V152Q60 132 86 150T150 122Q190 112 214 146T300 156T380 150T470 154Q486 116 536 116T612 148T690 146V190z" fill="#7A5432"/><g fill="#7A5432"><circle cx="232" cy="124" r="6"/><circle cx="252" cy="138" r="4"/><circle cx="96" cy="126" r="5"/><circle cx="468" cy="126" r="6"/><circle cx="452" cy="140" r="4"/><circle cx="620" cy="130" r="5"/><circle cx="330" cy="138" r="4"/></g></g>
-<path class="car-shine" d="M60 122L500 108L640 122" fill="none" stroke="#9AD3F2" stroke-width="6" stroke-linecap="round" opacity=".9"/>
-</g>
-<path d="M152 98Q198 60 246 52L302 48V98zM318 47L370 48Q414 54 466 98H318z" fill="#16344D"/>
-<path d="M210 98L252 53L274 50L230 98zM372 98L400 53L416 60L396 98z" fill="#fff" opacity=".22"/>
-<path d="M310 100V178M476 104Q488 128 482 150" fill="none" stroke="#0B1B2B" stroke-width="3" opacity=".55"/>
-<path d="M262 118h26M426 118h26" stroke="#0B1B2B" stroke-width="5" stroke-linecap="round"/>
-<path d="M636 122Q668 126 676 142L650 142Q638 138 636 122z" fill="#FFE08A" stroke="#0B1B2B" stroke-width="4" stroke-linejoin="round"/>
-<path d="M37 130H58Q64 130 64 138V144H36z" fill="#F4655C" stroke="#0B1B2B" stroke-width="4" stroke-linejoin="round"/>
-<path d="M44 180Q34 178 35 164L36 132Q37 114 56 110L122 98Q184 50 240 40Q306 30 376 36Q432 42 502 96L612 108Q672 116 682 148L686 168Q686 182 674 182L601 182A56 56 0 0 0 489 182L221 182A56 56 0 0 0 109 182Z" fill="none" stroke="#0B1B2B" stroke-width="7" stroke-linejoin="round"/>
-<g class="car-snow" fill="#fff" stroke="#0B1B2B" stroke-width="5" stroke-linejoin="round"><path d="M222 46Q222 20 262 18Q330 6 380 16Q412 20 412 46Q396 56 384 46Q368 58 350 46Q326 58 304 48Q280 58 262 48Q240 60 222 46z"/><path d="M506 98Q512 82 548 88Q606 88 628 104Q634 116 620 116Q604 122 590 113Q568 120 552 110Q528 114 506 98z"/><path d="M50 112Q58 92 96 94Q122 88 130 98Q120 110 104 108Q86 118 72 112Q58 120 50 112z"/></g>
-<g class="car-wheels"><g><circle cx="165" cy="184" r="43" fill="#0B1B2B"/><circle cx="165" cy="184" r="25" fill="#E6ECEF"/><path d="M165 161V207M142 184H188M149 168L181 200M181 168L149 200" stroke="#0B1B2B" stroke-width="4"/><circle cx="165" cy="184" r="7" fill="#0B1B2B"/></g><g><circle cx="545" cy="184" r="43" fill="#0B1B2B"/><circle cx="545" cy="184" r="25" fill="#E6ECEF"/><path d="M545 161V207M522 184H568M529 168L561 200M561 168L529 200" stroke="#0B1B2B" stroke-width="4"/><circle cx="545" cy="184" r="7" fill="#0B1B2B"/></g></g>
-<g class="car-foam" fill="#fff" stroke="#0B1B2B" stroke-width="4"><circle cx="70" cy="222" r="17"/><circle cx="98" cy="228" r="12"/><circle cx="44" cy="230" r="11"/><circle cx="330" cy="226" r="14"/><circle cx="356" cy="231" r="9"/><circle cx="640" cy="224" r="15"/><circle cx="664" cy="231" r="9"/><circle cx="30" cy="84" r="9"/><circle cx="58" cy="58" r="13"/><circle cx="88" cy="30" r="7"/></g>
-<g class="car-spark" fill="#fff" stroke="#0B1B2B" stroke-width="4" stroke-linejoin="round"><path d="M566 34q4 18 22 22q-18 4-22 22q-4-18-22-22q18-4 22-22z"/><path d="M626 62q3 10 13 13q-10 3-13 13q-3-10-13-13q10-3 13-13z"/></g>
-</svg>
+      <h1 id="title"></h1><p class="sub" id="sub"></p>
+      <div class="dial" id="dial" hidden><span class="score"><span id="score"></span><small>/100</small></span></div>
     </div>
     <ul class="week" id="week"></ul>
     <div class="foot"><b id="more"></b><span>Open-Meteo</span></div>
   </a>
   <script src="/cities.js?v=eb0d1820"></script>
   <script src="/score.js?v=5f5242b0"></script>
+  <script src="/glass.js?v=7c234785"></script>
   <script>
     // /embed?city=riyadh&lang=ar&size=card|bar|week&theme=color|light|dark
     // or, for any other place: /embed?lat=18.22&lon=42.51&name=Abha&cc=SA&lang=ar
@@ -117,7 +100,6 @@
     to.set('lang', lang); to.set('utm_source', 'widget'); to.set('utm_medium', 'embed');
     $('widget').href = `${location.origin}/${custom ? '' : known}?${to}`;
     $('label').textContent = place.label ? `${T.label} · ${place.label}` : T.label;
-    if (root.dataset.size === 'bar') $('title').before($('label'));
     $('more').textContent = T.more;
 
     const day = (w, i) => i === 1 ? T.tomorrow : new Date(w.daily.time[i] + 'T12:00Z').toLocaleDateString(lang, { weekday: 'long', timeZone: 'UTC' });
@@ -126,14 +108,15 @@
       try { data = await getForecast(place.lat, place.lon); }
       catch (e) {
         // Nothing to show yet: try again in a minute or two instead of waiting for the next refresh.
-        if ($('score').hidden) { $('title').textContent = T.error; setTimeout(draw, 60000 + Math.random() * 60000); }
+        if ($('dial').hidden) { $('title').textContent = T.error; setTimeout(draw, 60000 + Math.random() * 60000); }
         return;
       }
       const { weather: w, air } = data;
       const score = calculateWashScore(w, air), { scores } = findBestDay(w, air, score);
-      root.dataset.band = band(score);
-      root.dataset.car = carState(score, w, air);
-      $('score').textContent = score; $('score').hidden = false;
+      const film = filmOf(w, air, score).kind;
+      root.dataset.film = score >= 80 ? 'clear' : film;
+      $('score').textContent = score; $('dial').hidden = false;
+      $('dial').querySelector('svg')?.remove(); $('dial').insertAdjacentHTML('beforeend', gauge(score, film));
       const sub = $('sub'); sub.textContent = '';
       if (score >= 60) {
         $('title').textContent = score >= 80 ? T.yes : T.caution;
@@ -145,12 +128,10 @@
         $('title').textContent = scores[next] >= 60 ? T.best.replace('{d}', day(w, next)) : T.wait;
         sub.textContent = T.poor;
       }
-      $('week').replaceChildren(...scores.map((s, i) => {
-        const li = document.createElement('li'), bar = document.createElement('span');
-        li.append(i === 0 ? T.today : new Date(w.daily.time[i] + 'T12:00Z').toLocaleDateString(lang, { weekday: lang === 'ar' ? 'long' : 'short', timeZone: 'UTC' }).replace(/^ال/, ''));
-        bar.textContent = s; bar.style.setProperty('--h', s); li.dataset.band = band(s); li.append(bar);
-        return li;
-      }));
+      $('week').innerHTML = scores.map((s, i) => {
+        const name = i === 0 ? T.today : new Date(w.daily.time[i] + 'T12:00Z').toLocaleDateString(lang, { weekday: lang === 'ar' ? 'long' : 'short', timeZone: 'UTC' }).replace(/^ال/, '');
+        return `<li>${name}${gauge(s, dayFilm(w, air, i))}<b>${s}</b></li>`;
+      }).join('');
     }
     draw();
     // Screens left open all day (a tablet at the counter) stay current.

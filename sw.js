@@ -1,8 +1,8 @@
-const CACHE_NAME = 'car-wash-cache-v16';
+const CACHE_NAME = 'car-wash-cache-v17';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(
-    caches.open(CACHE_NAME).then(c => c.addAll(['/', '/site.css', '/score.js', '/sky.js', '/translations.js', '/app.js']))
+    caches.open(CACHE_NAME).then(c => c.addAll(['/', '/site.css', '/score.js', '/glass.js', '/translations.js', '/app.js']))
   );
 });
 self.addEventListener('activate', e => {

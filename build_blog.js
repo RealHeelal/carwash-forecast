@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const { ROOT, SITE, EMAIL, MARK, CAR, esc, stampAssets, toolUrl, page } = require('./layout.js');
+const { ROOT, SITE, EMAIL, MARK, SCENE, esc, stampAssets, toolUrl, page, art, filmFor, guideList, adSlot } = require('./layout.js');
 const DIR = path.join(ROOT, 'content', 'articles');
 
 const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -57,10 +57,8 @@ const fullTitle = (title, lang) => (title.length > 45 ? title : `${title} | ${la
 
 const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Car Wash Forecast', alternateName: 'توقعات غسيل السيارة', url: `${SITE}/`, logo: `${SITE}/og-image.jpg`, email: EMAIL, publishingPrinciples: `${SITE}/about#editorial` };
 
-function card(a, lang, tag = 'h3') {
-  const L = a[lang];
-  return `<a class="guide" href="${urlOf(lang, a.slug)}"><${tag}>${esc(L.title)}</${tag}><p>${esc(L.description)}</p></a>`;
-}
+const row = (a, lang) => `<a class="row-link" href="${urlOf(lang, a.slug)}"><h3>${esc(a[lang].title)}</h3><p>${esc(a[lang].description)}</p></a>`;
+const asGuide = (a, lang) => ({ slug: a.slug, href: urlOf(lang, a.slug), title: a[lang].title, description: a[lang].description });
 
 function related(a) {
   const same = articles.filter((b) => b.slug !== a.slug && b.category === a.category);
@@ -90,20 +88,27 @@ function articlePage(a, lang) {
     ] },
   ];
   if (faq.length) jsonld.push({ '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-  const body = `      <nav class="crumbs" aria-label="${lang === 'ar' ? 'مسار التنقل' : 'Breadcrumb'}"><a href="${toolUrl(lang)}">${t.home}</a> › <a href="${indexUrl(lang)}">${t.blog}</a></nav>
-      <article>
+  const body = `    <article>
+      <header class="band" data-film="${filmFor(a.slug)}">${art(filmFor(a.slug))}<div class="wrap">
+        <nav class="crumbs" aria-label="${lang === 'ar' ? 'مسار التنقل' : 'Breadcrumb'}"><a href="${toolUrl(lang)}">${t.home}</a> › <a href="${indexUrl(lang)}">${t.blog}</a></nav>
         <h1>${esc(L.title)}</h1>
+      </div></header>
+      <div class="wrap narrow">
         <div class="meta"><span>${CAT[a.category]?.[lang] || ''}</span><a href="/about#${lang === 'ar' ? 'editorial-ar' : 'editorial'}">${t.by}</a><time datetime="${updated}">${updated !== a.date ? t.updated + ' ' : ''}${fmt(updated)}</time><span>${lang === 'ar' ? `قراءة في ${mins} ${t.read}` : `${mins} ${t.read}`}</span></div>
         <div class="prose">
 ${fixLinks(L.body_html, lang)}
         </div>
-      </article>
-      <aside class="cta"><strong>${t.cta}</strong><a class="btn" href="${toolUrl(lang)}">${t.ctaBtn}</a></aside>
+      </div>
+    </article>
+    <div class="wrap narrow page-end">
+      <aside class="cta"><strong>${t.cta}</strong><a class="btn btn-main" href="${toolUrl(lang)}">${t.ctaBtn}</a></aside>
 ${faq.length ? `      <section class="faq"><h2>${t.faq}</h2>
 ${faq.map((f) => `        <details class="qa"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n')}
       </section>` : ''}
-      <section><h2>${t.related}</h2><div class="guides">${related(a).map((b) => card(b, lang)).join('')}</div></section>`;
-  return page({ lang, title: fullTitle(L.title, lang), description: L.description, canonical, alt, jsonld, body, current: 'blog', type: 'article',
+      ${adSlot('article')}
+      <section><h2>${t.related}</h2><div class="rows">${related(a).map((b) => row(b, lang)).join('')}</div></section>
+    </div>`;
+  return page({ lang, title: fullTitle(L.title, lang), description: L.description, canonical, alt, jsonld, body, bare: true, current: 'blog', type: 'article',
     head: `<meta property="article:published_time" content="${a.date}" />
   <meta property="article:modified_time" content="${updated}" />
   <link rel="alternate" type="text/markdown" href="${SITE}${canonical}.md" />` });
@@ -131,11 +136,13 @@ function articleMd(a, lang) {
 function indexPage(lang) {
   const t = T[lang], other = lang === 'ar' ? 'en' : 'ar';
   const order = ['weather', 'washing', 'protection', 'accessories'];
-  const groups = order.map((c) => [c, articles.filter((a) => a.category === c)]).filter(([, l]) => l.length);
+  const lead = articles.reduce((a, b) => ((b.updated || b.date) > (a.updated || a.date) ? b : a));
+  const groups = order.map((c) => [c, articles.filter((a) => a.category === c && a !== lead)]).filter(([, l]) => l.length);
   const body = `      <h1>${t.blog}</h1>
-      <p class="lede" style="margin-top:14px;max-width:62ch">${t.blogSub}</p>
-${groups.map(([c, list]) => `      <section><h2>${CAT[c][lang]}</h2>
-      <div class="guides">${list.map((a) => card(a, lang)).join('')}</div></section>`).join('\n')}`;
+      <p class="lede">${t.blogSub}</p>
+      <a class="lead-article" href="${urlOf(lang, lead.slug)}" data-film="${filmFor(lead.slug)}">${art(filmFor(lead.slug))}<span><strong>${esc(lead[lang].title)}</strong><span>${esc(lead[lang].description)}</span></span></a>
+${groups.map(([c, list]) => `      <section class="topic"><div><h2>${CAT[c][lang]}</h2></div>
+      <div class="rows">${list.map((a) => row(a, lang)).join('')}</div></section>`).join('\n')}`;
   const jsonld = [ORG, { '@type': 'Blog', '@id': `${SITE}${indexUrl(lang)}#blog`, name: t.blog, url: `${SITE}${indexUrl(lang)}`, inLanguage: lang, publisher: { '@id': `${SITE}/#org` },
     blogPost: articles.map((a) => ({ '@type': 'BlogPosting', headline: a[lang].title, url: `${SITE}${urlOf(lang, a.slug)}`, datePublished: a.date })) }];
   return page({ lang, title: `${t.blog} | ${lang === 'ar' ? 'توقعات غسيل السيارة' : 'Car Wash Forecast'}`, description: t.blogSub, canonical: indexUrl(lang), alt: indexUrl(other), jsonld, body, current: 'blog', wide: true });
@@ -180,22 +187,21 @@ const block = `<!-- articles:start -->\n## Car care articles\n${articles.map((a)
 llms = llms.includes('<!-- articles:start -->') ? llms.replace(/<!-- articles:start -->[\s\S]*<!-- articles:end -->/, block) : llms.replace('\n## About', `\n${block}\n\n## About`);
 fs.writeFileSync(llmsPath, llms);
 
-// --- home page: latest articles, logo, car drawing and asset versions (copied to city pages by generate_cities.js)
+// --- home page: latest articles, logo, scene and asset versions (copied to city pages by generate_cities.js)
 const idxPath = path.join(ROOT, 'index.html');
 let idx = fs.readFileSync(idxPath, 'utf8');
 const latest = articles.slice(0, 6);
-const guide = (a, lang) => `<a class="guide" href="${urlOf(lang, a.slug)}"><strong>${esc(a[lang].title)}</strong><span>${esc(a[lang].description)}</span></a>`;
 const homeBlock = `<!--blog:start-->
       <section id="blog" class="section">
         <div class="section-head"><h2><span class="blog-en">${T.en.latest}</span><span class="blog-ar" lang="ar">${T.ar.latest}</span></h2></div>
-        <div class="guides blog-en">${latest.map((a) => guide(a, 'en')).join('')}</div>
-        <div class="guides blog-ar" lang="ar" dir="rtl">${latest.map((a) => guide(a, 'ar')).join('')}</div>
+        ${guideList(latest.map((a) => asGuide(a, 'en')), 'blog-en')}
+        ${guideList(latest.map((a) => asGuide(a, 'ar')), 'blog-ar', ' lang="ar" dir="rtl"')}
         <p class="more"><a class="blog-en" href="/blog">${T.en.all}</a><a class="blog-ar" href="/ar/blog" lang="ar">${T.ar.all}</a></p>
       </section>
       <!--blog:end-->`;
 idx = idx.replace(/<!--blog:start-->[\s\S]*?<!--blog:end-->/, () => homeBlock)
   .replace(/<!--mark-->(?:<svg[\s\S]*?<\/svg>)?/, () => `<!--mark-->${MARK}`)
-  .replace(/<!--car-->(?:<svg[\s\S]*?<\/svg>)?/, () => `<!--car-->${CAR}`);
+  .replace(/<!--scene-->(?:<svg[\s\S]*?<\/svg>)?/, () => `<!--scene-->${SCENE}`);
 idx = stampAssets(idx);
 fs.writeFileSync(idxPath, idx);
 

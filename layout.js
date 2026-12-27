@@ -12,33 +12,47 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 // Asset URLs carry a content hash, so a new deploy is never mixed with a cached old file.
 const asset = (f) => `/${f}?v=${crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, f))).digest('hex').slice(0, 8)}`;
-const stampAssets = (html) => html.replace(/\/(site\.css|score\.js|sky\.js|translations\.js|app\.js|widget\.js|cities\.js)(\?v=\w+)?(?=")/g, (m, f) => asset(f));
+const stampAssets = (html) => html.replace(/\/(site\.css|score\.js|glass\.js|translations\.js|app\.js|widget\.js|cities\.js)(\?v=\w+)?(?=")/g, (m, f) => asset(f));
 
-const MARK = `<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0B1B2B"/><path d="M6 27v-4.5c0-1.6 1-2.7 2.5-3l4.5-.8c2.7-3.6 5.5-5.2 10-5.2 4 0 6.3 1.7 8.6 5l1.9.6c1.5.5 2.5 1.6 2.5 3.200V27z" fill="#fff"/><circle cx="13.5" cy="27.5" r="3.7" fill="#FFC83A" stroke="#0B1B2B" stroke-width="2"/><circle cx="28" cy="27.5" r="3.7" fill="#FFC83A" stroke="#0B1B2B" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="#9AD3F2"/><circle cx="18.5" cy="7.5" r="1.7" fill="#9AD3F2"/></svg>`;
+// The logo is a small windshield: the same half circle as a day in the week.
+const MARK = `<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#222927"/><path d="M6 28A14 14 0 0 1 34 28z" fill="#c2985c"/><path d="M20 28H6A14 14 0 0 1 28.2 16.7z" fill="#dfeceb"/><path d="M20 28L28.2 16.7" stroke="#ff8a3d" stroke-width="3" stroke-linecap="round"/></svg>`;
 
-// The car. It is always drawn clean; CSS shows the layer that matches the weather (data-car on an ancestor).
-const CAR = `<svg class="car" viewBox="0 0 720 250" aria-hidden="true">
-<defs><clipPath id="car-clip"><path d="M44 180Q34 178 35 164L36 132Q37 114 56 110L122 98Q184 50 240 40Q306 30 376 36Q432 42 502 96L612 108Q672 116 682 148L686 168Q686 182 674 182L601 182A56 56 0 0 0 489 182L221 182A56 56 0 0 0 109 182Z"/></clipPath></defs>
-<ellipse cx="360" cy="230" rx="322" ry="9" fill="#0B1B2B" opacity=".22"/>
-<path d="M44 180Q34 178 35 164L36 132Q37 114 56 110L122 98Q184 50 240 40Q306 30 376 36Q432 42 502 96L612 108Q672 116 682 148L686 168Q686 182 674 182L601 182A56 56 0 0 0 489 182L221 182A56 56 0 0 0 109 182Z" fill="#fff"/>
-<g clip-path="url(#car-clip)">
-<path d="M30 150H690V190H30z" fill="#DCE7EE"/>
-<g class="car-dust"><path d="M30 28H690V190H30z" fill="#D9A866" opacity=".55"/><path d="M30 190V140Q90 118 150 138T290 134T430 140T560 130T690 142V190z" fill="#B9803F" opacity=".7"/><g fill="#8A5B26" opacity=".6"><circle cx="84" cy="128" r="3"/><circle cx="260" cy="118" r="2.5"/><circle cx="340" cy="126" r="3"/><circle cx="420" cy="116" r="2"/><circle cx="560" cy="122" r="3"/><circle cx="628" cy="128" r="2.5"/><circle cx="200" cy="124" r="2"/></g></g>
-<g class="car-mud"><path d="M30 190V152Q60 132 86 150T150 122Q190 112 214 146T300 156T380 150T470 154Q486 116 536 116T612 148T690 146V190z" fill="#7A5432"/><g fill="#7A5432"><circle cx="232" cy="124" r="6"/><circle cx="252" cy="138" r="4"/><circle cx="96" cy="126" r="5"/><circle cx="468" cy="126" r="6"/><circle cx="452" cy="140" r="4"/><circle cx="620" cy="130" r="5"/><circle cx="330" cy="138" r="4"/></g></g>
-<path class="car-shine" d="M60 122L500 108L640 122" fill="none" stroke="#9AD3F2" stroke-width="6" stroke-linecap="round" opacity=".9"/>
-</g>
-<path d="M152 98Q198 60 246 52L302 48V98zM318 47L370 48Q414 54 466 98H318z" fill="#16344D"/>
-<path d="M210 98L252 53L274 50L230 98zM372 98L400 53L416 60L396 98z" fill="#fff" opacity=".22"/>
-<path d="M310 100V178M476 104Q488 128 482 150" fill="none" stroke="#0B1B2B" stroke-width="3" opacity=".55"/>
-<path d="M262 118h26M426 118h26" stroke="#0B1B2B" stroke-width="5" stroke-linecap="round"/>
-<path d="M636 122Q668 126 676 142L650 142Q638 138 636 122z" fill="#FFE08A" stroke="#0B1B2B" stroke-width="4" stroke-linejoin="round"/>
-<path d="M37 130H58Q64 130 64 138V144H36z" fill="#F4655C" stroke="#0B1B2B" stroke-width="4" stroke-linejoin="round"/>
-<path d="M44 180Q34 178 35 164L36 132Q37 114 56 110L122 98Q184 50 240 40Q306 30 376 36Q432 42 502 96L612 108Q672 116 682 148L686 168Q686 182 674 182L601 182A56 56 0 0 0 489 182L221 182A56 56 0 0 0 109 182Z" fill="none" stroke="#0B1B2B" stroke-width="7" stroke-linejoin="round"/>
-<g class="car-snow" fill="#fff" stroke="#0B1B2B" stroke-width="5" stroke-linejoin="round"><path d="M222 46Q222 20 262 18Q330 6 380 16Q412 20 412 46Q396 56 384 46Q368 58 350 46Q326 58 304 48Q280 58 262 48Q240 60 222 46z"/><path d="M506 98Q512 82 548 88Q606 88 628 104Q634 116 620 116Q604 122 590 113Q568 120 552 110Q528 114 506 98z"/><path d="M50 112Q58 92 96 94Q122 88 130 98Q120 110 104 108Q86 118 72 112Q58 120 50 112z"/></g>
-<g class="car-wheels"><g><circle cx="165" cy="184" r="43" fill="#0B1B2B"/><circle cx="165" cy="184" r="25" fill="#E6ECEF"/><path d="M165 161V207M142 184H188M149 168L181 200M181 168L149 200" stroke="#0B1B2B" stroke-width="4"/><circle cx="165" cy="184" r="7" fill="#0B1B2B"/></g><g><circle cx="545" cy="184" r="43" fill="#0B1B2B"/><circle cx="545" cy="184" r="25" fill="#E6ECEF"/><path d="M545 161V207M522 184H568M529 168L561 200M561 168L529 200" stroke="#0B1B2B" stroke-width="4"/><circle cx="545" cy="184" r="7" fill="#0B1B2B"/></g></g>
-<g class="car-foam" fill="#fff" stroke="#0B1B2B" stroke-width="4"><circle cx="70" cy="222" r="17"/><circle cx="98" cy="228" r="12"/><circle cx="44" cy="230" r="11"/><circle cx="330" cy="226" r="14"/><circle cx="356" cy="231" r="9"/><circle cx="640" cy="224" r="15"/><circle cx="664" cy="231" r="9"/><circle cx="30" cy="84" r="9"/><circle cx="58" cy="58" r="13"/><circle cx="88" cy="30" r="7"/></g>
-<g class="car-spark" fill="#fff" stroke="#0B1B2B" stroke-width="4" stroke-linejoin="round"><path d="M566 34q4 18 22 22q-18 4-22 22q-4-18-22-22q18-4 22-22z"/><path d="M626 62q3 10 13 13q-10 3-13 13q-3-10-13-13q10-3 13-13z"/></g>
-</svg>`;
+// The road ahead. Colours come from CSS (data-scene on an ancestor); glass.js has the same shapes for the share image.
+const LAND = '<path fill="var(--far)" d="M0 372L90 350 190 366 300 338 392 352 470 344 560 356 690 332 800 354 900 340 1000 362V500H0z"/><path fill="var(--land)" d="M0 386Q500 372 1000 386V500H0z"/><path fill="var(--road)" d="M488 380H512L740 500H260z"/><path fill="var(--lane)" d="M498.5 388h3l1 12h-5zM496.5 412h7l2 20h-11zM493 446h14l4 40h-22z"/>';
+const SCENE = `<svg class="scene" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${LAND}</svg>`;
+
+// Articles open on a windshield covered with their own subject: dust, water, frost, mist or sun.
+const FILMS = {
+  'washing-your-car-after-a-dust-storm': 'dust', 'cleaning-your-car-after-a-desert-trip': 'dust', 'how-often-to-wash-your-car-in-the-gulf': 'dust', 'cleaning-wheels-and-tires-in-hot-weather': 'dust',
+  'washing-your-car-after-rain': 'water', 'water-spots-causes-and-removal': 'water', 'two-bucket-hand-wash-guide': 'water', 'waterless-and-rinseless-car-wash': 'water', 'reading-the-forecast-before-a-car-wash': 'water', 'clean-glass-headlights-and-wipers': 'water',
+  'stop-car-windows-fogging-and-damp-interior': 'mist', 'remove-bird-droppings-tree-sap-and-bugs': 'mist', 'car-cleaning-kit-essentials': 'mist',
+  'is-it-too-cold-to-wash-your-car': 'frost', 'washing-your-car-in-winter-road-salt': 'frost', 'how-to-clear-snow-and-ice-off-your-car': 'frost',
+};
+const filmFor = (slug) => FILMS[slug] || 'sun';
+// How far the wiper has gone in each picture, in degrees.
+const WIPED = { dust: 72, water: 116, frost: 48, mist: 94, sun: 108 };
+let artId = 0;
+function art(film) {
+  const id = `art${++artId}`;
+  const a = WIPED[film] * Math.PI / 180, tip = `${(320 + 270 * Math.cos(a)).toFixed(1)} ${(296 - 270 * Math.sin(a)).toFixed(1)}`;
+  // Specks and drops as round-ended strokes, in three sizes, scattered the same way on every build.
+  let n = 11; const r = () => (n = n * 16807 % 2147483647) / 2147483647;
+  const T = 240, wet = film === 'water';
+  const specks = (count, width, len) => { let d = ''; for (let i = 0; i < count; i++) d += `M${(6 + r() * (T - 12)).toFixed(0)} ${(14 + r() * (T - 28)).toFixed(0)}v${len}`; return `<path d="${d}" stroke-width="${width}"/>`; };
+  const grain = `<g fill="none" stroke-linecap="round"><g stroke="var(--spot-a)">${wet ? specks(34, 2, 1) + specks(12, 4.5, 2) + specks(4, 8, 3) : specks(60, 1.1, '.1') + specks(14, 2, '.1')}</g><g stroke="var(--spot-b)">${wet ? specks(24, 2, 1) + specks(5, 6, 3) : specks(34, 1.2, '.1') + specks(5, 2.6, '.1')}</g></g>`;
+  return `<svg class="art" viewBox="0 0 640 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><pattern id="${id}p" width="240" height="240" patternUnits="userSpaceOnUse">${grain}</pattern><clipPath id="${id}c"><path d="M320 296H590A270 270 0 0 0 ${tip}z"/></clipPath></defs><path fill="url(#${id}p)" d="M0 0H640V300H0z"/><g clip-path="url(#${id}c)"><path fill="var(--sky)" d="M0 0H640V300H0z"/><g transform="translate(-180 -200)">${LAND}</g></g><path d="M320 296L${tip}" stroke="#161b1a" stroke-width="6" stroke-linecap="round"/><circle cx="320" cy="296" r="11" fill="#161b1a"/></svg>`;
+}
+// A list of articles: the first one large with its picture, the rest as rows. items: [{ slug, href, title, description }]
+const guideList = (items, cls = '', attrs = '') => `<div class="guides ${cls}"${attrs}>${items.map((g, i) => `<a class="guide" href="${g.href}"${i ? '' : ` data-film="${filmFor(g.slug)}"`}>${i ? '' : art(filmFor(g.slug))}<strong>${esc(g.title)}</strong><span>${esc(g.description)}</span></a>`).join('')}</div>`;
+
+// Manual AdSense units. Empty until a unit id from the AdSense account is written here; then the space is held
+// before the ad loads. Keep them away from buttons, the first screen and the widget.
+const AD_UNITS = { article: '' };
+const adSlot = (k) => AD_UNITS[k] ? `<aside class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="${PUB}" data-ad-slot="${AD_UNITS[k]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({})</script></aside>` : '';
+
+const MENU_ICON = '<svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>';
+const menuBtn = (label, extra = '') => `<button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="${label}"${extra} onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">${MENU_ICON}</button>`;
+const fontPreload = (lang) => `<link rel="preload" href="/fonts/readex-${lang === 'ar' ? 'arabic' : 'latin'}.woff2" as="font" type="font/woff2" crossorigin />`;
 
 const NAV = {
   en: { name: 'Car Wash Forecast', forecast: 'Forecast', blog: 'Blog', widget: 'Free widget', about: 'About', contact: 'Contact', privacy: 'Privacy', terms: 'Terms', other: 'العربية', nav: 'Site', foot: 'Footer', theme: 'Toggle dark mode' },
@@ -50,7 +64,7 @@ const ICONS = `<link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="/manifest.json" />`;
 const toolUrl = (lang, city) => (city ? '/' + city : '/') + (lang === 'ar' ? '?lang=ar' : '');
 
-function page({ lang = 'en', title, description, canonical, alt, jsonld, body, current, head = '', ads = true, type = 'website', wide = false }) {
+function page({ lang = 'en', title, description, canonical, alt, jsonld, body, current, head = '', ads = true, type = 'website', wide = false, bare = false }) {
   const t = NAV[lang], other = lang === 'ar' ? 'en' : 'ar';
   const cur = (k) => (current === k ? ' aria-current="page"' : '');
   const pre = lang === 'ar' ? '/ar' : '';
@@ -77,10 +91,11 @@ function page({ lang = 'en', title, description, canonical, alt, jsonld, body, c
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${SITE}/og-image.jpg" />
   <meta name="google-adsense-account" content="${PUB}" />
-  <meta name="theme-color" content="#0B1B2B" />
+  <meta name="theme-color" content="#222927" />
   ${ICONS}${head ? '\n  ' + head : ''}
   ${jsonld ? `<script type="application/ld+json">${JSON.stringify(Array.isArray(jsonld) ? { '@context': 'https://schema.org', '@graph': jsonld } : jsonld).replace(/</g, '\\u003c')}</script>` : ''}
   ${THEME_INIT}
+  ${fontPreload(lang)}
   <link rel="stylesheet" href="${asset('site.css')}" />${ads ? `
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${PUB}" crossorigin="anonymous"></script>` : ''}
 </head>
@@ -88,7 +103,8 @@ function page({ lang = 'en', title, description, canonical, alt, jsonld, body, c
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="${toolUrl(lang)}">${MARK}<span>${t.name}</span></a>
-      <nav class="site-nav" aria-label="${t.nav}">
+      ${menuBtn(t.nav)}
+      <nav class="site-nav" id="site-nav" aria-label="${t.nav}">
         <a href="${toolUrl(lang)}">${t.forecast}</a>
         <a href="${pre}/blog"${cur('blog')}>${t.blog}</a>
         <a href="${pre}/widget"${cur('widget')}>${t.widget}</a>
@@ -96,7 +112,7 @@ function page({ lang = 'en', title, description, canonical, alt, jsonld, body, c
       </nav>
     </div>
   </header>
-  <main class="wrap page${wide ? '' : ' narrow'}">
+  <main${bare ? '' : ` class="wrap page${wide ? '' : ' narrow'}"`}>
 ${body}
   </main>
   <footer class="site-footer">
@@ -112,4 +128,4 @@ ${body}
 `;
 }
 
-module.exports = { ROOT, SITE, PUB, EMAIL, esc, asset, stampAssets, MARK, CAR, ICONS, toolUrl, page };
+module.exports = { ROOT, SITE, PUB, EMAIL, esc, asset, stampAssets, MARK, SCENE, ICONS, art, filmFor, guideList, adSlot, menuBtn, fontPreload, toolUrl, page };

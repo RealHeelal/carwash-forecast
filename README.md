@@ -7,7 +7,9 @@ After any change run `node build.js` and commit the result.
 | Edit this | To change |
 |---|---|
 | `site.css` | the look of every page (the widget has its own styles) |
-| `layout.js` | header, footer and head of the generated pages; the logo and the car drawing |
+| `layout.js` | header, footer and head of the generated pages; the logo, the road scene and the article pictures; `AD_UNITS` for fixed ad places |
+| `glass.js` | the windshield: which dirt the weather leaves and how far the wiper goes |
+| `DESIGN.md` | the design rules (colours, type, spacing, motion). Read it before changing the look. Not published: see `.vercelignore` |
 | `index.html` | the home page, and the template for the city pages |
 | `app.js` | what the home and city pages do |
 | `score.js` | forecast loading and the wash score, shared by the site and the widget |

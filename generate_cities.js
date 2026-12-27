@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 const { cities } = require('./generate_cities_data.js');
+const { guideList, fontPreload } = require('./layout.js');
 
 
 
@@ -15,18 +16,16 @@ const GUIDE_SETS = {
   mixed: ['best-time-of-day-to-wash-a-car-in-hot-weather', 'washing-your-car-after-rain', 'water-spots-causes-and-removal', 'remove-bird-droppings-tree-sap-and-bugs', 'two-bucket-hand-wash-guide', 'waterless-and-rinseless-car-wash'],
 };
 const CLIMATE = { 'riyadh.html': 'hot', 'dubai.html': 'hot', 'jeddah.html': 'hot', 'cairo.html': 'hot', 'london.html': 'wet', 'paris.html': 'wet', 'berlin.html': 'wet', 'madrid.html': 'mixed', 'istanbul.html': 'mixed' };
-const escH = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const CITY_DATA = require('./cities.js');
 function guidesBlock(city) {
   city.ar = CITY_DATA[city.filename.replace('.html', '')].names.ar;
   const set = GUIDE_SETS[city.winter ? 'winter' : (CLIMATE[city.filename] || 'mixed')].filter((s) => ARTS[s]);
-  const en = set.map((s) => `<a class="guide" href="/blog/${s}"><strong>${escH(ARTS[s].en.title)}</strong><span>${escH(ARTS[s].en.description)}</span></a>`).join('');
-  const ar = set.map((s) => `<a class="guide" href="/ar/blog/${s}"><strong>${escH(ARTS[s].ar.title)}</strong><span>${escH(ARTS[s].ar.description)}</span></a>`).join('');
+  const list = (lang) => set.map((s) => ({ slug: s, href: `${lang === 'ar' ? '/ar' : ''}/blog/${s}`, title: ARTS[s][lang].title, description: ARTS[s][lang].description }));
   return `<!--blog:start-->
     <section id="blog" class="section">
       <div class="section-head"><h2><span class="blog-en">Car care guides for ${city.city} weather</span><span class="blog-ar" lang="ar">أدلة العناية بالسيارة حسب طقس ${city.ar || city.city}</span></h2></div>
-      <div class="guides blog-en">${en}</div>
-      <div class="guides blog-ar" lang="ar" dir="rtl">${ar}</div>
+      ${guideList(list('en'), 'blog-en')}
+      ${guideList(list('ar'), 'blog-ar', ' lang="ar" dir="rtl"')}
       <p class="more"><a class="blog-en" href="/blog">All articles</a><a class="blog-ar" href="/ar/blog" lang="ar">كل المقالات</a></p>
     </section>
     <!--blog:end-->`;
@@ -89,15 +88,17 @@ cities.forEach(city => {
   // The city heading replaces the page question (one h1 per page); the intro sits below the forecast.
   const key = city.city.toLowerCase().replace(/ /g, '_');
   const put = (re, html) => { if (!re.test(cityHtml)) throw new Error(`index.html: ${re} not found`); cityHtml = cityHtml.replace(re, () => html); };
-  put(/<!--hero-title:start-->[\s\S]*?<!--hero-title:end-->/, `<h1 class="signal-q" data-i18n="hero_title">Car Wash Forecast for ${city.city}</h1>`);
+  put(/<!--hero-title:start-->[\s\S]*?<!--hero-title:end-->/, `<h1 class="ask" data-i18n="hero_title">Car Wash Forecast for ${city.city}</h1>`);
   put(/<!--CITY_INTRO-->/, `<section class="section">
         <h2 data-i18n="about_city">Washing your car in ${city.city}</h2>
-        <p class="lead" style="margin-top:14px" data-i18n="hero_intro_${key}">${city.intro}</p>
+        <p class="lead" data-i18n="hero_intro_${key}">${city.intro}</p>
       </section>`);
   put(/<!--blog:start-->[\s\S]*?<!--blog:end-->/, guidesBlock(city));
 
   // The place this page is about; these four cities open in Arabic.
   const lang = ['riyadh.html', 'dubai.html', 'jeddah.html', 'cairo.html'].includes(city.filename) ? 'ar' : null;
+  if (lang) put(/PAGE_LANG=null/, `PAGE_LANG='${lang}'`);
+  if (lang) put(/<link rel="preload"[^>]*as="font"[^>]*>/, fontPreload(lang));
   put(/window\.CWF_PAGE = null;/, `window.CWF_PAGE = ${JSON.stringify({ city: city.city, cc: city.cc, lat: city.lat, lon: city.lon, lang })};`);
 
   fs.writeFileSync(path.join(__dirname, city.filename), cityHtml, 'utf-8');

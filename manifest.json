@@ -4,8 +4,8 @@
   "description": "Should I wash my car today? Real-time weather-based car wash forecast.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f3f6f8",
-  "theme_color": "#0B1B2B",
+  "background_color": "#222927",
+  "theme_color": "#222927",
   "lang": "en",
   "dir": "ltr",
   "icons": [

@@ -1,24 +1,28 @@
-// The forecast page (home and city pages). Needs score.js, sky.js and translations.js first.
+// The forecast page (home and city pages). Needs score.js, glass.js and translations.js first.
 // window.CWF_PAGE is null on the home page and { city, cc, lat, lon, lang } on a city page.
 const PAGE = window.CWF_PAGE || null;
 const $ = (id) => document.getElementById(id);
-const hero = $('hero');
+const hero = $('hero'), glass = Glass.mount($('glass'));
 
-const TIPS = { SA: 'tip_saudi_shamal', AE: 'tip_uae_humidity', KW: 'tip_kuwait_summer', GB: 'tip_uk_salt', DE: 'tip_de_winter', IN: 'tip_india_monsoon' };
+// Local advice, shown only on a day it applies to.
+const TIPS = {
+  SA: ['tip_saudi_shamal', (r) => r.wind > 20 || r.dust > 50], AE: ['tip_uae_humidity', (r) => r.humidity > 65], KW: ['tip_kuwait_summer', (r) => r.high >= 35],
+  GB: ['tip_uk_salt', (r) => r.high < 5], DE: ['tip_de_winter', (r) => r.high < 5], IN: ['tip_india_monsoon', (r) => r.rain > 30],
+};
 
 currentLang = detectInitialLanguage(PAGE && PAGE.lang);
 let currentCity = PAGE ? PAGE.city : '';
 let currentCountryCode = PAGE ? PAGE.cc : '';
 let weatherData = null, airData = null, forecastTs = 0;
 let currentScore = 0, bestDayIndex = -1, nextGoodIndex = -1;
-let reqSeq = 0, geoSettled = false, lastRequest = null, loadWatch = null, counterTimer = null, toastTimer = null;
+let reqSeq = 0, geoSettled = false, lastRequest = null, loadWatch = null, toastTimer = null, failed = null;
 
 // °F/mph only for US places, unless the visitor picked units themselves.
 let chosenUnits = store.get('cwf_units');
 const U = () => chosenUnits || (currentCountryCode === 'US' ? 'F' : 'C');
 const fmtTemp = (c, unit = true) => `${Math.round(U() === 'F' ? c * 9 / 5 + 32 : c)}°${unit ? U() : ''}`;
 const fmtWind = (k) => U() === 'F' ? `${Math.round(k * 0.621371)} mph` : `${Math.round(k)} km/h`;
-const dayName = (i) => i === 0 ? t('today_label') : i === 1 ? t('tomorrow_label') : t('days')[forecastDay(weatherData, i)];
+const dayName = (i) => i === 0 ? t('today_label') : i === 1 ? t('tomorrow_label') : new Date(`${weatherData.daily.time[i]}T12:00Z`).toLocaleDateString(currentLang, { weekday: 'long', timeZone: 'UTC' });
 
 $('year').innerText = new Date().getFullYear();
 $('lang-switcher').value = currentLang;
@@ -43,6 +47,7 @@ function toggleTheme() {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
   store.set('cwf_theme', theme);
+  glass.redraw();
   updatePromo();
 }
 function toggleUnits() {
@@ -79,7 +84,7 @@ async function fallbackLocation() {
     if (!data.latitude || !data.longitude) throw new Error('no location');
     await loadDataForLocation(data.latitude, data.longitude, data.city, data.country_code);
   } catch (e) {
-    if (id === reqSeq) noForecast(t('error_location'), false);
+    if (id === reqSeq) noForecast('error_location', false);
   }
 }
 
@@ -110,29 +115,46 @@ async function loadDataForLocation(lat, lon, city, cc) {
     $('units-label').innerText = `°${U()}`;
     clearTimeout(loadWatch);
     hero.classList.remove('is-loading');
-    if (data.stale) showStatus(t('cached_note'), false); else hideStatus();
-    renderAll(weatherData, airData);
-    hero.classList.remove('arrive'); void hero.offsetWidth; hero.classList.add('arrive');
+    showStatus(data.stale ? t('cached_note') : '');
+    $('details').hidden = false;
+    renderAll(weatherData, airData, true);
   } catch (e) {
-    if (id === reqSeq) noForecast(t('error_weather'), true);
+    if (id === reqSeq) noForecast('error_weather', true);
   }
 }
 
 function setLoading(msg) {
-  hero.classList.add('is-loading');
-  hero.dataset.verdict = 'none'; hero.dataset.car = 'plain';
-  $('verdict-title').innerText = msg;
-  hideStatus();
+  failed = null;
+  $('quick-cities').hidden = true;
+  toggleSearch(false);
+  hero.classList.add('is-loading'); hero.classList.remove('is-failed');
+  hero.dataset.scene = 'none';
+  $('verdict-title').innerText = msg; $('verdict-sr').innerText = msg; $('reason').innerText = '';
+  $('dust-warning').hidden = true;
+  showStatus('');
+  emptyWeek();
+  glass.idle(true);
   clearTimeout(loadWatch);
   // Give up after 20 seconds and offer the city search.
-  loadWatch = setTimeout(() => { reqSeq++; geoSettled = true; noForecast(t('error_location'), !!lastRequest); }, 20000);
+  loadWatch = setTimeout(() => { reqSeq++; geoSettled = true; noForecast('error_location', !!lastRequest); }, 20000);
 }
-function noForecast(msg, withRetry) {
+// No answer to show: say why in its place, with one way on (try again, or search for a city).
+function noForecast(key, withRetry) {
   clearTimeout(loadWatch);
-  $('verdict-title').innerText = t('tagline');
+  failed = [key, withRetry];
+  $('details').hidden = true;
+  // City pages take the place kept for the best time, so nothing below moves.
+  const quick = $('quick-cities');
+  quick.querySelectorAll('a').forEach(l => l.remove());
+  quick.append(...[...document.querySelectorAll('.cities a')].filter(l => l.dataset.city !== currentCity).slice(0, 8).map(l => l.cloneNode(true)));
+  quick.hidden = false;
+  hero.classList.add('is-loading', 'is-failed');
+  $('verdict-title').innerText = t(key); $('verdict-sr').innerText = t(key);
   if (!currentCity) setCityName('');
-  showStatus(msg, withRetry);
-  toggleSearch(true);
+  showStatus('', withRetry);
+  renderRecent();
+  if (!withRetry && $('search-container').hidden) toggleSearch(true);
+  glass.idle(false);
 }
 
 function setCityName(city) {
@@ -140,33 +162,36 @@ function setCityName(city) {
   el.removeAttribute('data-i18n');
   el.dataset.city = city || '';
   el.innerText = city ? cityLabel(city) : t('location_change');
+  $('place-btn').setAttribute('aria-label', city ? `${cityLabel(city)} – ${t('location_change')}` : t('location_change'));
 }
 function refreshCityName() {
   const el = $('current-city-name');
   if (el.dataset.city !== undefined) setCityName(el.dataset.city);
+  if (failed) noForecast(...failed); else if (!weatherData) emptyWeek();
   updatePromo();
 }
 
 function showStatus(msg, withRetry) {
-  const box = $('status-message');
+  const box = $('status-message'), again = withRetry && lastRequest;
   box.textContent = msg;
-  if (withRetry && lastRequest) {
+  if (again) {
     const b = document.createElement('button');
-    b.className = 'btn'; b.innerText = t('retry');
+    b.type = 'button'; b.className = 'act'; b.innerText = t('retry');
     b.onclick = () => loadDataForLocation(...lastRequest);
     box.appendChild(b);
   }
-  box.hidden = false;
+  box.hidden = !msg && !again;
 }
-function hideStatus() { $('status-message').hidden = true; }
 
 // --- city search
 function toggleSearch(force) {
   const box = $('search-container');
   box.hidden = force === undefined ? !box.hidden : !force;
   $('place-btn').setAttribute('aria-expanded', String(!box.hidden));
-  if (!box.hidden) $('city-search-input').focus();
+  hero.classList.toggle('is-searching', !box.hidden);
+  if (!box.hidden) $('city-search-input').focus({ preventScroll: true });
 }
+$('search-container').addEventListener('keydown', (e) => { if (e.key === 'Escape') { toggleSearch(false); $('place-btn').focus(); } });
 $('search-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const q = $('city-search-input').value.trim(); if (!q) return;
@@ -177,7 +202,7 @@ $('search-form').addEventListener('submit', async (e) => {
   if (!data.length) { note(t('search_none')); return; }
   data.forEach(p => {
     const li = document.createElement('li'); li.innerText = p.label; li.tabIndex = 0; li.setAttribute('role', 'button');
-    const pick = () => { list.hidden = true; toggleSearch(false); saveRecent(p); loadDataForLocation(p.lat, p.lon, p.name, p.cc); };
+    const pick = () => { list.hidden = true; saveRecent(p); loadDataForLocation(p.lat, p.lon, p.name, p.cc); };
     li.onclick = pick;
     li.onkeydown = (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } };
     list.appendChild(li);
@@ -199,11 +224,12 @@ function renderRecent() {
 }
 
 // --- drawing the forecast
-function renderAll(wData, aData) {
+// land: a new place, so the wiper runs.
+function renderAll(wData, aData, land) {
   const score = calculateWashScore(wData, aData);
   const best = findBestDay(wData, aData, score);
   bestDayIndex = best.bestDayIdx;
-  renderVerdict(score, wData, aData);
+  renderVerdict(score, wData, aData, land);
   renderWhen(best.scores, wData);
   renderWeek(best.scores, wData);
   renderBestDay(wData);
@@ -214,46 +240,54 @@ function renderAll(wData, aData) {
   updatePromo();
   const ll = isFinite(+lastRequest[0]) ? `/@${(+lastRequest[0]).toFixed(4)},${(+lastRequest[1]).toFixed(4)},13z` : '';
   $('nearby-btn').href = `https://www.google.com/maps/search/${encodeURIComponent(t('nearby_query'))}${ll}`;
-  const tip = TIPS[currentCountryCode];
-  $('tip').hidden = !tip; if (tip) $('tip').innerText = t(tip);
+  const [tip, applies] = TIPS[currentCountryCode] || [], d = wData.daily;
+  const show = tip && applies({ wind: d.windspeed_10m_max[0], dust: dustOr0(aData), humidity: wData.hourly.relativehumidity_2m[12], high: dayTmax(wData, 0), rain: d.precipitation_probability_max[0] });
+  $('tip').hidden = !show; if (show) $('tip').innerText = t(tip);
   setTimeout(() => dailyNotification(score), 1000);
 }
 
-function renderVerdict(score, wData, aData) {
-  const b = band(score), title = plain(t(`verdict_${b}`)), dust = dustOr0(aData);
-  hero.dataset.verdict = b;
-  hero.dataset.car = carState(score, wData, aData);
-  $('verdict-title').innerText = title;
-  $('dust-warning').hidden = dust <= 400; $('dust-warning').innerText = t('dust_warning');
-  const sr = `${title}. ${t('score_label')}: ${score} / 100`;
-  if ($('verdict-sr').innerText !== sr) $('verdict-sr').innerText = sr;
-
-  const el = $('score-value'); let n = 0;
-  clearInterval(counterTimer);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || currentScore === score) el.innerText = score;
-  else counterTimer = setInterval(() => { n = Math.min(score, n + 4); el.innerText = n; if (n >= score) clearInterval(counterTimer); }, 20);
+function renderVerdict(score, wData, aData, land) {
+  const title = t(`verdict_${band(score)}`), dust = dustOr0(aData), film = filmOf(wData, aData, score), causes = whyToday(wData, aData);
+  // The reason under the verdict is whatever is on the glass.
+  const main = causes.find(([kind]) => kind === film.kind) || causes[0];
+  const reason = score >= 80 || !main ? goodReason(wData) : main[1];
   currentScore = score;
-
-  const kind = weatherKind(wData, aData), rain = wData.daily.precipitation_probability_max[0] || 0;
-  if (window.Sky) Sky.set({ kind, wind: wData.daily.windspeed_10m_max[0] || 0, intensity: kind === 'dust' ? Math.min(1, dust / 300) : kind === 'snow' ? 1 : rain / 100 });
+  $('verdict-title').innerText = title; $('reason').innerText = reason;
+  $('score-value').innerText = score;
+  $('dust-warning').hidden = dust <= 400; $('dust-warning').innerText = t('dust_warning');
+  const sr = `${title}. ${reason} ${t('score_label')}: ${score} / 100`;
+  if ($('verdict-sr').innerText !== sr) $('verdict-sr').innerText = sr;
+  const kind = weatherKind(wData, aData), hot = (dayTmax(wData, 0) || 0) >= 40;
+  hero.dataset.scene = film.kind === 'frost' ? 'snow' : { dust: 'dust', rain: 'rain', storm: 'rain', fog: 'fog', cloudy: 'fog' }[kind] || (hot ? 'heat' : 'clear');
+  glass.show(score, film, land);
 }
 
-// A time today when today is worth it; otherwise the next good day.
+// A time today when today is worth it; otherwise the next good day. The one solid action follows.
 function renderWhen(scores, wData) {
-  const good = currentScore >= 60;
+  const good = currentScore >= 60, cal = $('when-cal'), nearby = $('nearby-btn');
   nextGoodIndex = good ? -1 : nextGoodDay(scores);
   $('when-label').innerText = t(good ? 'best_hour_label' : 'next_good_day');
-  $('when-value').innerText = good ? bestHour(wData) || t('best_hour_none') : `${dayName(nextGoodIndex)} (${scores[nextGoodIndex]}/100)`;
-  $('when-cal').hidden = good;
+  const hour = good && bestHour(wData), value = $('when-value');
+  if (hour) {
+    const [from, to] = hour.split('–');
+    if (currentLang === 'ar') value.innerText = `من ${from} إلى ${to}`; else value.innerText = hour;
+  } else value.innerText = good ? t('best_hour_none') : dayName(nextGoodIndex);
+  cal.hidden = good;
+  nearby.className = good ? 'act' : 'link-btn';
 }
 
+function todayShort() { return currentLang === 'fr' ? 'Auj.' : t('today_label'); } // the French word is wider than a day
+function weekDay(name, film, score, temp, extra = '') {
+  return `<li class="day${extra ? ' is-best' : ''}"><span class="day-name">${name}</span>${gauge(score, film)}<span class="day-score num">${temp ? score : ''}</span><span class="day-temp num">${temp}</span>${extra}</li>`;
+}
 function renderWeek(scores, wData) {
-  $('week').innerHTML = scores.map((s, i) => `<li class="day${i === bestDayIndex ? ' is-best' : ''}" data-band="${band(s)}">
-    <span class="day-name">${i === 0 ? t('today_label') : t('days')[forecastDay(wData, i)]}</span>
-    ${getWeatherIcon(wData.daily.weathercode[i])}
-    <span class="day-temp num">${fmtTemp(wData.daily.temperature_2m_max[i], false)}</span>
-    <span class="day-bar num" style="--h:${s}px">${s}</span>${i === bestDayIndex ? `<span class="sr-only">${t('best_tag')}</span>` : ''}
-  </li>`).join('');
+  $('week').innerHTML = scores.map((s, i) => weekDay(i === 0 ? todayShort() : t('days')[forecastDay(wData, i)], dayFilm(wData, airData, i), s, fmtTemp(wData.daily.temperature_2m_max[i], false),
+    i === bestDayIndex ? `<span class="sr-only">${t('best_tag')}</span>` : '')).join('');
+}
+// The week before its numbers arrive, at its final size.
+function emptyWeek() {
+  const now = new Date().getDay();
+  $('week').innerHTML = Array.from({ length: 7 }, (_, i) => weekDay(i === 0 ? todayShort() : t('days')[(now + i) % 7], 'none', 0, '')).join('');
 }
 
 function renderBestDay(wData) {
@@ -266,9 +300,9 @@ function renderBestDay(wData) {
     line.textContent = `${t('best_day_label')} `;
     const b = document.createElement('strong'); b.innerText = dayName(bestDayIndex); line.append(b);
     const clear = dryAfter(bestDayIndex);
-    if (clear) line.append(' ' + t('best_day_suffix').replace('{n}', clear));
+    if (clear > 1) line.append(t('best_day_suffix').replace('{n}', clear));
   }
-  $('add-cal-btn').hidden = !hasWindow;
+  $('add-cal-btn').hidden = !hasWindow || bestDayIndex === 0 || currentScore < 60; // below 60 the main button already adds a day
   const hours = calcSurvivalHours(bestDayIndex, wData);
   $('clean-bar').style.setProperty('--w', `${Math.min(100, hours / 168 * 100)}%`);
   $('clean-hours').innerText = `${hours}${currentLang === 'ar' ? '' : 'h'} ${t('clean_hours')}`;
@@ -289,28 +323,44 @@ function renderReadings(wData, aData) {
     + `<tr><th scope="row">${t('next_rain_label')}</th><td class="val" colspan="2">${next < 0 ? t('next_rain_none') : `${dayName(next)} (<bdi>${Math.round(rain[next])}%</bdi>)`}</td></tr>`;
 }
 
-// The factors that moved today's score, same thresholds as calculateWashScore.
-function renderWhy(wData, aData, score) {
-  const list = $('why-list'); list.innerHTML = '';
+// The factors that moved today's score, same thresholds as calculateWashScore. Each is [what it leaves on the glass, sentence].
+function whyToday(wData, aData) {
   const rain = wData.daily.precipitation_probability_max, wind = wData.daily.windspeed_10m_max[0];
   const hum = wData.hourly.relativehumidity_2m[12] || 0, dust = dustOr0(aData), vis = wData.hourly.visibility[12] || 10000;
   const items = [];
-  const add = (key, v) => items.push(t(key).replace('{v}', typeof v === 'number' ? Math.round(v) : v));
-  if (rain[0] > 15) add('f_rain_today', rain[0]);
-  if (rain[1] > 30) add('f_rain_tomorrow', rain[1]);
-  if (dust > 50) add('f_dust', dust);
-  if (wind > 20) add('f_wind', fmtWind(wind));
-  if (hum > 70) add('f_humid', hum);
-  if (vis < 5000) add('f_vis', 0);
+  // A reading in brackets keeps its order inside Arabic: (340 µg/m³), not (µg/m³ 340).
+  const say = (key, v) => t(key).replace('{v}', typeof v === 'number' ? Math.round(v) : v).replace(/\(([^()\u0600-\u06ff]*)\)/, '(\u2066$1\u2069)');
+  const add = (film, key, v) => items.push([film, say(key, v)]);
+  if (rain[0] > 15) add('water', 'f_rain_today', rain[0]);
+  if (rain[1] > 30) add('water', 'f_rain_tomorrow', rain[1]);
+  if (dust > 50) add('dust', 'f_dust', dust);
+  if (wind > 20) add('wind', 'f_wind', fmtWind(wind));
+  if (hum > 70) add('mist', 'f_humid', hum);
+  if (vis < 5000) add('mist', 'f_vis', 0);
   const hi = dayTmax(wData, 0), lo = dayTmin(wData, 0);
-  if (hi !== null && hi <= 0) items.unshift(t('f_freeze').replace('{v}', fmtTemp(hi)));
-  else if (hi !== null && hi < 5) add('f_cold', fmtTemp(hi));
-  if (hi !== null && hi > 0 && lo !== null && lo <= -2) add('f_night_freeze', fmtTemp(lo));
+  if (hi !== null && hi <= 0) items.unshift(['frost', say('f_freeze', fmtTemp(hi))]);
+  else if (hi !== null && hi < 5) add('frost', 'f_cold', fmtTemp(hi));
+  if (hi !== null && hi > 0 && lo !== null && lo <= -2) add('frost', 'f_night_freeze', fmtTemp(lo));
   const pollen = dayPollen(aData, 0);
-  if (pollenPenalty(pollen)) add('f_pollen', pollen);
-  const row = (txt, good) => { const li = document.createElement('li'); if (good) li.className = 'good'; const s = document.createElement('span'); s.innerText = txt; li.append(s); list.append(li); };
-  if (!items.length || score >= 80) row(rain.slice(1, 4).filter(v => v < 15).length >= 2 ? t('f_dry') : t('why_good'), true);
-  items.slice(0, 3).forEach(txt => row(txt));
+  if (pollenPenalty(pollen)) add('pollen', 'f_pollen', pollen);
+  return items;
+}
+const goodReason = (wData) => t(wData.daily.precipitation_probability_max.slice(1, 4).filter(v => v < 15).length >= 2 ? 'f_dry' : 'why_good');
+
+// Where today's score falls: the part of the glass that means wait, care or wash, and the wiper on it.
+function renderScale(score) {
+  const dir = document.documentElement.dir === 'rtl' ? 1 : -1;
+  const at = (s, r) => { const a = wipeAngle(s); return [(120 + dir * r * Math.cos(a)).toFixed(1), (112 - r * Math.sin(a)).toFixed(1)]; };
+  const part = (from, to, cls) => `<path class="${cls}" d="M${at(from, 88)}A88 88 0 0 ${dir > 0 ? 0 : 1} ${at(to, 88)}L120 112z"/>`;
+  const mark = (s) => { const [x, y] = at(s, 101); return `<text x="${x}" y="${+y + 4}">${s}</text>`; };
+  $('scale').innerHTML = `<svg viewBox="0 0 240 120">${part(0, 60, 's-wait')}${part(60, 80, 's-care')}${part(80, 100, 's-wash')}${[0, 60, 80, 100].map(mark).join('')}<path class="s-blade" d="M120 112L${at(score, 84)}"/><circle cx="120" cy="112" r="6"/></svg>`;
+}
+
+function renderWhy(wData, aData, score) {
+  renderScale(score);
+  const items = whyToday(wData, aData).slice(0, 3).map(([, text]) => ({ text }));
+  if (!items.length || score >= 80) items.unshift({ text: goodReason(wData), good: true });
+  $('why-list').replaceChildren(...items.map(({ text, good }) => { const li = document.createElement('li'); li.innerText = text; if (good) li.className = 'good'; return li; }));
   $('updated-time').innerText = `${t('updated_label')} ${new Date(forecastTs).toLocaleTimeString(currentLang, { hour: '2-digit', minute: '2-digit' })}`;
 }
 
@@ -404,30 +454,20 @@ async function nativeShareCanvas() {
   try { await navigator.share({ title: t('score_label'), text: shareText(), files: [new File([await canvasBlob()], 'WashScore.png', { type: 'image/png' })] }); } catch (e) {}
 }
 
-// The hero as a 1080 square: verdict colour, score, the car, the road.
+// The windshield as a 1080 square: place, verdict and score above the arc.
 async function scoreCanvas() {
+  await document.fonts.ready;
   const c = document.createElement('canvas'); c.width = c.height = 1080;
-  const x = c.getContext('2d'), rtl = currentLang === 'ar', side = rtl ? 1000 : 80;
-  const font = (w, px) => { x.font = `${w} ${px}px Alexandria, 'IBM Plex Sans Arabic', Arial, sans-serif`; };
-  const fit = (txt, w, px, y) => { do font(w, px--); while (x.measureText(txt).width > 920 && px > 24); x.fillText(txt, side, y); };
-  x.fillStyle = getComputedStyle(hero).getPropertyValue('--v').trim() || '#9ad3f2'; x.fillRect(0, 0, 1080, 1080);
-  x.fillStyle = '#0b1b2b'; x.fillRect(0, 930, 1080, 150);
-  x.direction = rtl ? 'rtl' : 'ltr'; x.textAlign = rtl ? 'right' : 'left';
-  const date = new Date().toLocaleDateString(currentLang, { weekday: 'long', month: 'long', day: 'numeric' });
-  fit(`${cityLabel(currentCity)} · ${date}`, 600, 40, 130);
-  fit(plain(t(`verdict_${band(currentScore)}`)), 800, 96, 260);
-  font(800, 270); x.fillText(currentScore, side, 540);
-  const w = x.measureText(String(currentScore)).width;
-  x.direction = 'ltr'; font(600, 44); x.fillText('/100', rtl ? side - w - 24 : side + w + 24, 540);
-  const svg = document.querySelector('.hero .car').cloneNode(true);
-  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); svg.setAttribute('width', 760); svg.setAttribute('height', 264);
-  const show = { clean: ['foam', 'spark', 'shine'], dust: ['dust'], mud: ['mud'], snow: ['snow'] }[hero.dataset.car] || [];
-  ['foam', 'spark', 'shine', 'dust', 'mud', 'snow'].forEach(k => { if (!show.includes(k)) svg.querySelectorAll(`.car-${k}`).forEach(n => n.remove()); });
-  const img = new Image(); img.src = 'data:image/svg+xml,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
-  await img.decode();
-  x.save(); if (rtl) { x.translate(1080, 0); x.scale(-1, 1); } x.drawImage(img, 270, 672, 760, 264); x.restore();
-  x.fillStyle = '#ffc83a'; for (let i = 0; i < 1080; i += 90) x.fillRect(i, 948, 52, 7);
-  x.fillStyle = '#fff'; font(600, 38); x.direction = 'ltr'; x.textAlign = 'center'; x.fillText('carwashforecast.com', 540, 1028);
+  const x = c.getContext('2d'), font = (w, px) => { x.font = `${w} ${px}px 'Readex Pro', Arial, sans-serif`; };
+  const line = (txt, w, px, y) => { do font(w, px--); while (x.measureText(txt).width > 960 && px > 24); x.fillText(txt, 540, y); };
+  glass.paint(x, 1080, 970, 470);
+  x.fillStyle = '#222927'; x.fillRect(0, 960, 1080, 120);
+  x.textAlign = 'center'; x.direction = currentLang === 'ar' ? 'rtl' : 'ltr';
+  x.fillStyle = getComputedStyle(hero).getPropertyValue('--on-glass').trim();
+  line(cityLabel(currentCity) + (currentLang === 'ar' ? '، ' : ', ') + new Date().toLocaleDateString(currentLang, { weekday: 'long', month: 'long', day: 'numeric' }), 500, 40, 110);
+  line(t(`verdict_${band(currentScore)}`), 700, 130, 270);
+  x.direction = 'ltr'; line(`${currentScore}/100`, 600, 84, 410);
+  x.fillStyle = '#f2f4f1'; line('carwashforecast.com', 500, 38, 1034);
   return c;
 }
 

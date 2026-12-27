@@ -21,19 +21,21 @@
   <meta name="twitter:description" content="اعرض مؤشر غسيل السيارة لمدينتك مباشرة في موقع مغسلتك. مجانًا ودون تسجيل: اختر مدينتك وانسخ كودًا واحدًا والصقه. تعمل بست لغات." />
   <meta name="twitter:image" content="https://www.carwashforecast.com/og-image.jpg" />
   <meta name="google-adsense-account" content="ca-pub-4938853674969460" />
-  <meta name="theme-color" content="#0B1B2B" />
+  <meta name="theme-color" content="#222927" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="manifest" href="/manifest.json" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"ويدجت مؤشر الغسيل المجانية لمواقع مغاسل السيارات","description":"اعرض مؤشر غسيل السيارة لمدينتك مباشرة في موقع مغسلتك. مجانًا ودون تسجيل: اختر مدينتك وانسخ كودًا واحدًا والصقه. تعمل بست لغات.","url":"https://www.carwashforecast.com/ar/widget","inLanguage":"ar","isPartOf":{"@type":"WebSite","name":"Car Wash Forecast","url":"https://www.carwashforecast.com/"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ماذا تعرض في الأيام غير المناسبة؟","acceptedAnswer":{"@type":"Answer","text":"المؤشر حقيقي دائمًا، وهو الرقم نفسه الذي يراه الزائر في carwashforecast.com. وعندما لا يكون اليوم مناسبًا يصبح العنوان أفضل يوم قادم، مثل «أفضل يوم للغسيل: الخميس»، فيعرف الزبون متى يزورك."}},{"@type":"Question","name":"هل هي مجانية فعلًا؟","acceptedAnswer":{"@type":"Answer","text":"نعم. لا توجد نسخة مدفوعة ولا تسجيل ولا إعلانات داخل الويدجت. وفي المقابل تحمل رابطًا للتوقعات الكاملة في carwashforecast.com، ونرجو إبقاءه."}},{"@type":"Question","name":"هل تبطئ موقعي أو تتتبّع زبائني؟","acceptedAnswer":{"@type":"Answer","text":"تُحمَّل فقط عندما يقترب الزائر منها، وداخل إطار مستقل فلا تؤثر على بقية صفحتك. لا تستخدم ملفات تعريف ارتباط. يطلب متصفح الزائر توقعات مدينتك من Open-Meteo ويحتفظ بنسخة منها لمدة 30 دقيقة."}},{"@type":"Question","name":"هل أستطيع تغيير حجمها؟","acceptedAnswer":{"@type":"Answer","text":"تملأ العرض المتاح لها حتى حد أقصى. لتغييره عدّل رقم max-width في الكود، واترك الارتفاع كما هو."}},{"@type":"Question","name":"ما المدن المتاحة؟","acceptedAnswer":{"@type":"Answer","text":"أي مدينة. المدن الموجودة في القائمة يفتح رابطها صفحة المدينة، وأي مكان آخر يفتح رابطه توقعات ذلك المكان."}}]}]}</script>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('cwf_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-  <link rel="stylesheet" href="/site.css?v=bdbee509" />
+  <link rel="preload" href="/fonts/readex-arabic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site.css?v=e90afa27" />
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/?lang=ar"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0B1B2B"/><path d="M6 27v-4.5c0-1.6 1-2.7 2.5-3l4.5-.8c2.7-3.6 5.5-5.2 10-5.2 4 0 6.3 1.7 8.6 5l1.9.6c1.5.5 2.5 1.6 2.5 3.200V27z" fill="#fff"/><circle cx="13.5" cy="27.5" r="3.7" fill="#FFC83A" stroke="#0B1B2B" stroke-width="2"/><circle cx="28" cy="27.5" r="3.7" fill="#FFC83A" stroke="#0B1B2B" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="#9AD3F2"/><circle cx="18.5" cy="7.5" r="1.7" fill="#9AD3F2"/></svg><span>توقعات غسيل السيارة</span></a>
-      <nav class="site-nav" aria-label="القائمة">
+      <a class="brand" href="/?lang=ar"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#222927"/><path d="M6 28A14 14 0 0 1 34 28z" fill="#c2985c"/><path d="M20 28H6A14 14 0 0 1 28.2 16.7z" fill="#dfeceb"/><path d="M20 28L28.2 16.7" stroke="#ff8a3d" stroke-width="3" stroke-linecap="round"/></svg><span>توقعات غسيل السيارة</span></a>
+      <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="القائمة" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      <nav class="site-nav" id="site-nav" aria-label="القائمة">
         <a href="/?lang=ar">التوقعات</a>
         <a href="/ar/blog">المدونة</a>
         <a href="/ar/widget" aria-current="page">ويدجت مجانية</a>
@@ -42,8 +44,8 @@
     </div>
   </header>
   <main class="wrap page">
-    <h1 style="max-width:20ch">ويدجت مجانية تعرض مؤشر الغسيل في موقع مغسلتك</h1>
-    <p class="lede" style="max-width:62ch;margin-top:14px">أخبر زبائنك هل اليوم مناسب للغسيل، وما أفضل يوم هذا الأسبوع. اختر مدينتك وانسخ الكود والصقه في موقعك. دون حساب ودون رسوم، وتتحدّث وحدها.</p>
+    <h1>ويدجت مجانية تعرض مؤشر الغسيل في موقع مغسلتك</h1>
+    <p class="lede">أخبر زبائنك هل اليوم مناسب للغسيل، وما أفضل يوم هذا الأسبوع. اختر مدينتك وانسخ الكود والصقه في موقعك. دون حساب ودون رسوم، وتتحدّث وحدها.</p>
     <noscript><p>تحتاج هذه الأداة إلى تفعيل JavaScript.</p></noscript>
     <form class="builder" id="builder">
       <div class="fields">
@@ -56,15 +58,15 @@
         <fieldset class="field"><legend>المظهر</legend><div class="choice"><label><input type="radio" name="theme" value="color" checked><span>ملوّن</span></label><label><input type="radio" name="theme" value="light"><span>فاتح</span></label><label><input type="radio" name="theme" value="dark"><span>داكن</span></label></div></fieldset>
       </div>
       <div>
-        <p class="updated" style="margin-bottom:8px">معاينة بتوقعات اليوم</p>
+        <p class="updated">معاينة بتوقعات اليوم</p>
         <div class="preview" id="w-preview"></div>
-        <div class="code field"><label for="w-code">الكود الخاص بك</label><textarea id="w-code" readonly spellcheck="false"></textarea><button type="button" class="btn btn-solid" id="w-copy">انسخ الكود</button></div>
+        <div class="code field"><label for="w-code">الكود الخاص بك</label><textarea id="w-code" readonly spellcheck="false"></textarea><button type="button" class="btn btn-main" id="w-copy">انسخ الكود</button></div>
       </div>
     </form>
-    <section class="split">
-      <div><h2>أين تلصق الكود</h2><dl><dt style="font-weight:600;margin-top:16px">ووردبريس</dt><dd class="lead">افتح الصفحة للتعديل، وأضف مكوّن «HTML مخصص» والصق الكود فيه.</dd><dt style="font-weight:600;margin-top:16px">ويكس (Wix)</dt><dd class="lead">أضف عنصر تضمين HTML، واختر الكود والصقه.</dd><dt style="font-weight:600;margin-top:16px">سكوير سبيس (Squarespace)</dt><dd class="lead">أضف مكوّن «Code» والصق الكود فيه.</dd><dt style="font-weight:600;margin-top:16px">أي موقع آخر</dt><dd class="lead">الصقه في HTML الصفحة في المكان الذي تريد ظهور الويدجت فيه. يجب أن تسمح منصة موقعك بإطارات iframe.</dd></dl></div>
+    <section class="split section">
+      <div><h2>أين تلصق الكود</h2><dl class="steps"><dt>ووردبريس</dt><dd class="lead">افتح الصفحة للتعديل، وأضف مكوّن «HTML مخصص» والصق الكود فيه.</dd><dt>ويكس (Wix)</dt><dd class="lead">أضف عنصر تضمين HTML، واختر الكود والصقه.</dd><dt>سكوير سبيس (Squarespace)</dt><dd class="lead">أضف مكوّن «Code» والصق الكود فيه.</dd><dt>أي موقع آخر</dt><dd class="lead">الصقه في HTML الصفحة في المكان الذي تريد ظهور الويدجت فيه. يجب أن تسمح منصة موقعك بإطارات iframe.</dd></dl></div>
       <div><h2>أسئلة شائعة</h2><details class="qa"><summary><h3>ماذا تعرض في الأيام غير المناسبة؟</h3></summary><p>المؤشر حقيقي دائمًا، وهو الرقم نفسه الذي يراه الزائر في carwashforecast.com. وعندما لا يكون اليوم مناسبًا يصبح العنوان أفضل يوم قادم، مثل «أفضل يوم للغسيل: الخميس»، فيعرف الزبون متى يزورك.</p></details><details class="qa"><summary><h3>هل هي مجانية فعلًا؟</h3></summary><p>نعم. لا توجد نسخة مدفوعة ولا تسجيل ولا إعلانات داخل الويدجت. وفي المقابل تحمل رابطًا للتوقعات الكاملة في carwashforecast.com، ونرجو إبقاءه.</p></details><details class="qa"><summary><h3>هل تبطئ موقعي أو تتتبّع زبائني؟</h3></summary><p>تُحمَّل فقط عندما يقترب الزائر منها، وداخل إطار مستقل فلا تؤثر على بقية صفحتك. لا تستخدم ملفات تعريف ارتباط. يطلب متصفح الزائر توقعات مدينتك من Open-Meteo ويحتفظ بنسخة منها لمدة 30 دقيقة.</p></details><details class="qa"><summary><h3>هل أستطيع تغيير حجمها؟</h3></summary><p>تملأ العرض المتاح لها حتى حد أقصى. لتغييره عدّل رقم max-width في الكود، واترك الارتفاع كما هو.</p></details><details class="qa"><summary><h3>ما المدن المتاحة؟</h3></summary><p>أي مدينة. المدن الموجودة في القائمة يفتح رابطها صفحة المدينة، وأي مكان آخر يفتح رابطه توقعات ذلك المكان.</p></details>
-        <p style="margin-top:24px">تحتاج مساعدة، أو تريد شكلًا أو لغة أخرى؟ <a href="mailto:patriot.sa4@gmail.com">راسلنا</a></p></div>
+        <p class="after">تحتاج مساعدة، أو تريد شكلًا أو لغة أخرى؟ <a href="mailto:patriot.sa4@gmail.com">راسلنا</a></p></div>
     </section>
     <script src="/cities.js?v=eb0d1820"></script>
     <script src="/score.js?v=5f5242b0"></script>

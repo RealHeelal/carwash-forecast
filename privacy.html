@@ -18,19 +18,21 @@
   <meta name="twitter:description" content="How Car Wash Forecast uses your location, what it stores on your device, and how ads and cookies work." />
   <meta name="twitter:image" content="https://www.carwashforecast.com/og-image.jpg" />
   <meta name="google-adsense-account" content="ca-pub-4938853674969460" />
-  <meta name="theme-color" content="#0B1B2B" />
+  <meta name="theme-color" content="#222927" />
   <link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="manifest" href="/manifest.json" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy","url":"https://www.carwashforecast.com/privacy","isPartOf":{"@type":"WebSite","name":"Car Wash Forecast","url":"https://www.carwashforecast.com/"}}</script>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('cwf_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
-  <link rel="stylesheet" href="/site.css?v=bdbee509" />
+  <link rel="preload" href="/fonts/readex-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/site.css?v=e90afa27" />
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#0B1B2B"/><path d="M6 27v-4.5c0-1.6 1-2.7 2.5-3l4.5-.8c2.7-3.6 5.5-5.2 10-5.2 4 0 6.3 1.7 8.6 5l1.9.6c1.5.5 2.5 1.6 2.5 3.200V27z" fill="#fff"/><circle cx="13.5" cy="27.5" r="3.7" fill="#FFC83A" stroke="#0B1B2B" stroke-width="2"/><circle cx="28" cy="27.5" r="3.7" fill="#FFC83A" stroke="#0B1B2B" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="#9AD3F2"/><circle cx="18.5" cy="7.5" r="1.7" fill="#9AD3F2"/></svg><span>Car Wash Forecast</span></a>
-      <nav class="site-nav" aria-label="Site">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#222927"/><path d="M6 28A14 14 0 0 1 34 28z" fill="#c2985c"/><path d="M20 28H6A14 14 0 0 1 28.2 16.7z" fill="#dfeceb"/><path d="M20 28L28.2 16.7" stroke="#ff8a3d" stroke-width="3" stroke-linecap="round"/></svg><span>Car Wash Forecast</span></a>
+      <button type="button" class="icon-btn menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Site" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      <nav class="site-nav" id="site-nav" aria-label="Site">
         <a href="/">Forecast</a>
         <a href="/blog">Blog</a>
         <a href="/widget">Free widget</a>

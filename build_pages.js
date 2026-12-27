@@ -3,7 +3,7 @@
 // English and Arabic, and embed.html (source: content/embed.html), the page car washes load in an iframe.
 const fs = require('fs');
 const path = require('path');
-const { ROOT, SITE, EMAIL, esc, asset, stampAssets, CAR, page } = require('./layout.js');
+const { ROOT, SITE, EMAIL, esc, asset, stampAssets, page } = require('./layout.js');
 
 const write = (f, html) => fs.writeFileSync(path.join(ROOT, f), html);
 const site = { '@type': 'WebSite', name: 'Car Wash Forecast', url: `${SITE}/` };
@@ -82,8 +82,8 @@ for (const lang of ['en', 'ar']) {
       { '@type': 'WebPage', name: t.title, description: t.description, url: SITE + canonical, inLanguage: lang, isPartOf: site },
       { '@type': 'FAQPage', mainEntity: t.qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
-    body: `    <h1 style="max-width:20ch">${t.h1}</h1>
-    <p class="lede" style="max-width:62ch;margin-top:14px">${t.lead}</p>
+    body: `    <h1>${t.h1}</h1>
+    <p class="lede">${t.lead}</p>
     <noscript><p>${t.noscript}</p></noscript>
     <form class="builder" id="builder">
       <div class="fields">
@@ -96,15 +96,15 @@ for (const lang of ['en', 'ar']) {
         <fieldset class="field"><legend>${t.theme}</legend>${radios('theme', t.themes)}</fieldset>
       </div>
       <div>
-        <p class="updated" style="margin-bottom:8px">${t.preview}</p>
+        <p class="updated">${t.preview}</p>
         <div class="preview" id="w-preview"></div>
-        <div class="code field"><label for="w-code">${t.code}</label><textarea id="w-code" readonly spellcheck="false"></textarea><button type="button" class="btn btn-solid" id="w-copy">${t.copy}</button></div>
+        <div class="code field"><label for="w-code">${t.code}</label><textarea id="w-code" readonly spellcheck="false"></textarea><button type="button" class="btn btn-main" id="w-copy">${t.copy}</button></div>
       </div>
     </form>
-    <section class="split">
-      <div><h2>${t.how}</h2><dl>${t.steps.map(([k, v]) => `<dt style="font-weight:600;margin-top:16px">${k}</dt><dd class="lead">${v}</dd>`).join('')}</dl></div>
+    <section class="split section">
+      <div><h2>${t.how}</h2><dl class="steps">${t.steps.map(([k, v]) => `<dt>${k}</dt><dd class="lead">${v}</dd>`).join('')}</dl></div>
       <div><h2>${t.faq}</h2>${t.qa.map(([q, a]) => `<details class="qa"><summary><h3>${q}</h3></summary><p>${a}</p></details>`).join('')}
-        <p style="margin-top:24px">${t.help} <a href="mailto:${EMAIL}">${t.contact}</a></p></div>
+        <p class="after">${t.help} <a href="mailto:${EMAIL}">${t.contact}</a></p></div>
     </section>
     <script src="${asset('cities.js')}"></script>
     <script src="${asset('score.js')}"></script>
@@ -113,5 +113,5 @@ for (const lang of ['en', 'ar']) {
 }
 
 // --- the embedded page itself
-write('embed.html', stampAssets(fs.readFileSync(path.join(ROOT, 'content', 'embed.html'), 'utf8').replace('<!--car-->', () => CAR)));
+write('embed.html', stampAssets(fs.readFileSync(path.join(ROOT, 'content', 'embed.html'), 'utf8')));
 console.log('built about, contact, privacy, terms, widget (en, ar), embed');
