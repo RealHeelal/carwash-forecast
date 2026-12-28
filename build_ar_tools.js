@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const { ROOT, SITE, AR_TOOLS, fontPreload } = require('./layout.js');
 const CITY_DATA = require('./cities.js');
+const GUIDES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'city-guides.json'), 'utf8'));
 
 // translations.js is written for the browser; read its tables without a page.
 const src = fs.readFileSync(path.join(ROOT, 'translations.js'), 'utf8');
@@ -55,7 +56,8 @@ function arabicPage(enHtml, slug) {
     ? `هل اليوم مناسب لغسل سيارتك في ${cityAr}؟ شوف مؤشر الغسيل من 0 إلى 100 حسب المطر والغبار والرياح، مع أفضل يوم للغسيل هذا الأسبوع. مجاني.`
     : 'اعرف في ثوانٍ هل اليوم مناسب لغسل سيارتك: مؤشر من 0 إلى 100 لموقعك حسب المطر والغبار والرياح والبرودة، مع أفضل يوم للغسيل هذا الأسبوع. مجاني.';
   const keys = slug ? `توقعات غسيل السيارة ${cityAr}, هل أغسل سيارتي اليوم ${cityAr}, أفضل وقت لغسل السيارة ${cityAr}, طقس غسيل السيارة ${cityAr}` : 'هل أغسل سيارتي اليوم, توقعات غسيل السيارة, أفضل يوم لغسل السيارة, طقس غسيل السيارة, مؤشر غسيل السيارة';
-  const faq = [1, 2, 3, 4, 5].filter((i) => AR[`article_${i}_title`] && enHtml.includes(`data-i18n="article_${i}_title"`))
+  const guide = slug && GUIDES[slug] && GUIDES[slug].ar;
+  const faq = guide ? guide.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) : [1, 2, 3, 4, 5].filter((i) => AR[`article_${i}_title`] && enHtml.includes(`data-i18n="article_${i}_title"`))
     .map((i) => ({ '@type': 'Question', name: plain(AR[`article_${i}_title`]), acceptedAnswer: { '@type': 'Answer', text: plain(AR[`article_${i}_body`]) } }));
   const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'توقعات غسيل السيارة', alternateName: 'Car Wash Forecast', url, inLanguage: 'ar', applicationCategory: 'UtilityApplication', operatingSystem: 'All', description: desc, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
   const graph = { '@context': 'https://schema.org', '@graph': [

@@ -31,6 +31,27 @@ function guidesBlock(city) {
     <!--blog:end-->`;
 }
 
+
+// City guides: when to wash through the year, local problems and city questions, in English (and Arabic where written).
+const GUIDES = JSON.parse(fs.readFileSync(path.join(__dirname, 'content', 'city-guides.json'), 'utf8'));
+const escH = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const both = (g, fn) => (g.ar ? `<div class="blog-en">${fn(g.en, 'en')}</div>\n        <div class="blog-ar" lang="ar" dir="rtl">${fn(g.ar, 'ar')}</div>` : fn(g.en, 'en'));
+function cityGuide(city, g) {
+  const ar = CITY_DATA[city.filename.replace('.html', '')].names.ar;
+  const body = (t, lang) => {
+    const name = lang === 'ar' ? ar : city.city;
+    const h2 = lang === 'ar' ? `غسيل السيارة في ${name} خلال السنة` : `Washing your car in ${name} through the year`;
+    const h3 = lang === 'ar' ? `انتبه لهذه الأشياء في ${name}` : `What to watch for in ${name}`;
+    return `<h2>${h2}</h2>\n          ${t.season.map((p) => `<p class="lead">${escH(p)}</p>`).join('\n          ')}\n          <h3>${h3}</h3>\n          <ul class="city-tips">${t.issues.map(([a, b]) => `<li><strong>${escH(a)}:</strong> ${escH(b)}</li>`).join('')}</ul>`;
+  };
+  return `<section class="section city-guide">\n        ${both(g, body)}\n      </section>`;
+}
+function cityFaq(g) {
+  const qa = (t) => t.faq.map(([q, a]) => `        <details class="qa">\n          <summary><h3>${escH(q)}</h3></summary>\n          <div><p>${escH(a)}</p></div>\n        </details>`).join('\n');
+  return both(g, qa);
+}
+const faqLd = (faq) => ({ '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+
 const templatePath = path.join(__dirname, 'index.html');
 let indexHtml = fs.readFileSync(templatePath, 'utf-8');
 
@@ -89,10 +110,13 @@ cities.forEach(city => {
   const key = city.city.toLowerCase().replace(/ /g, '_');
   const put = (re, html) => { if (!re.test(cityHtml)) throw new Error(`index.html: ${re} not found`); cityHtml = cityHtml.replace(re, () => html); };
   put(/<!--hero-title:start-->[\s\S]*?<!--hero-title:end-->/, `<h1 class="ask" data-i18n="hero_title">Car Wash Forecast for ${city.city}</h1>`);
-  put(/<!--CITY_INTRO-->/, `<section class="section">
-        <h2 data-i18n="about_city">Washing your car in ${city.city}</h2>
-        <p class="lead" data-i18n="hero_intro_${key}">${city.intro}</p>
-      </section>`);
+  // Each city has its own guide and questions (content/city-guides.json), in place of the shared intro and FAQ.
+  const slug = city.filename.replace('.html', '');
+  const g = GUIDES[slug];
+  if (!g) throw new Error(`content/city-guides.json: no guide for ${slug}`);
+  put(/<!--CITY_INTRO-->/, cityGuide(city, g));
+  put(/<div id="articles">[\s\S]*?\n        <\/div>\n      <\/section>/, `<div id="articles">\n${cityFaq(g)}\n        </div>\n      </section>`);
+  put(/\{"@type":"FAQPage","mainEntity":\[[\s\S]*?\]\}(?=\]\}<\/script>)/, JSON.stringify(faqLd(g.en.faq)));
   put(/<!--blog:start-->[\s\S]*?<!--blog:end-->/, guidesBlock(city));
 
   // The place this page is about. Arabic readers have their own copy at /ar/<city> (build_ar_tools.js).
