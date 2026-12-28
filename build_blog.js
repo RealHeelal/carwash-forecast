@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const { ROOT, SITE, EMAIL, MARK, SCENE, esc, stampAssets, toolUrl, page, art, filmFor, guideList, adSlot } = require('./layout.js');
+const { ROOT, SITE, EMAIL, MARK, SCENE, esc, stampAssets, toolUrl, AR_TOOLS, page, art, filmFor, guideList, adSlot } = require('./layout.js');
 const DIR = path.join(ROOT, 'content', 'articles');
 
 const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -166,8 +166,12 @@ const today = articles.reduce((m, a) => ((a.updated || a.date) > m ? a.updated |
 const cities = CITIES;
 const u = (loc, lastmod, freq, pri, alt) => `  <url><loc>${SITE}${loc}</loc><lastmod>${lastmod}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority>${alt ? alt.map(([l, h]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${h}"/>`).join('') : ''}</url>`;
 const sm = [
-  u('/', today, 'daily', '1.0'),
-  ...cities.map((c) => u('/' + c, today, 'daily', '0.9')),
+  ...['', ...cities].flatMap((c) => {
+    const en = c ? '/' + c : '/', ar = '/ar' + (c ? '/' + c : '');
+    if (c && !AR_TOOLS.includes(c)) return [u(en, today, 'daily', '0.9')];
+    const alt = [['en', en], ['ar', ar], ['x-default', en]];
+    return [u(en, today, 'daily', c ? '0.9' : '1.0', alt), u(ar, today, 'daily', c ? '0.9' : '1.0', alt)];
+  }),
   u('/widget', '2026-12-27', 'monthly', '0.8', [['en', '/widget'], ['ar', '/ar/widget'], ['x-default', '/widget']]),
   u('/ar/widget', '2026-12-27', 'monthly', '0.8', [['en', '/widget'], ['ar', '/ar/widget'], ['x-default', '/widget']]),
   u('/blog', today, 'daily', '0.8', [['en', '/blog'], ['ar', '/ar/blog'], ['x-default', '/blog']]),

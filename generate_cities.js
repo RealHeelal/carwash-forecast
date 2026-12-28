@@ -95,8 +95,8 @@ cities.forEach(city => {
       </section>`);
   put(/<!--blog:start-->[\s\S]*?<!--blog:end-->/, guidesBlock(city));
 
-  // The place this page is about; these four cities open in Arabic.
-  const lang = ['riyadh.html', 'dubai.html', 'jeddah.html', 'cairo.html'].includes(city.filename) ? 'ar' : null;
+  // The place this page is about. Arabic readers have their own copy at /ar/<city> (build_ar_tools.js).
+  const lang = null;
   if (lang) put(/PAGE_LANG=null/, `PAGE_LANG='${lang}'`);
   if (lang) put(/<link rel="preload"[^>]*as="font"[^>]*>/, fontPreload(lang));
   put(/window\.CWF_PAGE = null;/, `window.CWF_PAGE = ${JSON.stringify({ city: city.city, cc: city.cc, lat: city.lat, lon: city.lon, lang })};`);

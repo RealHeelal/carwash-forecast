@@ -1,6 +1,6 @@
 # Car Wash Forecast
 
-> Car Wash Forecast (carwashforecast.com) is a free tool that answers "Should I wash my car today?" for any city. It turns the hourly weather and air-quality forecast into a wash score out of 100, picks the best day to wash this week, and estimates how long the car will stay clean. Available in Arabic, English, French, Spanish, German and Turkish.
+> Car Wash Forecast (carwashforecast.com) is a free tool that answers "Should I wash my car today?" for any city. It turns the hourly weather and air-quality forecast into a wash score out of 100, picks the best day to wash this week, and estimates how long the car will stay clean. Available in Arabic, English, French, Spanish, German and Turkish. The Arabic version has its own pages: https://www.carwashforecast.com/ar for the tool, and /ar/riyadh, /ar/dubai, /ar/jeddah, /ar/cairo and other cities.
 
 How the wash score works:
 - Rain: chance of rain today and tomorrow (biggest factor; rain within 1–2 days lowers the score most).

@@ -94,7 +94,7 @@
 
 - اطوِ الأغطية إلى الداخل واحفظها في كيس بعيدًا عن الأرض.
 
-الظل يُبطئ تراكم الغبار لكنه لا يمنعه، وعندما يحين وقت الغسيل [اطّلع على مؤشر الغسيل لليوم](https://www.carwashforecast.com/?lang=ar) أو افتح صفحة مدينتك مثل [الرياض](https://www.carwashforecast.com/riyadh?lang=ar) أو [دبي](https://www.carwashforecast.com/dubai?lang=ar) لتختار يومًا هادئًا وجافًا.
+الظل يُبطئ تراكم الغبار لكنه لا يمنعه، وعندما يحين وقت الغسيل [اطّلع على مؤشر الغسيل لليوم](https://www.carwashforecast.com/ar) أو افتح صفحة مدينتك مثل [الرياض](https://www.carwashforecast.com/ar/riyadh) أو [دبي](https://www.carwashforecast.com/ar/dubai) لتختار يومًا هادئًا وجافًا.
 
 ## أسئلة شائعة
 

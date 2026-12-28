@@ -10,7 +10,7 @@ const TIPS = {
   GB: ['tip_uk_salt', (r) => r.high < 5], DE: ['tip_de_winter', (r) => r.high < 5], IN: ['tip_india_monsoon', (r) => r.rain > 30],
 };
 
-currentLang = detectInitialLanguage(PAGE && PAGE.lang);
+currentLang = detectInitialLanguage((PAGE && PAGE.lang) || window.PAGE_LANG);
 let currentCity = PAGE ? PAGE.city : '';
 let currentCountryCode = PAGE ? PAGE.cc : '';
 let weatherData = null, airData = null, forecastTs = 0;

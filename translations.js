@@ -1125,8 +1125,8 @@ function applyTranslations() {
     el.setAttribute('href', isRTL ? el.dataset.ar : el.dataset.en);
   });
 
-  // Keep the page's own SEO title in English; translate it for other languages.
-  if (currentLang === 'en') {
+  // Keep the page's own SEO title in its own language; translate it for other languages.
+  if (currentLang === (window.PAGE_LANG || 'en')) {
     document.title = ORIGINAL_TITLE;
   } else if (document.querySelector('[data-i18n="hero_title"]') && cName) {
     document.title = t('hero_title').replace(/{city}/g, cName) + ' — ' + t('tagline');
@@ -1135,7 +1135,20 @@ function applyTranslations() {
   }
 }
 
+// A page with its own address in the chosen language opens there; on an Arabic page the other
+// languages open on the English address.
+function languageAddress(lang) {
+  const alt = (l) => { const el = document.querySelector(`link[rel="alternate"][hreflang="${l}"]`); return el ? new URL(el.href).pathname : null; };
+  const here = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+  const own = alt(lang);
+  if (own) return own !== here ? own + location.hash : null;
+  const en = alt('en');
+  return en && alt('ar') === here ? `${en}?lang=${lang}${location.hash}` : null;
+}
+
 function changeLanguage(lang) {
+  const go = languageAddress(lang);
+  if (go) { location.href = go; return; }
   manualLangSelection = lang;
   currentLang = lang;
   applyTranslations();

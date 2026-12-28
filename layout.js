@@ -62,7 +62,9 @@ const THEME_INIT = `<script>try{document.documentElement.dataset.theme=localStor
 const ICONS = `<link rel="icon" href="/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="manifest" href="/manifest.json" />`;
-const toolUrl = (lang, city) => (city ? '/' + city : '/') + (lang === 'ar' ? '?lang=ar' : '');
+// Forecast pages that also exist in Arabic at their own address (built by build_ar_tools.js).
+const AR_TOOLS = ['riyadh', 'dubai', 'jeddah', 'cairo', 'istanbul', 'paris', 'berlin', 'london', 'madrid', 'new-york'];
+const toolUrl = (lang, city) => (lang !== 'ar' ? (city ? '/' + city : '/') : !city ? '/ar' : AR_TOOLS.includes(city) ? '/ar/' + city : '/' + city + '?lang=ar');
 
 function page({ lang = 'en', title, description, canonical, alt, jsonld, body, current, head = '', ads = true, type = 'website', wide = false, bare = false }) {
   const t = NAV[lang], other = lang === 'ar' ? 'en' : 'ar';
@@ -128,4 +130,4 @@ ${body}
 `;
 }
 
-module.exports = { ROOT, SITE, PUB, EMAIL, esc, asset, stampAssets, MARK, SCENE, ICONS, art, filmFor, guideList, adSlot, menuBtn, fontPreload, toolUrl, page };
+module.exports = { ROOT, SITE, PUB, EMAIL, esc, asset, stampAssets, MARK, SCENE, ICONS, art, filmFor, guideList, adSlot, menuBtn, fontPreload, toolUrl, AR_TOOLS, page };

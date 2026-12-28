@@ -36,7 +36,7 @@
 
 خطة بسيطة:
 
-1. **راجع التوقعات للأيام الثلاثة إلى الخمسة القادمة.** [مؤشر الغسيل](https://www.carwashforecast.com/?lang=ar) يفعل ذلك عنك ويعرض أفضل يوم هذا الأسبوع. ودليل [قراءة توقعات الطقس قبل الغسيل](https://www.carwashforecast.com/ar/blog/reading-the-forecast-before-a-car-wash) يشرح ما الذي تنظر إليه.
+1. **راجع التوقعات للأيام الثلاثة إلى الخمسة القادمة.** [مؤشر الغسيل](https://www.carwashforecast.com/ar) يفعل ذلك عنك ويعرض أفضل يوم هذا الأسبوع. ودليل [قراءة توقعات الطقس قبل الغسيل](https://www.carwashforecast.com/ar/blog/reading-the-forecast-before-a-car-wash) يشرح ما الذي تنظر إليه.
 
 2. **انتظر فترة جافة هادئة** لا تقل عن يوم أو يومين، باحتمال مطر منخفض ورياح خفيفة.
 

@@ -54,7 +54,7 @@
 
 ## العناية بالخارج في المناخ الممطر
 
-المطر يجعل الداخل رطبًا، لكنه يترك أيضًا طبقة من أوساخ الطريق على الخارج. وفي المدن التي يكثر فيها المطر، الغسيل كل أسبوع أو أسبوعين يمنع تراكم هذه الطبقة، وطبقة الشمع أو مانع الحماية تجعل الماء يتكور وينزلق. والغسيل حين تبدو الأيام القادمة جافة يجعله يدوم أطول، وهذا ما تعرضه صفحات [لندن](https://www.carwashforecast.com/london?lang=ar) و[برلين](https://www.carwashforecast.com/berlin?lang=ar) و[تورنتو](https://www.carwashforecast.com/toronto?lang=ar) بنظرة واحدة. ولمعرفة التوقيت أكثر راجع [هل تغسل سيارتك بعد المطر؟](https://www.carwashforecast.com/ar/blog/washing-your-car-after-rain)، ومع اشتداد البرد مقال [هل الجو أبرد من أن تغسل سيارتك؟](https://www.carwashforecast.com/ar/blog/is-it-too-cold-to-wash-your-car)
+المطر يجعل الداخل رطبًا، لكنه يترك أيضًا طبقة من أوساخ الطريق على الخارج. وفي المدن التي يكثر فيها المطر، الغسيل كل أسبوع أو أسبوعين يمنع تراكم هذه الطبقة، وطبقة الشمع أو مانع الحماية تجعل الماء يتكور وينزلق. والغسيل حين تبدو الأيام القادمة جافة يجعله يدوم أطول، وهذا ما تعرضه صفحات [لندن](https://www.carwashforecast.com/ar/london) و[برلين](https://www.carwashforecast.com/ar/berlin) و[تورنتو](https://www.carwashforecast.com/toronto?lang=ar) بنظرة واحدة. ولمعرفة التوقيت أكثر راجع [هل تغسل سيارتك بعد المطر؟](https://www.carwashforecast.com/ar/blog/washing-your-car-after-rain)، ومع اشتداد البرد مقال [هل الجو أبرد من أن تغسل سيارتك؟](https://www.carwashforecast.com/ar/blog/is-it-too-cold-to-wash-your-car)
 
 ## أسئلة شائعة
 
