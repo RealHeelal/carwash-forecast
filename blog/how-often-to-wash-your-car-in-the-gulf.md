@@ -100,6 +100,8 @@ In practice, treat your weekly or fortnightly schedule as a window and let the s
 
 - Pick the exact day with the wash score, ideally a day with dry, calm weather ahead.
 
+If you live near the coast, as in Jeddah or Dubai, read about [car care near the sea](https://www.carwashforecast.com/blog/car-care-near-the-sea-salt-air-and-humidity), and after a weekend in the desert see [cleaning your car after a desert trip](https://www.carwashforecast.com/blog/cleaning-your-car-after-a-desert-trip).
+
 ## Frequently asked questions
 
 ### Is it harmful to leave a light layer of dust on my car for a week?

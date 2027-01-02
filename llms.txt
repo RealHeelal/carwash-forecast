@@ -19,6 +19,8 @@ How the wash score works:
 - [Paris car wash forecast](https://www.carwashforecast.com/paris)
 - [Berlin car wash forecast](https://www.carwashforecast.com/berlin)
 - [London car wash forecast](https://www.carwashforecast.com/london)
+- [Sydney car wash forecast](https://www.carwashforecast.com/sydney): wash score with rain, wind and dust checks, in °C.
+- [Melbourne car wash forecast](https://www.carwashforecast.com/melbourne): wash score for Melbourne's quick weather changes, in °C.
 - [Madrid car wash forecast](https://www.carwashforecast.com/madrid)
 - [New York car wash forecast](https://www.carwashforecast.com/new-york)
 - [Chicago car wash forecast](https://www.carwashforecast.com/chicago): wash score with a freezing and road-salt check.

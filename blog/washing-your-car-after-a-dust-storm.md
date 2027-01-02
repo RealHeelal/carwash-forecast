@@ -100,6 +100,8 @@ Protection helps too. A layer of wax, sealant or coating makes dust release with
 
 - Check the week's forecast so the next storm doesn't undo your work.
 
+After driving on sand or in the desert, the underbody and wheel arches need extra care. See [cleaning your car after a desert trip](https://www.carwashforecast.com/blog/cleaning-your-car-after-a-desert-trip).
+
 ## Frequently asked questions
 
 ### Is it safe to take my car to an automatic wash right after a sandstorm?

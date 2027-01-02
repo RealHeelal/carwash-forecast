@@ -91,6 +91,14 @@ const cities = [
   {
     filename: 'buffalo.html', city: 'Buffalo', winter: true, cc: 'US', lat: 42.8864, lon: -78.8784,
     intro: "Is it worth washing your car in Buffalo today? Buffalo is known for heavy lake-effect snow off Lake Erie, and winter storms can drop a lot of snow in a short time. That means plenty of plowing and road salt, and a car that is coated in salty slush for much of the season. Washing right before a snow band is wasted money, so timing is everything. Our Buffalo car wash forecast checks the chance of snow or rain, wind, and the daytime high and overnight low for each day this week, and gives each day a wash score in \u00b0F. Look for a dry day above 32\u00b0F, use a wash with an underbody rinse, and dry the seals and locks afterwards."
+  },
+  {
+    filename: 'sydney.html', city: 'Sydney', cc: 'AU', lat: -33.8688, lon: 151.2093,
+    intro: "Should you wash your car in Sydney today? Sydney summers are warm and humid, with strong sun and afternoon thunderstorms that can roll in quickly, and the salty air near the beaches and the harbour settles on paint and chrome. Washing in the middle of a hot, sunny day leaves soap and water spots baked onto the panels, and washing just before a storm wastes the effort. Our Sydney car wash forecast checks the chance of rain, wind and dust for today and the next 7 days in \u00b0C, and gives each day a wash score, so you can pick a dry stretch and wash in the cooler morning or evening. In some summers, bushfire smoke and ash settle on cars too, and a gentle rinse works better than wiping them off dry."
+  },
+  {
+    filename: 'melbourne.html', city: 'Melbourne', cc: 'AU', lat: -37.8136, lon: 144.9631,
+    intro: "Planning a car wash in Melbourne? Melbourne is known for weather that can change several times in one day: a warm, sunny morning can turn into a cool change with wind and showers by the afternoon. In summer, hot northerly winds can carry dust ahead of the change, and winters bring cool, damp days and drizzle. That makes timing the key to a wash that lasts. Our Melbourne car wash forecast checks the chance of rain, wind and dust for today and the next 7 days in \u00b0C and gives each day a wash score, so you can find the dry, settled days. On hot days, wash early or late so the panels stay cool, and after a dusty northerly, rinse the car before you touch the paint."
   }
 ];
 

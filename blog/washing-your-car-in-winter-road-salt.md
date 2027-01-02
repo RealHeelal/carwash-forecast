@@ -104,6 +104,8 @@ Don't forget the inside. Salt carried in on boots leaves white marks on carpets.
 
 - Give the car a deep clean, underside included, when the salt season ends in spring.
 
+Before the next storm, read how to [clear snow and ice off your car](https://www.carwashforecast.com/blog/how-to-clear-snow-and-ice-off-your-car) without scratching the paint or glass.
+
 ## Frequently asked questions
 
 ### Does rain wash road salt off my car?

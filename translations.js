@@ -1061,6 +1061,8 @@ const CITY_NAMES = {
   'London': { ar: 'لندن', fr: 'Londres', de: 'London', es: 'Londres', tr: 'Londra', en: 'London' },
   'Madrid': { ar: 'مدريد', fr: 'Madrid', de: 'Madrid', es: 'Madrid', tr: 'Madrid', en: 'Madrid' },
   'New York': { ar: 'نيويورك', fr: 'New York', de: 'New York', es: 'Nueva York', tr: 'New York', en: 'New York' },
+  'Sydney': { ar: 'سيدني', fr: 'Sydney', de: 'Sydney', es: 'Sídney', tr: 'Sidney', en: 'Sydney' },
+  'Melbourne': { ar: 'ملبورن', fr: 'Melbourne', de: 'Melbourne', es: 'Melbourne', tr: 'Melbourne', en: 'Melbourne' },
   'Chicago': { ar: 'شيكاغو', fr: 'Chicago', de: 'Chicago', es: 'Chicago', tr: 'Şikago', en: 'Chicago' },
   'Toronto': { ar: 'تورنتو', fr: 'Toronto', de: 'Toronto', es: 'Toronto', tr: 'Toronto', en: 'Toronto' },
   'Boston': { ar: 'بوسطن', fr: 'Boston', de: 'Boston', es: 'Boston', tr: 'Boston', en: 'Boston' },

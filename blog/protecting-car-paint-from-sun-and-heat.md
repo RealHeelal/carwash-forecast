@@ -94,6 +94,8 @@ Pay special attention to the roof. It gets the most sun, it is the hardest part 
 
 - Watch the roof and bonnet for early signs of dullness and act before the clear coat fails.
 
+Near the sea, salty, humid air adds its own risks to paint and metal. Our guide to [car care near the sea](https://www.carwashforecast.com/blog/car-care-near-the-sea-salt-air-and-humidity) covers them.
+
 ## Frequently asked questions
 
 ### Does a ceramic coating mean I never need to wax again?

@@ -96,6 +96,8 @@ Try it with pages such as [Riyadh](https://www.carwashforecast.com/riyadh) and [
 
 - Pick the first good day of a dry, calm stretch.
 
+In winter, the overnight low matters as much as the daytime high. See [is it too cold to wash your car?](https://www.carwashforecast.com/blog/is-it-too-cold-to-wash-your-car) for safe temperatures, and in spring watch the [pollen season](https://www.carwashforecast.com/blog/how-to-remove-pollen-from-your-car).
+
 ## Frequently asked questions
 
 ### Why is the wash score low when no rain is forecast?

@@ -72,6 +72,8 @@ A simple plan:
 
 Rain rarely cleans a car in dusty places, and the first rain after a dry spell often leaves it worse. Do not wipe the spots dry. Remove anything harmful quickly, check the forecast, and give the car a proper wash on the first calm, dry day.
 
+Wet weather also brings damp into the cabin. Our guide to [foggy windows and a damp interior](https://www.carwashforecast.com/blog/stop-car-windows-fogging-and-damp-interior) explains how to keep the inside dry.
+
 ## Frequently asked questions
 
 ### Does rain wash a car?

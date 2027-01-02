@@ -96,6 +96,8 @@ You cannot stop birds and trees, but you can make the paint more resistant and t
 
 Spot cleaning is right for a single mark. If the car is covered after a trip or a few days under a tree, a full wash is better and safer. Check the [wash score](https://www.carwashforecast.com/) first: there is little point washing the whole car the day before rain, but a bird dropping should not wait for a dry week. Remove the urgent marks now, and save the full wash for a good day. If water is limited, a [rinseless wash](https://www.carwashforecast.com/blog/waterless-and-rinseless-car-wash) handles light dirt between full washes.
 
+In spring, a yellow film of [pollen on the car](https://www.carwashforecast.com/blog/how-to-remove-pollen-from-your-car) needs a gentle rinse too, not a dry wipe.
+
 ## Frequently asked questions
 
 ### How long can bird droppings stay on a car before they damage the paint?

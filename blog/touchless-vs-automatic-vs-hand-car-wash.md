@@ -50,6 +50,8 @@ At a staffed hand wash, look at how they work. Clean mitts, separate wheel tools
 
 The best wash is wasted if it rains or the dust picks up the next day. Check the [wash score](https://www.carwashforecast.com/) before you go: it looks at the chance of rain, dust, wind and freezing temperatures for the next few days and shows the best day this week.
 
+Whichever wash you pick, a few simple habits help [keep the car clean longer](https://www.carwashforecast.com/blog/how-to-keep-your-car-clean-longer-after-a-wash), and in winter check whether [it is too cold to wash](https://www.carwashforecast.com/blog/is-it-too-cold-to-wash-your-car).
+
 ## Frequently asked questions
 
 ### Are touchless car washes bad for paint?

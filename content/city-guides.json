@@ -1130,5 +1130,77 @@
     ]
    ]
   }
+ },
+ "sydney": {
+  "en": {
+   "season": [
+    "Sydney's warm, humid summers bring strong sun and afternoon thunderstorms, so the best washing windows are often in the morning, before the heat builds and before storms arrive later in the day. Check the week ahead for a dry stretch rather than a single dry morning.",
+    "Autumn and winter are milder and often drier, with cooler panels that make a hand wash easier. Spring brings pollen and blossom, and near the coast, salty air settles on the car all year round."
+   ],
+   "issues": [
+    [
+     "Strong sun and heat",
+     "Wash in the shade or in the cooler morning and evening hours, so soap and water don't dry on hot paint."
+    ],
+    [
+     "Salty coastal air",
+     "If you live or park near the beach or the harbour, rinse the car regularly so salt doesn't stay on the paint and chrome."
+    ],
+    [
+     "Bat and bird droppings",
+     "Droppings are acidic and harder to remove once baked on in the sun, so soften and lift them the same day."
+    ]
+   ],
+   "faq": [
+    [
+     "What is the best time to wash a car in Sydney?",
+     "In summer, early morning or evening, out of direct sun, on a day with no storms forecast. In the cooler months, late morning to afternoon works well."
+    ],
+    [
+     "How often should I wash my car near the beach in Sydney?",
+     "Cars parked near the coast benefit from a more frequent rinse, because salty air settles on the paint. A gentle rinse between full washes helps."
+    ],
+    [
+     "How do I clean bushfire ash off my car?",
+     "Don't wipe it dry, because ash is gritty. Rinse it off with plenty of water first, then wash gently with a car shampoo and a clean mitt."
+    ]
+   ]
+  }
+ },
+ "melbourne": {
+  "en": {
+   "season": [
+    "Melbourne's weather can change quickly, and a cool change can bring wind and showers within hours of a hot, sunny morning. Before washing, look at the whole day and the next few days, not only the morning.",
+    "Summer brings strong sun and hot northerly winds that can carry dust, while winter is cool and damp with drizzle and slow drying. Spring and autumn often have the most settled, mild days for a wash."
+   ],
+   "issues": [
+    [
+     "Sudden changes",
+     "A cool change can bring rain and wind quickly. Use the wash score to check the rest of the day before you start."
+    ],
+    [
+     "Dust on hot northerly days",
+     "Hot, dry winds can leave fine dust on the car. Rinse it off before washing, and wait until the change has passed."
+    ],
+    [
+     "Slow drying in winter",
+     "Damp air in the cooler months leaves water marks if the car dries slowly, so dry it with a clean microfiber towel."
+    ]
+   ],
+   "faq": [
+    [
+     "How do I find a good day to wash my car in Melbourne?",
+     "Look for a settled, dry day with light wind and no change forecast. The wash score checks rain, wind and dust for today and the next few days."
+    ],
+    [
+     "Should I wash my car before or after a cool change in Melbourne?",
+     "After. A cool change often brings wind, dust and showers, so wait until it has passed and the next dry day arrives."
+    ],
+    [
+     "Is it OK to wash my car in Melbourne in winter?",
+     "Yes. Choose a dry day, wash in the middle of the day when it's warmest, and dry the car well so it doesn't get water spots."
+    ]
+   ]
+  }
  }
 }

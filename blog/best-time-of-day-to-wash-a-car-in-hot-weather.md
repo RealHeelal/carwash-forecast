@@ -102,6 +102,8 @@ Time of day is only half the decision; the weather over the next hours and days 
 
 - Have good light for evening and night washes, and never leave the car wet overnight.
 
+Once the car is clean, a few habits help it [stay clean longer after the wash](https://www.carwashforecast.com/blog/how-to-keep-your-car-clean-longer-after-a-wash).
+
 ## Frequently asked questions
 
 ### Is it fine to wash my car at night?

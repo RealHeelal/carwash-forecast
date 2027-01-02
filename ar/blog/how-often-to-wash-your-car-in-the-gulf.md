@@ -100,6 +100,8 @@
 
 - اختر اليوم بدقة عبر مؤشر الغسيل، ويفضل أن يتبعه طقس جاف وهادئ.
 
+وإذا كنت تسكن قرب البحر مثل جدة أو دبي فاقرأ عن [العناية بالسيارة قرب البحر](https://www.carwashforecast.com/ar/blog/car-care-near-the-sea-salt-air-and-humidity)، وبعد طلعة البر راجع [تنظيف السيارة بعد الرحلة البرية](https://www.carwashforecast.com/ar/blog/cleaning-your-car-after-a-desert-trip).
+
 ## أسئلة شائعة
 
 ### هل يضر ترك طبقة غبار خفيفة على السيارة أسبوعًا؟
