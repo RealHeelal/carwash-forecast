@@ -38,6 +38,9 @@ How the wash score works:
 
 <!-- articles:start -->
 ## Car care articles
+- [How to Wash an Electric Car: What's Different and What Isn't](https://www.carwashforecast.com/blog/how-to-wash-an-electric-car): Washing an electric car is safe and mostly the same as any car. Here is what changes: wash mode, the charging port, the underbody, sensors and automatic car washes.
+- [Car Battery Care in Heat and Cold: How Weather Wears It Down](https://www.carwashforecast.com/blog/car-battery-care-in-heat-and-cold): Why summer heat wears out car batteries and winter cold makes them struggle, the habits that help in any climate, and the signs that your battery is getting weak.
+- [Windshield Chips and Cracks: Why Heat and Cold Make Them Spread](https://www.carwashforecast.com/blog/windshield-chips-and-cracks-in-heat-and-cold): Why a small windshield chip can crack in summer heat or winter frost, what to do as soon as you see one, how to wash the car safely, and how to avoid new chips.
 - [Touchless vs Automatic vs Hand Car Wash: Which Is Safest for Paint?](https://www.carwashforecast.com/blog/touchless-vs-automatic-vs-hand-car-wash): Touchless, brush and soft-cloth washes and hand washing compared: what each does to your paint, when each makes sense, and how to get the best from any of them.
 - [How to Remove Pollen From Your Car (and Keep It Out of the Cabin)](https://www.carwashforecast.com/blog/how-to-remove-pollen-from-your-car): Yellow pollen on your car? How to wash it off without scratching, why you should not wipe it dry, when to wash during pollen season, and how to keep it out of the cabin.
 - [How to Keep Your Car Clean Longer After a Wash](https://www.carwashforecast.com/blog/how-to-keep-your-car-clean-longer-after-a-wash): Simple habits that make a car wash last: picking the right day, drying properly, protecting the paint, where to park, and quick touch-ups between washes.
@@ -64,6 +67,9 @@ How the wash score works:
 - [Best Time of Day to Wash a Car in Hot Weather](https://www.carwashforecast.com/blog/best-time-of-day-to-wash-a-car-in-hot-weather): Why midday sun ruins a wash, when morning or evening is better, how to judge shade and panel temperature, and how humidity affects water spots in the heat.
 
 ## مقالات بالعربية
+- [كيف تغسل السيارة الكهربائية: وش يختلف ووش ما يختلف](https://www.carwashforecast.com/ar/blog/how-to-wash-an-electric-car): غسيل السيارة الكهربائية آمن ويشبه غسيل أي سيارة. هذا اللي يتغير: وضع الغسيل، وفتحة الشحن، وأسفل السيارة، والحساسات، والمغاسل الأوتوماتيكية.
+- [العناية ببطارية السيارة في الحر والبرد: كيف يتعبها الطقس](https://www.carwashforecast.com/ar/blog/car-battery-care-in-heat-and-cold): لماذا يستهلك حر الصيف بطارية السيارة ويجعلها برد الشتاء تعاني، والعادات التي تساعد في أي طقس، والعلامات التي تدل على أن البطارية بدأت تضعف.
+- [شروخ الزجاج الأمامي: لماذا تمتد مع الحر والبرد وكيف تتعامل معها](https://www.carwashforecast.com/ar/blog/windshield-chips-and-cracks-in-heat-and-cold): لماذا قد يتحول شرخ صغير في الزجاج الأمامي إلى كسر في حر الصيف أو برد الشتاء، وماذا تفعل أول ما تلاحظه، وكيف تغسل السيارة بأمان، وكيف تتجنب شروخًا جديدة.
 - [المغسلة اللمسية أو الآلية أو الغسيل اليدوي: أيها أكثر أمانًا للطلاء؟](https://www.carwashforecast.com/ar/blog/touchless-vs-automatic-vs-hand-car-wash): مقارنة بين الغسيل بدون لمس والغسيل بالفرش أو القماش والغسيل اليدوي: ماذا يفعل كل منها بالطلاء، ومتى يناسب كل نوع، وكيف تحصل على أفضل نتيجة.
 - [كيف تزيل حبوب اللقاح عن سيارتك وتمنعها من دخول المقصورة](https://www.carwashforecast.com/ar/blog/how-to-remove-pollen-from-your-car): غبار أصفر من حبوب اللقاح على سيارتك؟ كيف تغسله دون خدوش، ولماذا لا تمسحه جافًا، ومتى تغسل في موسم اللقاح، وكيف تمنعه من دخول المقصورة.
 - [كيف تحافظ على نظافة سيارتك أطول بعد الغسيل](https://www.carwashforecast.com/ar/blog/how-to-keep-your-car-clean-longer-after-a-wash): عادات بسيطة تجعل غسيل السيارة يدوم: اختيار اليوم المناسب، والتجفيف الصحيح، وحماية الطلاء، ومكان الوقوف، والتنظيف السريع بين الغسلات.
