@@ -37,11 +37,16 @@ const T = {
 
 const articles = fs.readdirSync(DIR).filter((f) => f.endsWith('.json')).map((f) => {
   const a = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
-  for (const k of ['slug', 'date', 'category', 'en', 'ar']) if (!a[k]) throw new Error(`${f}: missing ${k}`);
+  for (const k of ['slug', 'date', 'category', 'en']) if (!a[k]) throw new Error(`${f}: missing ${k}`);
   if (a.slug + '.json' !== f) throw new Error(`${f}: slug does not match file name`);
   return a;
 }).sort((a, b) => (b.date + b.slug).localeCompare(a.date + a.slug));
 const slugs = new Set(articles.map((a) => a.slug));
+// Arabic is frozen (Jan 2027): new articles may be English only, with no `ar` block.
+const hasAr = (a) => !!(a.ar && a.ar.title && a.ar.body_html);
+const arArticles = articles.filter(hasAr);
+const arSlugs = new Set(arArticles.map((a) => a.slug));
+const poolFor = (lang) => (lang === 'ar' ? arArticles : articles);
 
 const urlOf = (lang, slug) => (lang === 'ar' ? '/ar/blog/' : '/blog/') + (slug || '');
 const indexUrl = (lang) => (lang === 'ar' ? '/ar/blog' : '/blog');
@@ -50,7 +55,7 @@ const indexUrl = (lang) => (lang === 'ar' ? '/ar/blog' : '/blog');
 const CITIES = Object.keys(require('./cities.js'));
 function fixLinks(html, lang) {
   return html
-    .replace(/href="\/(?:ar\/)?(?:blog\/)?([a-z0-9-]+)"/g, (m, s) => (slugs.has(s) ? `href="${urlOf(lang, s)}"` : CITIES.includes(s) ? `href="${toolUrl(lang, s)}"` : m))
+    .replace(/href="\/(?:ar\/)?(?:blog\/)?([a-z0-9-]+)"/g, (m, s) => (slugs.has(s) ? `href="${urlOf(lang === 'ar' && !arSlugs.has(s) ? 'en' : lang, s)}"` : CITIES.includes(s) ? `href="${toolUrl(lang, s)}"` : m))
     .replace(/href="\/"/g, `href="${toolUrl(lang)}"`);
 }
 const fullTitle = (title, lang) => (title.length > 45 ? title : `${title} | ${lang === 'ar' ? 'توقعات غسيل السيارة' : 'Car Wash Forecast'}`);
@@ -60,15 +65,16 @@ const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Car Wash Fo
 const row = (a, lang) => `<a class="row-link" href="${urlOf(lang, a.slug)}"><h3>${esc(a[lang].title)}</h3><p>${esc(a[lang].description)}</p></a>`;
 const asGuide = (a, lang) => ({ slug: a.slug, href: urlOf(lang, a.slug), title: a[lang].title, description: a[lang].description });
 
-function related(a) {
-  const same = articles.filter((b) => b.slug !== a.slug && b.category === a.category);
-  const rest = articles.filter((b) => b.slug !== a.slug && b.category !== a.category);
+function related(a, lang) {
+  const pool = poolFor(lang);
+  const same = pool.filter((b) => b.slug !== a.slug && b.category === a.category);
+  const rest = pool.filter((b) => b.slug !== a.slug && b.category !== a.category);
   return [...same, ...rest].slice(0, 3);
 }
 
 function articlePage(a, lang) {
   const L = a[lang], t = T[lang], other = lang === 'ar' ? 'en' : 'ar';
-  const canonical = urlOf(lang, a.slug), alt = urlOf(other, a.slug);
+  const canonical = urlOf(lang, a.slug), alt = hasAr(a) ? urlOf(other, a.slug) : null;
   const mins = Math.max(3, Math.round(words(L.body_html) / (lang === 'ar' ? 180 : 220)));
   const updated = a.updated || a.date;
   const fmt = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString(lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -106,7 +112,7 @@ ${faq.length ? `      <section class="faq"><h2>${t.faq}</h2>
 ${faq.map((f) => `        <details class="qa"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n')}
       </section>` : ''}
       ${adSlot('article')}
-      <section><h2>${t.related}</h2><div class="rows">${related(a).map((b) => row(b, lang)).join('')}</div></section>
+      <section><h2>${t.related}</h2><div class="rows">${related(a, lang).map((b) => row(b, lang)).join('')}</div></section>
     </div>`;
   return page({ lang, title: fullTitle(L.title, lang), description: L.description, canonical, alt, jsonld, body, bare: true, current: 'blog', type: 'article',
     head: `<meta property="article:published_time" content="${a.date}" />
@@ -134,17 +140,17 @@ function articleMd(a, lang) {
 }
 
 function indexPage(lang) {
-  const t = T[lang], other = lang === 'ar' ? 'en' : 'ar';
+  const t = T[lang], other = lang === 'ar' ? 'en' : 'ar', list0 = poolFor(lang);
   const order = ['weather', 'washing', 'protection', 'accessories'];
-  const lead = articles.reduce((a, b) => ((b.updated || b.date) > (a.updated || a.date) ? b : a));
-  const groups = order.map((c) => [c, articles.filter((a) => a.category === c && a !== lead)]).filter(([, l]) => l.length);
+  const lead = list0.reduce((a, b) => ((b.updated || b.date) > (a.updated || a.date) ? b : a));
+  const groups = order.map((c) => [c, list0.filter((a) => a.category === c && a !== lead)]).filter(([, l]) => l.length);
   const body = `      <h1>${t.blog}</h1>
       <p class="lede">${t.blogSub}</p>
       <a class="lead-article" href="${urlOf(lang, lead.slug)}" data-film="${filmFor(lead.slug)}">${art(filmFor(lead.slug))}<span><strong>${esc(lead[lang].title)}</strong><span>${esc(lead[lang].description)}</span></span></a>
 ${groups.map(([c, list]) => `      <section class="topic"><div><h2>${CAT[c][lang]}</h2></div>
       <div class="rows">${list.map((a) => row(a, lang)).join('')}</div></section>`).join('\n')}`;
   const jsonld = [ORG, { '@type': 'Blog', '@id': `${SITE}${indexUrl(lang)}#blog`, name: t.blog, url: `${SITE}${indexUrl(lang)}`, inLanguage: lang, publisher: { '@id': `${SITE}/#org` },
-    blogPost: articles.map((a) => ({ '@type': 'BlogPosting', headline: a[lang].title, url: `${SITE}${urlOf(lang, a.slug)}`, datePublished: a.date })) }];
+    blogPost: list0.map((a) => ({ '@type': 'BlogPosting', headline: a[lang].title, url: `${SITE}${urlOf(lang, a.slug)}`, datePublished: a.date })) }];
   return page({ lang, title: `${t.blog} | ${lang === 'ar' ? 'توقعات غسيل السيارة' : 'Car Wash Forecast'}`, description: t.blogSub, canonical: indexUrl(lang), alt: indexUrl(other), jsonld, body, current: 'blog', wide: true });
 }
 
@@ -154,9 +160,9 @@ fs.mkdirSync(path.join(ROOT, 'ar', 'blog'), { recursive: true });
 for (const d of [path.join(ROOT, 'blog'), path.join(ROOT, 'ar', 'blog')]) for (const f of fs.readdirSync(d)) if (f.endsWith('.html')) fs.unlinkSync(path.join(d, f));
 for (const a of articles) {
   fs.writeFileSync(path.join(ROOT, 'blog', a.slug + '.html'), articlePage(a, 'en'));
-  fs.writeFileSync(path.join(ROOT, 'ar', 'blog', a.slug + '.html'), articlePage(a, 'ar'));
+  if (hasAr(a)) fs.writeFileSync(path.join(ROOT, 'ar', 'blog', a.slug + '.html'), articlePage(a, 'ar'));
   fs.writeFileSync(path.join(ROOT, 'blog', a.slug + '.md'), articleMd(a, 'en'));
-  fs.writeFileSync(path.join(ROOT, 'ar', 'blog', a.slug + '.md'), articleMd(a, 'ar'));
+  if (hasAr(a)) fs.writeFileSync(path.join(ROOT, 'ar', 'blog', a.slug + '.md'), articleMd(a, 'ar'));
 }
 fs.writeFileSync(path.join(ROOT, 'blog', 'index.html'), indexPage('en'));
 fs.writeFileSync(path.join(ROOT, 'ar', 'blog', 'index.html'), indexPage('ar'));
@@ -177,6 +183,7 @@ const sm = [
   u('/blog', today, 'daily', '0.8', [['en', '/blog'], ['ar', '/ar/blog'], ['x-default', '/blog']]),
   u('/ar/blog', today, 'daily', '0.8', [['en', '/blog'], ['ar', '/ar/blog'], ['x-default', '/blog']]),
   ...articles.flatMap((a) => {
+    if (!hasAr(a)) return [u(urlOf('en', a.slug), a.updated || a.date, 'monthly', '0.7')];
     const alt = [['en', urlOf('en', a.slug)], ['ar', urlOf('ar', a.slug)], ['x-default', urlOf('en', a.slug)]];
     return [u(urlOf('en', a.slug), a.updated || a.date, 'monthly', '0.7', alt), u(urlOf('ar', a.slug), a.updated || a.date, 'monthly', '0.7', alt)];
   }),
@@ -187,7 +194,7 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="
 // --- llms.txt article list (between markers)
 const llmsPath = path.join(ROOT, 'llms.txt');
 let llms = fs.readFileSync(llmsPath, 'utf8');
-const block = `<!-- articles:start -->\n## Car care articles\n${articles.map((a) => `- [${a.en.title}](${SITE}${urlOf('en', a.slug)}): ${a.en.description}`).join('\n')}\n\n## مقالات بالعربية\n${articles.map((a) => `- [${a.ar.title}](${SITE}${urlOf('ar', a.slug)}): ${a.ar.description}`).join('\n')}\n\nEditorial policy: ${SITE}/about#editorial\n<!-- articles:end -->`;
+const block = `<!-- articles:start -->\n## Car care articles\n${articles.map((a) => `- [${a.en.title}](${SITE}${urlOf('en', a.slug)}): ${a.en.description}`).join('\n')}\n\n## مقالات بالعربية\n${arArticles.map((a) => `- [${a.ar.title}](${SITE}${urlOf('ar', a.slug)}): ${a.ar.description}`).join('\n')}\n\nEditorial policy: ${SITE}/about#editorial\n<!-- articles:end -->`;
 llms = llms.includes('<!-- articles:start -->') ? llms.replace(/<!-- articles:start -->[\s\S]*<!-- articles:end -->/, block) : llms.replace('\n## About', `\n${block}\n\n## About`);
 fs.writeFileSync(llmsPath, llms);
 
@@ -199,7 +206,7 @@ const homeBlock = `<!--blog:start-->
       <section id="blog" class="section">
         <div class="section-head"><h2><span class="blog-en">${T.en.latest}</span><span class="blog-ar" lang="ar">${T.ar.latest}</span></h2></div>
         ${guideList(latest.map((a) => asGuide(a, 'en')), 'blog-en')}
-        ${guideList(latest.map((a) => asGuide(a, 'ar')), 'blog-ar', ' lang="ar" dir="rtl"')}
+        ${guideList(arArticles.slice(0, 6).map((a) => asGuide(a, 'ar')), 'blog-ar', ' lang="ar" dir="rtl"')}
         <p class="more"><a class="blog-en" href="/blog">${T.en.all}</a><a class="blog-ar" href="/ar/blog" lang="ar">${T.ar.all}</a></p>
       </section>
       <!--blog:end-->`;

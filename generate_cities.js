@@ -20,7 +20,7 @@ const CITY_DATA = require('./cities.js');
 function guidesBlock(city) {
   city.ar = CITY_DATA[city.filename.replace('.html', '')].names.ar;
   const set = GUIDE_SETS[city.winter ? 'winter' : (CLIMATE[city.filename] || 'mixed')].filter((s) => ARTS[s]);
-  const list = (lang) => set.map((s) => ({ slug: s, href: `${lang === 'ar' ? '/ar' : ''}/blog/${s}`, title: ARTS[s][lang].title, description: ARTS[s][lang].description }));
+  const list = (lang) => set.filter((s) => lang !== 'ar' || ARTS[s].ar).map((s) => ({ slug: s, href: `${lang === 'ar' ? '/ar' : ''}/blog/${s}`, title: ARTS[s][lang].title, description: ARTS[s][lang].description }));
   return `<!--blog:start-->
     <section id="blog" class="section">
       <div class="section-head"><h2><span class="blog-en">Car care guides for ${city.city} weather</span><span class="blog-ar" lang="ar">أدلة العناية بالسيارة حسب طقس ${city.ar || city.city}</span></h2></div>
